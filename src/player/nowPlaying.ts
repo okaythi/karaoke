@@ -32,7 +32,7 @@ export function createNowPlaying(onRomajiChange?: (enabled: boolean) => void): N
   const artist = byId('active-track-artist');
   const translationBadge = byId<HTMLButtonElement>('badge-translation');
   const dialectBadge = byId<HTMLButtonElement>('badge-dialect');
-  const romajiBadge = byId<HTMLButtonElement>('badge-romaji');
+  const romajiButton = byId<HTMLButtonElement>('deck-romaji-btn');
   const support = byId('support-dropdown-container');
   const supportButton = byId<HTMLButtonElement>('support-artist-btn');
   const supportMenu = byId('support-menu');
@@ -58,11 +58,13 @@ export function createNowPlaying(onRomajiChange?: (enabled: boolean) => void): N
   dialectBadge.addEventListener('click', toggleSubtitles);
 
   const syncRomajiToggle = () => {
-    romajiBadge.setAttribute('aria-pressed', String(romajiEnabled));
-    romajiBadge.classList.toggle('badge-active', romajiEnabled);
-    romajiBadge.title = romajiEnabled ? 'Switch to Japanese Lyrics' : 'Switch to Romaji Lyrics';
+    romajiButton.setAttribute('aria-pressed', String(romajiEnabled));
+    romajiButton.classList.toggle('active', romajiEnabled);
+    const label = romajiEnabled ? 'Switch to Japanese Lyrics' : 'Switch to Romaji Lyrics';
+    romajiButton.title = label;
+    romajiButton.setAttribute('aria-label', label);
   };
-  romajiBadge.addEventListener('click', event => {
+  romajiButton.addEventListener('click', event => {
     event.stopPropagation();
     romajiEnabled = !romajiEnabled;
     syncRomajiToggle();
@@ -96,7 +98,7 @@ export function createNowPlaying(onRomajiChange?: (enabled: boolean) => void): N
       artist.textContent = song.artist;
       translationBadge.hidden = !song.hasTranslation || song.isDialect;
       dialectBadge.hidden = !song.hasTranslation || !song.isDialect;
-      romajiBadge.hidden = !song.hasRomaji;
+      romajiButton.hidden = !song.hasRomaji;
       syncRomajiToggle();
       fetchAlbumArt(albumArtQuery(song), artwork, { size: HEADER_ART_SIZE });
 
@@ -113,7 +115,7 @@ export function createNowPlaying(onRomajiChange?: (enabled: boolean) => void): N
       showLogo(isJapanese(song));
     },
     setRomajiAvailable(available) {
-      romajiBadge.hidden = !available;
+      romajiButton.hidden = !available;
     }
   };
 }

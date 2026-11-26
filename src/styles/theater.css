@@ -890,49 +890,7 @@
 
 .badge-toggle {
   cursor: pointer;
-  transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-
-.badge-toggle:hover {
-  border-color: var(--accent-brass);
-  color: var(--theater-text);
-}
-
-.badge-toggle.badge-romaji {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 4px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  background: var(--theater-surface);
-  border-color: rgba(222, 182, 104, 0.45);
-  color: var(--theater-text);
-}
-
-.badge-toggle.badge-romaji[hidden] {
-  display: none;
-}
-
-.badge-toggle.badge-romaji:hover {
-  background: var(--theater-surface-hover);
-  border-color: var(--accent-brass);
-  color: var(--accent-brass);
-}
-
-.badge-toggle.badge-active {
-  background: var(--accent-brass);
-  border-color: var(--accent-brass);
-  color: #131211;
-}
-
-.badge-toggle.badge-romaji.badge-active:hover {
-  background: var(--accent-brass-hover);
-  border-color: var(--accent-brass-hover);
-  color: #131211;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
 }
 
 .badge-toggle.badge-muted {
@@ -1251,6 +1209,37 @@
   color: var(--theater-text);
 }
 .deck-icon-btn.active {
+  color: var(--accent-brass);
+}
+
+.deck-romaji-btn {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  border: 1px solid var(--theater-border);
+  background: var(--theater-surface);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--theater-text-muted);
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.deck-romaji-btn[hidden] {
+  display: none;
+}
+
+.deck-romaji-btn:hover {
+  background: var(--theater-surface-hover);
+  border-color: var(--accent-brass);
+  color: var(--theater-text);
+}
+
+.deck-romaji-btn.active {
+  background: var(--accent-brass-dim);
+  border-color: var(--accent-brass);
   color: var(--accent-brass);
 }
 
