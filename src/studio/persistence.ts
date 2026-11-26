@@ -24,6 +24,7 @@ export function buildPayload(els: StudioElements): SaveLyricsPayload | null {
     globalOffset: state.globalOffset,
     hasTranslation: els.metaHasTranslation.checked,
     isDialect: els.metaIsDialect.checked,
+    hasRomaji: state.activeSong.hasRomaji || state.localLyrics.some(v => !!v.romaji?.length) || undefined,
     lyricsData: state.localLyrics,
     parts: state.parts.length ? state.parts : undefined
   };

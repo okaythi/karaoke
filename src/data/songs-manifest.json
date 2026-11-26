@@ -226,5 +226,17 @@
     "hasTranslation": false,
     "itunesCountry": "jp",
     "shareCode": "7mKx8Q"
+  },
+  {
+    "id": "creepy-nuts-otonoke",
+    "videoFile": "Creepy Nuts - Otonoke.mp4",
+    "title": "Otonoke",
+    "artist": "Creepy Nuts",
+    "language": "ja",
+    "itunesCountry": "jp",
+    "globalOffset": 0,
+    "isDialect": false,
+    "hasTranslation": false,
+    "hasRomaji": true
   }
 ]

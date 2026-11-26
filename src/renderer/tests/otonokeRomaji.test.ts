@@ -1,0 +1,201 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import otonokeData from '../../data/lyrics/creepy-nuts-otonoke.json';
+import { mergeBundledRomaji } from '../../core/script';
+import { validateSongContract } from '../../core/contracts';
+import { createRenderEngine, pieceTiming, wordProgress } from '../renderEngine';
+import type { SongLyricFile } from '../../types/karaoke';
+
+const otonoke = otonokeData as SongLyricFile;
+
+test('Otonoke lyric contract is valid and every verse has complete romaji word groups', () => {
+  const result = validateSongContract(otonoke);
+  assert.equal(result.valid, true, result.errors.join('\n'));
+  assert.equal(otonoke.hasRomaji, true);
+  assert.equal(otonoke.lyricsData.length, 69);
+
+  otonoke.lyricsData.forEach((verse, vIdx) => {
+    assert.ok(verse.romaji && verse.romaji.length > 0, `Verse ${vIdx} missing romaji groups`);
+
+    let expectedIndex = 0;
+    let sliceProgress = 0;
+
+    for (const group of verse.romaji) {
+      assert.ok(group.pieces.length > 0, `Verse ${vIdx} has empty romaji group`);
+      for (const piece of group.pieces) {
+        assert.equal(piece.wordIndex, expectedIndex, `Verse ${vIdx} out-of-order wordIndex`);
+        assert.ok(piece.romaji.length > 0, `Verse ${vIdx} empty romaji text`);
+        if (piece.slice) {
+          assert.ok(Math.abs(piece.slice[0] - sliceProgress) < 1e-9, `Verse ${vIdx} slice gap`);
+          assert.ok(piece.slice[1] > piece.slice[0] && piece.slice[1] <= 1, `Verse ${vIdx} invalid slice bounds`);
+          sliceProgress = piece.slice[1];
+          if (Math.abs(sliceProgress - 1) < 1e-9) {
+            expectedIndex++;
+            sliceProgress = 0;
+          }
+        } else {
+          assert.equal(sliceProgress, 0, `Verse ${vIdx} unfinished slice before word ${expectedIndex}`);
+          expectedIndex++;
+        }
+      }
+    }
+
+    assert.equal(expectedIndex, verse.words.length, `Verse ${vIdx} did not cover all timed words`);
+    assert.equal(sliceProgress, 0, `Verse ${vIdx} left trailing slice`);
+
+    const originalJp = verse.words
+      .map(w => w.word)
+      .filter(w => /[^\x00-\x7f]/.test(w))
+      .join('');
+    const groupedJp = verse.romaji
+      .flatMap(g => g.pieces.map(p => p.japanese ?? ''))
+      .join('');
+    assert.equal(groupedJp, originalJp, `Verse ${vIdx} Japanese characters above romaji must match original`);
+  });
+});
+
+test('non-sliced romaji pieces preserve bit-exact word start/end timings and wipe progress', () => {
+  const verse = otonoke.lyricsData[4]; // 諦めの悪い輩
+  const flatPieces = verse.romaji!.flatMap(g => g.pieces);
+  assert.equal(flatPieces.length, verse.words.length);
+
+  flatPieces.forEach((piece, idx) => {
+    const word = verse.words[idx];
+    const [start, end] = pieceTiming(word.start, word.end, piece.slice);
+    assert.equal(start, word.start);
+    assert.equal(end, word.end);
+
+    const mid = (word.start + word.end) / 2;
+    assert.equal(wordProgress(start, end, mid), wordProgress(word.start, word.end, mid));
+  });
+});
+
+test('mergeBundledRomaji attaches romaji groups onto a live R2 overlay while keeping live timings', () => {
+  const liveOverlay: SongLyricFile = {
+    ...otonoke,
+    hasRomaji: undefined,
+    lyricsData: otonoke.lyricsData.map((verse, idx) => ({
+      verseStart: verse.verseStart + (idx === 4 ? 0.005 : 0),
+      verseEnd: verse.verseEnd + (idx === 4 ? 0.005 : 0),
+      words: verse.words.map(w => ({
+        ...w,
+        start: idx === 4 ? w.start + 0.005 : w.start,
+        end: idx === 4 ? w.end + 0.005 : w.end
+      }))
+    }))
+  };
+
+  const merged = mergeBundledRomaji(liveOverlay, otonoke);
+  assert.equal(merged.hasRomaji, true);
+  assert.equal(merged.lyricsData[4].words[0].start, otonoke.lyricsData[4].words[0].start + 0.005);
+  assert.deepEqual(merged.lyricsData[4].romaji, otonoke.lyricsData[4].romaji);
+});
+
+test('renderEngine switches between Japanese and Romaji mid-syllable with identical wipe progress', () => {
+  globalThis.cancelAnimationFrame ??= () => {};
+  class FakeClassList {
+    set = new Set<string>();
+    add(...names: string[]) { names.forEach(n => this.set.add(n)); }
+    remove(...names: string[]) { names.forEach(n => this.set.delete(n)); }
+    toggle(name: string, force?: boolean) {
+      const on = force === undefined ? !this.set.has(name) : force;
+      if (on) this.set.add(name); else this.set.delete(name);
+      return on;
+    }
+    contains(name: string) { return this.set.has(name); }
+  }
+
+  class FakeStyle {
+    fontSize = '';
+    opacity = '';
+    visibility = '';
+    props = new Map<string, string>();
+    setProperty(k: string, v: string) {
+      this.props.set(k, v);
+    }
+  }
+
+  class FakeElement {
+    innerHTML = '';
+    hidden = false;
+    clientWidth = 800;
+    scrollWidth = 400;
+    clientHeight = 144;
+    scrollHeight = 100;
+    dataset: Record<string, string> = {};
+    classList = new FakeClassList();
+    style = new FakeStyle();
+    childrenParsed: FakeElement[] = [];
+
+    addEventListener() {}
+    removeEventListener() {}
+    contains() { return true; }
+
+    querySelectorAll(selector: string): FakeElement[] {
+      // Parse the minimal span attributes needed to verify wipe targets in both modes.
+      const results: FakeElement[] = [];
+      if (selector === '.word-wrapper') {
+        const matches = this.innerHTML.matchAll(/<span class="word-wrapper[^"]*"[^>]*>/g);
+        for (const _ of matches) results.push(new FakeElement());
+      } else if (selector === '[data-piece-id]') {
+        const matches = this.innerHTML.matchAll(/data-piece-id="(\d+)"/g);
+        for (const m of matches) {
+          const el = new FakeElement();
+          el.dataset.pieceId = m[1];
+          results.push(el);
+        }
+      }
+      this.childrenParsed = results;
+      return results;
+    }
+  }
+
+  const verse = structuredClone(otonoke.lyricsData[4]); // 諦[あきら] | め | の | 悪[わる] | い | 輩[やから]
+  const firstWord = verse.words[0];
+  const midFirstWord = (firstWord.start + firstWord.end) / 2;
+
+  const video = {
+    currentTime: midFirstWord,
+    paused: true,
+    addEventListener() {},
+    removeEventListener() {}
+  } as unknown as HTMLVideoElement;
+
+  const container = new FakeElement() as unknown as HTMLElement;
+  const top = new FakeElement();
+  const bottom = new FakeElement();
+
+  const engine = createRenderEngine({
+    videoElement: video,
+    containerElement: container,
+    topLineElement: top as unknown as HTMLElement,
+    bottomLineElement: bottom as unknown as HTMLElement,
+    lyricsData: [verse]
+  });
+
+  // Default Japanese mode: 6 word-wrappers, first word ("諦") at 50%, second ("め") at 0%.
+  assert.ok(top.innerHTML.includes('data-furi="あきら"'));
+  assert.equal(top.childrenParsed.length, 6);
+  const jpFirstWipe = top.childrenParsed[0].style.props.get('--wipe-progress');
+  assert.equal(jpFirstWipe, `${wordProgress(firstWord.start, firstWord.end, midFirstWord)}%`);
+  assert.equal(top.childrenParsed[1].style.props.get('--wipe-progress'), '0%');
+
+  // Switch to Romaji mode at the exact same timestamp:
+  // "Akirame" has "諦め" above it, and piece 0 ("Akira" + "諦") is at the exact same 50%, while piece 1 ("me" + "め") is 0%!
+  engine.setRomajiMode!(true);
+  assert.ok(top.classList.contains('k-line-romaji'));
+  assert.ok(top.innerHTML.includes('class="romaji-word"'));
+  assert.ok(top.innerHTML.includes('>Akira<'));
+  assert.ok(top.innerHTML.includes('>me<'));
+  assert.ok(top.innerHTML.includes('>諦<'));
+  assert.ok(top.innerHTML.includes('>め<'));
+
+  const piece0Els = top.childrenParsed.filter(el => el.dataset.pieceId === '0');
+  const piece1Els = top.childrenParsed.filter(el => el.dataset.pieceId === '1');
+  assert.equal(piece0Els.length, 2); // Both Japanese furi ("諦") and romaji base ("Akira")
+  assert.equal(piece1Els.length, 2); // Both Japanese furi ("め") and romaji base ("me")
+  for (const el of piece0Els) assert.equal(el.style.props.get('--wipe-progress'), jpFirstWipe);
+  for (const el of piece1Els) assert.equal(el.style.props.get('--wipe-progress'), '0%');
+
+  engine.destroy();
+});

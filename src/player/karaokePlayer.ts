@@ -45,7 +45,7 @@ export function initKaraokeTheater({ showLibrary }: TheaterOptions): void {
   const identity = createIdentity();
   const stage = createStage(video);
   const audioMix = createAudioMix(video);
-  const nowPlaying = createNowPlaying();
+  const nowPlaying = createNowPlaying(enabled => stage.setRomajiMode(enabled));
   const votes = createVotes(identity);
   const views = createViewCounter(video, identity);
   const transport = createTransport(video, () => void togglePlay());
@@ -131,6 +131,7 @@ export function initKaraokeTheater({ showLibrary }: TheaterOptions): void {
 
     const [lyricFile, loadedScore] = await Promise.all([lyrics, score]);
     if (signal.aborted) return;
+    nowPlaying.setRomajiAvailable(Boolean(song.hasRomaji || lyricFile?.hasRomaji || lyricFile?.lyricsData?.some(v => v.romaji?.length)));
     stage.mount({
       songId: song.id,
       title: song.title,

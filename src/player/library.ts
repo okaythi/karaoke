@@ -37,7 +37,8 @@ function createCard(song: SongCatalogItem, colour: string): HTMLElement {
   card.setAttribute('aria-label', `${song.title} by ${song.artist}`);
 
   const placeholder = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='${encodeURIComponent(colour)}'><rect width='44' height='44' rx='4'/></svg>`;
-  const badge = !song.hasTranslation ? ''
+  const badge = !song.hasTranslation
+    ? (song.hasRomaji ? '<span class="badge badge-romaji" title="Romaji Lyrics">ROMAJI</span>' : '')
     : song.isDialect ? '<span class="badge badge-dialect" title="Dialect Vernacular">Dialect</span>'
     : '<span class="badge badge-trans" title="Localized Translation">SUB</span>';
   card.innerHTML = `

@@ -9,6 +9,21 @@ export interface Word {
   furigana?: string;
 }
 
+export interface RomajiPiece {
+  /** Index into `verse.words` driving this piece's timing and click-to-seek. */
+  wordIndex: number;
+  /** Romanized syllable or word segment rendered on the main baseline. */
+  romaji: string;
+  /** Original Japanese characters rendered centered above the romaji word (omitted for Latin words). */
+  japanese?: string;
+  /** Optional `[startRatio, endRatio]` within `verse.words[wordIndex]` when a single timed kanji token spans two lexical romaji words. */
+  slice?: [number, number];
+}
+
+export interface RomajiWordGroup {
+  pieces: RomajiPiece[];
+}
+
 export interface Verse {
   verseStart: number;
   verseEnd: number;
@@ -16,6 +31,7 @@ export interface Verse {
   /** Shared words with identical timing; independent vocals remain separate verses. */
   speakers?: string[];
   translation?: string;
+  romaji?: RomajiWordGroup[];
   words: Word[];
 }
 
@@ -46,6 +62,7 @@ export interface SongMetadata {
   globalOffset: number;
   hasTranslation: boolean;
   isDialect: boolean;
+  hasRomaji?: boolean;
   instrumentalFile?: string;
   support?: boolean | SupportItem[];
   supportItems?: SupportItem[];
@@ -80,6 +97,7 @@ export interface SaveLyricsPayload {
   globalOffset: number;
   isDialect?: boolean;
   hasTranslation?: boolean;
+  hasRomaji?: boolean;
   support?: boolean | SupportItem[];
   supportItems?: SupportItem[];
   shareCode?: string;

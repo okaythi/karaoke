@@ -6,6 +6,7 @@ import { byId } from './dom';
 
 export interface NowPlaying {
   show(song: SongCatalogItem): void;
+  setRomajiAvailable(available: boolean): void;
 }
 
 /** The header cover is 40px wide; this covers a 3x screen. */
@@ -25,18 +26,20 @@ function supportLinks(song: SongCatalogItem): SupportItem[] {
 }
 
 /** The header's account of the playing song: cover, title, artist, badges and ways to support the artist. */
-export function createNowPlaying(): NowPlaying {
+export function createNowPlaying(onRomajiChange?: (enabled: boolean) => void): NowPlaying {
   const artwork = byId<HTMLImageElement>('active-track-art');
   const title = byId('active-track-title-text');
   const artist = byId('active-track-artist');
   const translationBadge = byId<HTMLButtonElement>('badge-translation');
   const dialectBadge = byId<HTMLButtonElement>('badge-dialect');
+  const romajiBadge = byId<HTMLButtonElement>('badge-romaji');
   const support = byId('support-dropdown-container');
   const supportButton = byId<HTMLButtonElement>('support-artist-btn');
   const supportMenu = byId('support-menu');
   const logoFrame = byId('brand-logo-frame');
   let logoTimer: ReturnType<typeof setTimeout> | undefined;
   let subtitlesVisible = true;
+  let romajiEnabled = false;
 
   const syncSubtitleToggles = () => {
     document.documentElement.classList.toggle('hide-translations', !subtitlesVisible);
@@ -53,6 +56,18 @@ export function createNowPlaying(): NowPlaying {
   };
   translationBadge.addEventListener('click', toggleSubtitles);
   dialectBadge.addEventListener('click', toggleSubtitles);
+
+  const syncRomajiToggle = () => {
+    romajiBadge.setAttribute('aria-pressed', String(romajiEnabled));
+    romajiBadge.classList.toggle('badge-active', romajiEnabled);
+    romajiBadge.title = romajiEnabled ? 'Switch to Japanese Lyrics' : 'Switch to Romaji Lyrics';
+  };
+  romajiBadge.addEventListener('click', event => {
+    event.stopPropagation();
+    romajiEnabled = !romajiEnabled;
+    syncRomajiToggle();
+    onRomajiChange?.(romajiEnabled);
+  });
 
   supportButton.addEventListener('click', event => {
     event.stopPropagation();
@@ -81,6 +96,8 @@ export function createNowPlaying(): NowPlaying {
       artist.textContent = song.artist;
       translationBadge.hidden = !song.hasTranslation || song.isDialect;
       dialectBadge.hidden = !song.hasTranslation || !song.isDialect;
+      romajiBadge.hidden = !song.hasRomaji;
+      syncRomajiToggle();
       fetchAlbumArt(albumArtQuery(song), artwork, { size: HEADER_ART_SIZE });
 
       const links = supportLinks(song);
@@ -94,6 +111,9 @@ export function createNowPlaying(): NowPlaying {
       `).join('');
 
       showLogo(isJapanese(song));
+    },
+    setRomajiAvailable(available) {
+      romajiBadge.hidden = !available;
     }
   };
 }

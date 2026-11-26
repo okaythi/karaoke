@@ -24,6 +24,8 @@ export interface Stage {
   clear(): void;
   /** Puts a song's lyrics and score under the video. With both, the lyrics take a single line beneath the score. */
   mount(content: StageContent): void;
+  /** Switches romaji display mode on the active lyric renderer without interrupting playback. */
+  setRomajiMode(enabled: boolean): void;
   /** A message over the video, or a spinner while `loading`; an empty message removes it. */
   showStatus(message: string, loading?: boolean): void;
 }
@@ -45,6 +47,7 @@ export function createStage(video: HTMLVideoElement): Stage {
   const frame = video.closest<HTMLElement>('.video-frame-container');
   let lyrics: RenderEngineController | null = null;
   let score: ScoreViewController | null = null;
+  let romajiMode = false;
 
   // The frame takes the shape of the video once its dimensions are known.
   const fitFrame = () => {
@@ -85,13 +88,18 @@ export function createStage(video: HTMLVideoElement): Stage {
         parts,
         globalOffset,
         lineMode: withScore ? 'single' : 'dual',
-        letterboxBars: letterbox
+        letterboxBars: letterbox,
+        romajiMode
       });
       if (loaded) {
         // The view measures its container, which must be laid out first.
         scoreContainer.hidden = false;
         score = loaded.createView(video, scoreContainer, loaded.bundle);
       }
+    },
+    setRomajiMode(enabled) {
+      romajiMode = enabled;
+      lyrics?.setRomajiMode?.(enabled);
     },
     showStatus(message, loading = false) {
       status.replaceChildren();

@@ -20,11 +20,14 @@ export interface RenderEngineOptions {
   lineMode?: LineMode;
   /** Places the rightmost singer in the top video bar and leftmost singer in the bottom video bar. */
   letterboxBars?: boolean;
+  /** Displays romanized words on the main baseline with the Japanese words aligned above each word. */
+  romajiMode?: boolean;
 }
 
 export interface RenderEngineController {
   destroy: () => void;
   setLineMode: (mode: LineMode) => void;
+  setRomajiMode?: (enabled: boolean) => void;
   /** Redraw changed timestamps without remounting the lyric renderer. */
   refreshTimings: () => void;
 }
@@ -37,6 +40,8 @@ const FADE_OUT_GRACE = 0.6;
 const UNTIMED_WORD_SECONDS = 1.2;
 /** Verses longer than this are set smaller. */
 const DENSE_VERSE_CHARS = 28;
+/** Romanized verses longer than this are set smaller. */
+const DENSE_ROMAJI_CHARS = 46;
 /** No verse is on this line, and none has been since the last reset. */
 const UNMOUNTED = -2;
 
@@ -48,17 +53,32 @@ export const wordProgress = (start: number, end: number, time: number): number =
   return ((time - start) / (wordEnd - start)) * 100;
 };
 
+/** One timed wipe unit mapped to a `Verse.words` entry (and optional sub-slice) plus its DOM spans. */
+interface WipeTarget {
+  wordIndex: number;
+  slice?: [number, number];
+  elements: HTMLElement[];
+}
+
 /** One physical lyric line and the verse it currently shows. */
 interface LyricLine {
   readonly element: HTMLElement;
   verseIndex: number;
-  words: HTMLElement[];
-  /** Last wipe written per word; unchanged words are not touched again. */
+  targets: WipeTarget[];
+  /** Last wipe written per target; unchanged targets are not touched again. */
   written: number[];
+  emphasized: boolean;
 }
 
 const speakerKey = (speaker?: string): string =>
   speaker?.replace(/<[^>]*>/g, '').replace(/:$/, '').trim().toLowerCase() || '';
+
+/** Effective `[start, end]` window for a piece referencing `word` with an optional `[s0, s1]` slice. */
+export const pieceTiming = (start: number, end: number, slice?: [number, number]): [number, number] => {
+  if (!slice || end <= start) return [start, end];
+  const span = end - start;
+  return [start + span * slice[0], start + span * slice[1]];
+};
 
 /**
  * Draws the sung verse and the one after it, wiping each word as it is sung.
@@ -75,12 +95,57 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
   const lyrics = (options.lyricsData || []).filter(verse => verse && Array.isArray(verse.words) && verse.words.length > 0);
   autoHealTimings(lyrics);
   const globalOffset = options.globalOffset || 0;
-  const top: LyricLine = { element: options.topLineElement, verseIndex: UNMOUNTED, words: [], written: [] };
-  const bottom: LyricLine = { element: options.bottomLineElement, verseIndex: UNMOUNTED, words: [], written: [] };
+  const top: LyricLine = { element: options.topLineElement, verseIndex: UNMOUNTED, targets: [], written: [], emphasized: false };
+  const bottom: LyricLine = { element: options.bottomLineElement, verseIndex: UNMOUNTED, targets: [], written: [], emphasized: false };
   let singleLine = false;
+  let romajiMode = Boolean(options.romajiMode);
   let lastTime = NaN;
 
+  const isRomajiVerse = (verse: Verse): boolean => romajiMode && Boolean(verse.romaji?.length);
+
+  const romajiVerseHtml = (verse: Verse): string => {
+    const groups = verse.romaji!;
+    const verseHasJapanese = groups.some(group => group.pieces.some(piece => !!piece.japanese));
+    let pieceId = 0;
+    const words = groups.map(group => {
+      const groupPieces = group.pieces.map(piece => {
+        const id = pieceId++;
+        const word = verse.words[piece.wordIndex];
+        const timed = word && isTimed(word);
+        const [pStart] = timed ? pieceTiming(word.start, word.end, piece.slice) : [0, 0];
+        const startAttr = timed ? ` data-start="${pStart}"` : '';
+        return { id, piece, startAttr, firstStart: timed ? pStart : undefined };
+      });
+      const firstTimed = groupPieces.find(entry => entry.firstStart !== undefined)?.firstStart;
+      const groupStartAttr = firstTimed !== undefined ? ` data-start="${firstTimed}"` : '';
+      const groupHasJapanese = groupPieces.some(entry => !!entry.piece.japanese);
+
+      const furiRow = !verseHasJapanese
+        ? ''
+        : groupHasJapanese
+          ? `<span class="romaji-furi" aria-hidden="true">${groupPieces
+              .filter(entry => !!entry.piece.japanese)
+              .map(entry => {
+                const jp = lyricHtml(entry.piece.japanese!);
+                return `<span class="romaji-furi-piece" data-piece-id="${entry.id}"${entry.startAttr}><span class="word-base">${jp}</span><span class="word-highlight" aria-hidden="true">${jp}</span></span>`;
+              })
+              .join('')}</span>`
+          : '<span class="romaji-furi romaji-furi-empty" aria-hidden="true"></span>';
+
+      const baseRow = `<span class="romaji-base-row">${groupPieces
+        .map(entry => {
+          const romaji = lyricHtml(entry.piece.romaji.replace(/\r?\n/g, ' '));
+          return `<span class="word-wrapper word-romaji" data-piece-id="${entry.id}"${entry.startAttr}><span class="word-base">${romaji}</span><span class="word-highlight" aria-hidden="true">${romaji}</span></span>`;
+        })
+        .join('')}</span>`;
+
+      return `<span class="romaji-word"${groupStartAttr}>${furiRow}${baseRow}</span>`;
+    }).join('');
+    return verse.translation ? `${words}<span class="k-line-translation">${lyricHtml(verse.translation)}</span>` : words;
+  };
+
   const verseHtml = (verse: Verse): string => {
+    if (isRomajiVerse(verse)) return romajiVerseHtml(verse);
     const words = verse.words.map(word => {
       const hasBreak = !singleLine && /\r?\n/.test(word.word);
       const text = lyricHtml(word.word.replace(/\r?\n/g, singleLine ? ' ' : ''));
@@ -101,48 +166,80 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
     line.verseIndex = target;
     const verse = lyrics[target];
     if (verse) {
+      const useRomaji = isRomajiVerse(verse);
       line.element.innerHTML = verseHtml(verse);
-      line.words = Array.from(line.element.querySelectorAll<HTMLElement>('.word-wrapper'));
+      if (useRomaji) {
+        const flatPieces = verse.romaji!.flatMap(group => group.pieces);
+        const byPiece: HTMLElement[][] = flatPieces.map(() => []);
+        for (const el of line.element.querySelectorAll<HTMLElement>('[data-piece-id]')) {
+          const idx = Number(el.dataset.pieceId);
+          if (byPiece[idx]) byPiece[idx].push(el);
+        }
+        line.targets = flatPieces.map((piece, idx) => ({
+          wordIndex: piece.wordIndex,
+          slice: piece.slice,
+          elements: byPiece[idx]
+        }));
+        const romajiChars = verse.romaji!.reduce(
+          (sum, group) => sum + group.pieces.reduce((s, piece) => s + piece.romaji.length, 0),
+          Math.max(0, verse.romaji!.length - 1)
+        );
+        line.element.classList.toggle('k-line-dense', romajiChars > DENSE_ROMAJI_CHARS);
+        line.element.classList.add('k-line-romaji');
+        line.element.classList.remove('k-line-has-ruby');
+      } else {
+        const wrappers = Array.from(line.element.querySelectorAll<HTMLElement>('.word-wrapper'));
+        line.targets = wrappers.map((el, idx) => ({ wordIndex: idx, elements: [el] }));
+        line.element.classList.toggle('k-line-dense', verse.words.reduce((sum, word) => sum + word.word.length, 0) > DENSE_VERSE_CHARS);
+        line.element.classList.remove('k-line-romaji');
+        line.element.classList.toggle('k-line-has-ruby', verse.words.some(word => !!word.furigana));
+      }
       line.written = [];
-      line.element.classList.toggle('k-line-dense', verse.words.reduce((sum, word) => sum + word.word.length, 0) > DENSE_VERSE_CHARS);
-      line.element.classList.toggle('k-line-has-ruby', verse.words.some(word => !!word.furigana));
       line.element.dataset.speaker = speakerKey(verse.speaker);
       line.element.style.visibility = 'visible';
     } else if (!stageEmpty) {
       line.element.innerHTML = '';
-      line.words = [];
-      line.element.classList.remove('k-line-has-ruby');
+      line.targets = [];
+      line.element.classList.remove('k-line-has-ruby', 'k-line-romaji');
       line.element.style.visibility = 'hidden';
     }
     // Otherwise the stage is fading out, and the old words stay in place under the fade.
     return true;
   };
 
-  const wipe = (line: LyricLine, time: number, active: number, recent: number) => {
+  const wipe = (line: LyricLine, time: number, active: number, recent: number): boolean => {
     const verse = lyrics[line.verseIndex];
-    if (!verse) return;
+    if (!verse) return false;
     const isActive = line.verseIndex === active;
     const isRecent = line.verseIndex === recent;
+    const nowEmphasized = isActive || isRecent;
+    const emphasisChanged = line.emphasized !== nowEmphasized;
+    line.emphasized = nowEmphasized;
     const isPast = (active !== -1 && line.verseIndex < active) || isRecent || (verse.verseEnd > verse.verseStart && time >= verse.verseEnd);
-    line.element.classList.toggle('k-line-active', isActive || isRecent);
-    line.element.classList.toggle('k-line-idle', !isActive && !isRecent);
-    verse.words.forEach((word, index) => {
-      const element = line.words[index];
-      if (!element) return;
+    line.element.classList.toggle('k-line-active', nowEmphasized);
+    line.element.classList.toggle('k-line-idle', !nowEmphasized);
+    line.targets.forEach((target, index) => {
+      const word = verse.words[target.wordIndex];
+      if (!word || !target.elements.length) return;
+      const [start, end] = pieceTiming(word.start, word.end, target.slice);
       const progress = !isTimed(word)
         ? 0
-        : isPast || (time >= word.end && word.end > word.start)
+        : isPast || (time >= end && end > start)
         ? 100
         : isActive
-        ? wordProgress(word.start, word.end, time)
+        ? wordProgress(start, end, time)
         : 0;
       if (line.written[index] === progress) return;
       line.written[index] = progress;
-      element.style.setProperty('--wipe-progress', `${progress}%`);
+      const value = `${progress}%`;
+      for (const el of target.elements) {
+        el.style.setProperty('--wipe-progress', value);
+      }
     });
+    return emphasisChanged;
   };
 
-  // Fits the lyrics when a verse changes or the stage is resized,
+  // Fits the lyrics when a verse changes, active sizing flips, or the stage is resized,
   // so measurement stays out of the per-frame wipe.
   const fitLines = () => {
     top.element.style.fontSize = '';
@@ -156,10 +253,10 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
       return;
     }
     if (!containerElement.clientHeight) return;
-    for (let pass = 0; pass < 2 && containerElement.scrollHeight > containerElement.clientHeight; pass++) {
-      const ratio = Math.max(0.75, containerElement.clientHeight / containerElement.scrollHeight);
+    for (let pass = 0; pass < 3 && containerElement.scrollHeight > containerElement.clientHeight; pass++) {
+      const ratio = Math.max(0.72, (containerElement.clientHeight - 2) / containerElement.scrollHeight);
       for (const line of [top, bottom]) {
-        if (!line.words.length) continue;
+        if (!line.targets.length) continue;
         const size = parseFloat(getComputedStyle(line.element).fontSize);
         line.element.style.fontSize = `${(size * ratio).toFixed(2)}px`;
       }
@@ -169,8 +266,8 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
   const onLineClick = (line: LyricLine, event: MouseEvent) => {
     const verse = lyrics[line.verseIndex];
     if (!verse) return;
-    const wordEl = (event.target as Element | null)?.closest<HTMLElement>('.word-wrapper[data-start]');
-    const start = wordEl ? Number(wordEl.dataset.start) : verse.verseStart;
+    const wordEl = (event.target as Element | null)?.closest<HTMLElement>('[data-start]');
+    const start = wordEl && line.element.contains(wordEl) ? Number(wordEl.dataset.start) : verse.verseStart;
     if (Number.isFinite(start) && start >= 0) {
       videoElement.currentTime = Math.max(0, start + globalOffset);
     }
@@ -215,11 +312,12 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
     const bottomChanged = mount(bottom, bottomTarget, focus === -1);
 
     containerElement.style.opacity = focus === -1 ? '0' : '1';
+    let emphasisChanged = false;
     if (focus !== -1) {
-      wipe(top, time, active, recent);
-      wipe(bottom, time, active, recent);
+      emphasisChanged = wipe(top, time, active, recent) || emphasisChanged;
+      emphasisChanged = wipe(bottom, time, active, recent) || emphasisChanged;
     }
-    if (topChanged || bottomChanged) fitLines();
+    if (topChanged || bottomChanged || emphasisChanged) fitLines();
   };
 
   const frames = followPlayback(videoElement, draw);
@@ -228,12 +326,25 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
     frames.draw();
   };
 
+  const syncRomajiClass = () => {
+    containerElement.classList.toggle('lyrics-romaji-mode', romajiMode && lyrics.some(v => !!v.romaji?.length));
+  };
+
   const setLineMode = (mode: LineMode) => {
     singleLine = mode === 'single';
     containerElement.classList.toggle('lyrics-single-line', singleLine);
     // The score's lyric lane never reserves a second verse.
     bottom.element.hidden = singleLine;
     top.verseIndex = bottom.verseIndex = UNMOUNTED;
+    syncRomajiClass();
+    redraw();
+  };
+
+  const setRomajiMode = (enabled: boolean) => {
+    if (romajiMode === enabled) return;
+    romajiMode = enabled;
+    top.verseIndex = bottom.verseIndex = UNMOUNTED;
+    syncRomajiClass();
     redraw();
   };
 
@@ -249,10 +360,13 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
       bottom.element.removeEventListener('click', onBottomClick);
       top.element.style.fontSize = '';
       bottom.element.style.fontSize = '';
-      containerElement.classList.remove('lyrics-single-line');
+      top.element.classList.remove('k-line-romaji', 'k-line-has-ruby');
+      bottom.element.classList.remove('k-line-romaji', 'k-line-has-ruby');
+      containerElement.classList.remove('lyrics-single-line', 'lyrics-romaji-mode');
       bottom.element.hidden = false;
     },
     setLineMode,
+    setRomajiMode,
     refreshTimings: redraw
   };
 }

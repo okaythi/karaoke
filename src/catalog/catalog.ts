@@ -1,4 +1,5 @@
 import { mediaUrl } from '../core/media';
+import { mergeBundledRomaji } from '../core/script';
 import { parseSongInfoFromFilename, canonicalSongId } from '../core/tokenizer';
 import manifestData from '../data/songs-manifest.json';
 import { isProtectedSong, PROTECTED_MEDIA_PATH, PROTECTED_SONG_ID } from '../security/protectedSong.js';
@@ -158,7 +159,7 @@ export async function loadLyrics(songId: string, options: { live?: boolean; sign
     options.live === false ? null : fetchLiveLyrics(songId, options.signal),
     loadBundledLyrics(songId)
   ]);
-  const file = live ?? bundled;
+  const file = live ? mergeBundledRomaji(live, bundled) : bundled;
   if (!file) console.warn(`[catalog] no lyrics found for "${songId}"`);
   return file && withSpeakers(file, songId);
 }
