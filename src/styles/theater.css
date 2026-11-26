@@ -898,10 +898,41 @@
   color: var(--theater-text);
 }
 
-.badge-toggle.badge-active {
-  background: var(--accent-brass-dim);
+.badge-toggle.badge-romaji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--theater-surface);
+  border-color: rgba(222, 182, 104, 0.45);
+  color: var(--theater-text);
+}
+
+.badge-toggle.badge-romaji[hidden] {
+  display: none;
+}
+
+.badge-toggle.badge-romaji:hover {
+  background: var(--theater-surface-hover);
   border-color: var(--accent-brass);
   color: var(--accent-brass);
+}
+
+.badge-toggle.badge-active {
+  background: var(--accent-brass);
+  border-color: var(--accent-brass);
+  color: #131211;
+}
+
+.badge-toggle.badge-romaji.badge-active:hover {
+  background: var(--accent-brass-hover);
+  border-color: var(--accent-brass-hover);
+  color: #131211;
 }
 
 .badge-toggle.badge-muted {
