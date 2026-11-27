@@ -2637,7 +2637,7 @@
       "words": [
         {
           "word": "四尺",
-          "furigana": "ししゃく",
+          "furigana": "よんしゃく",
           "start": 28.7758,
           "end": 29.28,
           "timed": true,
@@ -2645,7 +2645,7 @@
         },
         {
           "word": "四寸",
-          "furigana": "しすん",
+          "furigana": "よんすん",
           "start": 29.2924,
           "end": 29.6472,
           "timed": true,
@@ -2653,7 +2653,7 @@
         },
         {
           "word": "四分",
-          "furigana": "しぶ",
+          "furigana": "よんぶ",
           "start": 29.6472,
           "end": 29.955,
           "timed": true,
@@ -2722,7 +2722,7 @@
           "pieces": [
             {
               "wordIndex": 0,
-              "romaji": "Shishaku",
+              "romaji": "Yonshaku",
               "japanese": "四尺"
             }
           ],
@@ -2732,7 +2732,7 @@
           "pieces": [
             {
               "wordIndex": 1,
-              "romaji": "shisun",
+              "romaji": "yonsun",
               "japanese": "四寸"
             }
           ],
@@ -2742,7 +2742,7 @@
           "pieces": [
             {
               "wordIndex": 2,
-              "romaji": "shibu",
+              "romaji": "yonbu",
               "japanese": "四分"
             },
             {
@@ -2751,7 +2751,7 @@
               "japanese": "様"
             }
           ],
-          "gloss": "Shishaku-shisun-shibu-sama (urban legend spirit)"
+          "gloss": "Yonshaku-yonsun-yonbu-sama (urban legend spirit)"
         },
         {
           "pieces": [
