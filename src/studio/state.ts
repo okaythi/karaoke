@@ -15,6 +15,7 @@ export const state: StudioState = {
   loopEnd: 0,
   loopEnabled: false,
   globalOffset: 0,
+  timingRevision: 0,
   currentV: 0,
   currentW: 0,
   playbackRate: 1.0,

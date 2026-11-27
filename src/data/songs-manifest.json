@@ -238,6 +238,7 @@
     "isDialect": false,
     "hasTranslation": false,
     "hasRomaji": true,
-    "hasGloss": true
+    "hasGloss": true,
+    "timingRevision": 1
   }
 ]

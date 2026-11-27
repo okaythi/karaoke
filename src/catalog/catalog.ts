@@ -1,5 +1,5 @@
 import { mediaUrl } from '../core/media';
-import { mergeBundledRomaji } from '../core/script';
+import { resolveLyricSource } from '../core/script';
 import { parseSongInfoFromFilename, canonicalSongId } from '../core/tokenizer';
 import manifestData from '../data/songs-manifest.json';
 import { isProtectedSong, PROTECTED_MEDIA_PATH, PROTECTED_SONG_ID } from '../security/protectedSong.js';
@@ -150,16 +150,16 @@ function withSpeakers(file: SongLyricFile, songId: string): SongLyricFile {
 
 /**
  * A song's word and verse timings. A live overlay in R2 wins over the file
- * bundled from git, so a save in the studio shows without a deploy; the two
- * are requested together. `live: false` (the catalog saw no overlay) skips
- * the overlay request.
+ * bundled from git unless the bundled file carries a newer `timingRevision`,
+ * so a save in the studio shows without a deploy while newer git re-syncs
+ * are never shadowed by stale overlays. `live: false` skips the overlay fetch.
  */
 export async function loadLyrics(songId: string, options: { live?: boolean; signal?: AbortSignal } = {}): Promise<SongLyricFile | null> {
   const [live, bundled] = await Promise.all([
     options.live === false ? null : fetchLiveLyrics(songId, options.signal),
     loadBundledLyrics(songId)
   ]);
-  const file = live ? mergeBundledRomaji(live, bundled) : bundled;
+  const file = resolveLyricSource(live, bundled);
   if (!file) console.warn(`[catalog] no lyrics found for "${songId}"`);
   return file && withSpeakers(file, songId);
 }

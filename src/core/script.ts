@@ -56,3 +56,13 @@ export function mergeBundledRomaji(live: SongLyricFile, bundled: SongLyricFile |
     lyricsData
   };
 }
+
+/**
+ * Resolves live R2 overlay vs git-bundled lyric file: bundled wins when its
+ * `timingRevision` is newer than the overlay's, while newer Studio saves win.
+ */
+export function resolveLyricSource(live: SongLyricFile | null, bundled: SongLyricFile | null): SongLyricFile | null {
+  if (!live) return bundled;
+  if (bundled && (bundled.timingRevision ?? 0) > (live.timingRevision ?? 0)) return bundled;
+  return mergeBundledRomaji(live, bundled);
+}

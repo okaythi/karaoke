@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import otonokeData from '../../data/lyrics/creepy-nuts-otonoke.json';
-import { mergeBundledRomaji } from '../../core/script';
+import { mergeBundledRomaji, resolveLyricSource } from '../../core/script';
 import { validateSongContract } from '../../core/contracts';
 import { createRenderEngine, pieceTiming, wordProgress } from '../renderEngine';
 import type { SongLyricFile } from '../../types/karaoke';
@@ -235,4 +235,23 @@ test('mergeBundledRomaji attaches bundled glosses onto a live overlay that alrea
   assert.equal(merged.hasGloss, true);
   assert.equal(merged.lyricsData[4].romaji![0].gloss, otonoke.lyricsData[4].romaji![0].gloss);
   assert.equal(merged.lyricsData[4].romaji![1].gloss, undefined);
+});
+
+test('resolveLyricSource prefers newer bundled timingRevision over stale live overlay, and newer live Studio saves over bundled', () => {
+  const staleLive: SongLyricFile = {
+    ...otonoke,
+    timingRevision: undefined,
+    lyricsData: otonoke.lyricsData.map(v => ({
+      ...v,
+      words: v.words.map(w => ({ ...w, start: w.start + 0.25, end: w.end + 0.25 }))
+    }))
+  };
+  const newerBundled: SongLyricFile = { ...otonoke, timingRevision: 1 };
+
+  const pickedBundled = resolveLyricSource(staleLive, newerBundled)!;
+  assert.equal(pickedBundled.lyricsData[0].words[0].start, newerBundled.lyricsData[0].words[0].start);
+
+  const newerLiveSave: SongLyricFile = { ...staleLive, timingRevision: 2 };
+  const pickedLive = resolveLyricSource(newerLiveSave, newerBundled)!;
+  assert.equal(pickedLive.lyricsData[0].words[0].start, newerLiveSave.lyricsData[0].words[0].start);
 });

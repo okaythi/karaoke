@@ -66,6 +66,8 @@ export interface SongMetadata {
   isDialect: boolean;
   hasRomaji?: boolean;
   hasGloss?: boolean;
+  /** Monotonic revision so newer bundled timings supersede older R2 live overlays, while subsequent Studio saves supersede bundled. */
+  timingRevision?: number;
   instrumentalFile?: string;
   support?: boolean | SupportItem[];
   supportItems?: SupportItem[];
@@ -102,6 +104,7 @@ export interface SaveLyricsPayload {
   hasTranslation?: boolean;
   hasRomaji?: boolean;
   hasGloss?: boolean;
+  timingRevision?: number;
   support?: boolean | SupportItem[];
   supportItems?: SupportItem[];
   shareCode?: string;

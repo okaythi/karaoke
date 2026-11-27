@@ -17,6 +17,7 @@ export interface StudioState {
   loopEnd: number;
   loopEnabled: boolean;
   globalOffset: number;
+  timingRevision: number;
   currentV: number;
   currentW: number;
   playbackRate: number;

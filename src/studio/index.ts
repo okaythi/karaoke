@@ -206,6 +206,7 @@ export async function bootstrapStudio(): Promise<void> {
 
     // Load Lyrics
     const lyricsDoc = await loadLyrics(song.id);
+    state.timingRevision = lyricsDoc?.timingRevision ?? 0;
     const parsedLyrics = lyricsDoc?.lyricsData ? JSON.parse(JSON.stringify(lyricsDoc.lyricsData)) : [];
     state.localLyrics = cleanVersePunctuation(parsedLyrics);
     state.parts = collectParts(state.localLyrics, lyricsDoc?.parts ?? []);

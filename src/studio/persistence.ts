@@ -25,6 +25,8 @@ export function buildPayload(els: StudioElements): SaveLyricsPayload | null {
     hasTranslation: els.metaHasTranslation.checked,
     isDialect: els.metaIsDialect.checked,
     hasRomaji: state.activeSong.hasRomaji || state.localLyrics.some(v => !!v.romaji?.length) || undefined,
+    hasGloss: state.activeSong.hasGloss || state.localLyrics.some(v => v.romaji?.some(g => Boolean(g.gloss))) || undefined,
+    timingRevision: (state.timingRevision ?? 0) + 1,
     lyricsData: state.localLyrics,
     parts: state.parts.length ? state.parts : undefined
   };
@@ -65,6 +67,7 @@ export async function saveMaster(
       setTimeout(() => { els.btnSaveMaster.textContent = 'Save (Ctrl+S)'; }, 1500);
       showToast(`Saved to local Git repository: src/data/lyrics/${payload.id}.json`);
       if (state.activeSong) state.activeSong.hasLyrics = true;
+      state.timingRevision = payload.timingRevision ?? state.timingRevision;
       onSongSaved();
       return;
     }
@@ -90,6 +93,7 @@ export async function saveMaster(
       }
       showToast(msg);
       if (state.activeSong) state.activeSong.hasLyrics = true;
+      state.timingRevision = payload.timingRevision ?? state.timingRevision;
       onSongSaved();
       return;
     }
