@@ -237,6 +237,7 @@
     "globalOffset": 0,
     "isDialect": false,
     "hasTranslation": false,
-    "hasRomaji": true
+    "hasRomaji": true,
+    "hasGloss": true
   }
 ]

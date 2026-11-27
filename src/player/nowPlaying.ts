@@ -7,6 +7,7 @@ import { byId } from './dom';
 export interface NowPlaying {
   show(song: SongCatalogItem): void;
   setRomajiAvailable(available: boolean): void;
+  setGlossAvailable(available: boolean): void;
 }
 
 /** The header cover is 40px wide; this covers a 3x screen. */
@@ -25,14 +26,20 @@ function supportLinks(song: SongCatalogItem): SupportItem[] {
   return song.supportItems ?? (Array.isArray(song.support) ? song.support : []);
 }
 
+export interface NowPlayingCallbacks {
+  onRomajiChange?: (enabled: boolean) => void;
+  onGlossChange?: (enabled: boolean) => void;
+}
+
 /** The header's account of the playing song: cover, title, artist, badges and ways to support the artist. */
-export function createNowPlaying(onRomajiChange?: (enabled: boolean) => void): NowPlaying {
+export function createNowPlaying(callbacks: NowPlayingCallbacks = {}): NowPlaying {
   const artwork = byId<HTMLImageElement>('active-track-art');
   const title = byId('active-track-title-text');
   const artist = byId('active-track-artist');
   const translationBadge = byId<HTMLButtonElement>('badge-translation');
   const dialectBadge = byId<HTMLButtonElement>('badge-dialect');
   const romajiButton = byId<HTMLButtonElement>('deck-romaji-btn');
+  const glossButton = byId<HTMLButtonElement>('deck-gloss-btn');
   const support = byId('support-dropdown-container');
   const supportButton = byId<HTMLButtonElement>('support-artist-btn');
   const supportMenu = byId('support-menu');
@@ -40,6 +47,7 @@ export function createNowPlaying(onRomajiChange?: (enabled: boolean) => void): N
   let logoTimer: ReturnType<typeof setTimeout> | undefined;
   let subtitlesVisible = true;
   let romajiEnabled = false;
+  let glossEnabled = false;
 
   const syncSubtitleToggles = () => {
     document.documentElement.classList.toggle('hide-translations', !subtitlesVisible);
@@ -68,7 +76,21 @@ export function createNowPlaying(onRomajiChange?: (enabled: boolean) => void): N
     event.stopPropagation();
     romajiEnabled = !romajiEnabled;
     syncRomajiToggle();
-    onRomajiChange?.(romajiEnabled);
+    callbacks.onRomajiChange?.(romajiEnabled);
+  });
+
+  const syncGlossToggle = () => {
+    glossButton.setAttribute('aria-pressed', String(glossEnabled));
+    glossButton.classList.toggle('active', glossEnabled);
+    const label = glossEnabled ? 'Hide Word Translations on Hover' : 'Show Word Translations on Hover';
+    glossButton.title = label;
+    glossButton.setAttribute('aria-label', label);
+  };
+  glossButton.addEventListener('click', event => {
+    event.stopPropagation();
+    glossEnabled = !glossEnabled;
+    syncGlossToggle();
+    callbacks.onGlossChange?.(glossEnabled);
   });
 
   supportButton.addEventListener('click', event => {
@@ -99,7 +121,9 @@ export function createNowPlaying(onRomajiChange?: (enabled: boolean) => void): N
       translationBadge.hidden = !song.hasTranslation || song.isDialect;
       dialectBadge.hidden = !song.hasTranslation || !song.isDialect;
       romajiButton.hidden = !song.hasRomaji;
+      glossButton.hidden = !song.hasGloss;
       syncRomajiToggle();
+      syncGlossToggle();
       fetchAlbumArt(albumArtQuery(song), artwork, { size: HEADER_ART_SIZE });
 
       const links = supportLinks(song);
@@ -116,6 +140,9 @@ export function createNowPlaying(onRomajiChange?: (enabled: boolean) => void): N
     },
     setRomajiAvailable(available) {
       romajiButton.hidden = !available;
+    },
+    setGlossAvailable(available) {
+      glossButton.hidden = !available;
     }
   };
 }

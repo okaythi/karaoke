@@ -9,6 +9,7 @@
   "hasTranslation": false,
   "isDialect": false,
   "hasRomaji": true,
+  "hasGloss": true,
   "lyricsData": [
     {
       "verseStart": 0.827,
@@ -1257,7 +1258,8 @@
               "romaji": "me",
               "japanese": "め"
             }
-          ]
+          ],
+          "gloss": "giving up"
         },
         {
           "pieces": [
@@ -1280,7 +1282,8 @@
               "romaji": "i",
               "japanese": "い"
             }
-          ]
+          ],
+          "gloss": "bad at / stubborn"
         },
         {
           "pieces": [
@@ -1289,7 +1292,8 @@
               "romaji": "yakara",
               "japanese": "輩"
             }
-          ]
+          ],
+          "gloss": "lot / bunch"
         }
       ]
     },
@@ -1423,7 +1427,8 @@
               "romaji": "ra",
               "japanese": "等"
             }
-          ]
+          ],
+          "gloss": "you lot"
         },
         {
           "pieces": [
@@ -1437,7 +1442,8 @@
               "romaji": "ka",
               "japanese": "か"
             }
-          ]
+          ],
+          "gloss": "the likes of"
         },
         {
           "pieces": [
@@ -1455,7 +1461,8 @@
               "romaji": "taba",
               "japanese": "束"
             }
-          ]
+          ],
+          "gloss": "bundle / ganging up"
         },
         {
           "pieces": [
@@ -1469,7 +1476,8 @@
               "romaji": "te",
               "japanese": "て"
             }
-          ]
+          ],
+          "gloss": "banding together"
         },
         {
           "pieces": [
@@ -1497,7 +1505,8 @@
               "romaji": "n",
               "japanese": "ん"
             }
-          ]
+          ],
+          "gloss": "no match for me"
         }
       ]
     },
@@ -1604,7 +1613,8 @@
               "romaji": "Kuwabara",
               "japanese": "桑原"
             }
-          ]
+          ],
+          "gloss": "knock on wood (charm against lightning & curses)"
         },
         {
           "pieces": [
@@ -1613,7 +1623,8 @@
               "romaji": "kuwabara",
               "japanese": "桑原"
             }
-          ]
+          ],
+          "gloss": "knock on wood (charm against lightning & curses)"
         },
         {
           "pieces": [
@@ -1622,7 +1633,8 @@
               "romaji": "kuwabara",
               "japanese": "桑原"
             }
-          ]
+          ],
+          "gloss": "knock on wood (charm against lightning & curses)"
         },
         {
           "pieces": [
@@ -1631,7 +1643,8 @@
               "romaji": "me",
               "japanese": "目"
             }
-          ]
+          ],
+          "gloss": "eyes"
         },
         {
           "pieces": [
@@ -1673,7 +1686,8 @@
               "romaji": "n",
               "japanese": "ん"
             }
-          ]
+          ],
+          "gloss": "too fast to catch"
         },
         {
           "pieces": [
@@ -1687,7 +1701,8 @@
               "romaji": "sa",
               "japanese": "さ"
             }
-          ]
+          ],
+          "gloss": "speed"
         }
       ]
     },
@@ -1863,7 +1878,8 @@
               "romaji": "n",
               "japanese": "ん"
             }
-          ]
+          ],
+          "gloss": "won’t drop dead"
         },
         {
           "pieces": [
@@ -1882,7 +1898,8 @@
               "romaji": "n",
               "japanese": "ん"
             }
-          ]
+          ],
+          "gloss": "won’t shut up"
         },
         {
           "pieces": [
@@ -1906,7 +1923,8 @@
               "romaji": "n",
               "japanese": "ん"
             }
-          ]
+          ],
+          "gloss": "won’t back down"
         },
         {
           "pieces": [
@@ -1930,7 +1948,8 @@
               "romaji": "su",
               "japanese": "す"
             }
-          ]
+          ],
+          "gloss": "force through"
         },
         {
           "pieces": [
@@ -1939,7 +1958,8 @@
               "romaji": "wagamama",
               "japanese": "我儘"
             }
-          ]
+          ],
+          "gloss": "selfishness / my own way"
         }
       ]
     },
@@ -2068,7 +2088,8 @@
               "romaji": "soko",
               "japanese": "其処"
             }
-          ]
+          ],
+          "gloss": "there"
         },
         {
           "pieces": [
@@ -2087,7 +2108,8 @@
               "romaji": "na",
               "japanese": "な"
             }
-          ]
+          ],
+          "gloss": "step aside"
         },
         {
           "pieces": [
@@ -2096,7 +2118,8 @@
               "romaji": "jama",
               "japanese": "邪魔"
             }
-          ]
+          ],
+          "gloss": "in the way"
         },
         {
           "pieces": [
@@ -2114,7 +2137,8 @@
               "romaji": "ore",
               "japanese": "俺"
             }
-          ]
+          ],
+          "gloss": "I / me (rough)"
         },
         {
           "pieces": [
@@ -2137,7 +2161,8 @@
               "romaji": "u",
               "japanese": "う"
             }
-          ]
+          ],
+          "gloss": "another"
         },
         {
           "pieces": [
@@ -2146,7 +2171,8 @@
               "romaji": "hitori",
               "japanese": "一人"
             }
-          ]
+          ],
+          "gloss": "one person"
         },
         {
           "pieces": [
@@ -2164,7 +2190,8 @@
               "romaji": "anata",
               "japanese": "貴方"
             }
-          ]
+          ],
+          "gloss": "you"
         }
       ]
     },
@@ -2293,7 +2320,8 @@
               "romaji": "n",
               "japanese": "ん"
             }
-          ]
+          ],
+          "gloss": "Sadako (The Ring)"
         },
         {
           "pieces": [
@@ -2312,7 +2340,8 @@
               "romaji": "n",
               "japanese": "ん"
             }
-          ]
+          ],
+          "gloss": "Kayako (Ju-On / The Grudge)"
         },
         {
           "pieces": [
@@ -2336,7 +2365,8 @@
               "romaji": "ka",
               "japanese": "か"
             }
-          ]
+          ],
+          "gloss": "swarming / by the ton"
         },
         {
           "pieces": [
@@ -2345,7 +2375,8 @@
               "romaji": "yomi",
               "japanese": "黄泉"
             }
-          ]
+          ],
+          "gloss": "Yomi (land of the dead)"
         },
         {
           "pieces": [
@@ -2363,7 +2394,8 @@
               "romaji": "kuni",
               "japanese": "国"
             }
-          ]
+          ],
+          "gloss": "realm / land"
         },
         {
           "pieces": [
@@ -2507,7 +2539,8 @@
               "romaji": "chuu",
               "japanese": "中"
             }
-          ]
+          ],
+          "gloss": "mid-exorcism / during prayer"
         },
         {
           "pieces": [
@@ -2525,7 +2558,8 @@
               "romaji": "nan",
               "japanese": "何"
             }
-          ]
+          ],
+          "gloss": "sorry to interrupt (lit. what)"
         },
         {
           "pieces": [
@@ -2557,7 +2591,8 @@
               "romaji": "ji",
               "japanese": "時"
             }
-          ]
+          ],
+          "gloss": "4 o’clock (4 = death)"
         },
         {
           "pieces": [
@@ -2571,7 +2606,8 @@
               "romaji": "pun",
               "japanese": "分"
             }
-          ]
+          ],
+          "gloss": "44 minutes (cursed hour)"
         },
         {
           "pieces": [
@@ -2590,7 +2626,8 @@
               "romaji": "ra",
               "japanese": "ら"
             }
-          ]
+          ],
+          "gloss": "once it passes"
         }
       ]
     },
@@ -2688,7 +2725,8 @@
               "romaji": "Shishaku",
               "japanese": "四尺"
             }
-          ]
+          ],
+          "gloss": "4 shaku (ghost’s height)"
         },
         {
           "pieces": [
@@ -2697,7 +2735,8 @@
               "romaji": "shisun",
               "japanese": "四寸"
             }
-          ]
+          ],
+          "gloss": "4 sun (~133 cm total)"
         },
         {
           "pieces": [
@@ -2711,7 +2750,8 @@
               "romaji": "-sama",
               "japanese": "様"
             }
-          ]
+          ],
+          "gloss": "Shishaku-shisun-shibu-sama (urban legend spirit)"
         },
         {
           "pieces": [
@@ -2744,7 +2784,8 @@
               "romaji": "cha",
               "japanese": "チャ"
             }
-          ]
+          ],
+          "gloss": "coming at ya"
         },
         {
           "pieces": [
@@ -2937,7 +2978,8 @@
               "romaji": "bu",
               "japanese": "ぶ"
             }
-          ]
+          ],
+          "gloss": "calling"
         },
         {
           "pieces": [
@@ -2946,7 +2988,8 @@
               "romaji": "koe",
               "japanese": "声"
             }
-          ]
+          ],
+          "gloss": "voice"
         },
         {
           "pieces": [
@@ -2974,7 +3017,8 @@
               "romaji": "n",
               "japanese": "ん"
             }
-          ]
+          ],
+          "gloss": "was heard"
         },
         {
           "pieces": [
@@ -3007,7 +3051,8 @@
               "romaji": "ri",
               "japanese": "り"
             }
-          ]
+          ],
+          "gloss": "literally"
         },
         {
           "pieces": [
@@ -3036,7 +3081,8 @@
               "romaji": "sama",
               "japanese": "様"
             }
-          ]
+          ],
+          "gloss": "possessed (pun on otsukaresama, ‘good work’)"
         },
         {
           "pieces": [
@@ -3222,7 +3268,8 @@
               "romaji": "ta",
               "japanese": "タ"
             }
-          ]
+          ],
+          "gloss": "got inside (possession / 2ch horror meme)"
         },
         {
           "pieces": [
@@ -3246,7 +3293,8 @@
               "romaji": "ta",
               "japanese": "タ"
             }
-          ]
+          ],
+          "gloss": "got inside (possession / 2ch horror meme)"
         },
         {
           "pieces": [
@@ -3270,7 +3318,8 @@
               "romaji": "ta",
               "japanese": "タ"
             }
-          ]
+          ],
+          "gloss": "got inside (possession / 2ch horror meme)"
         },
         {
           "pieces": [
@@ -3294,7 +3343,8 @@
               "romaji": "ta",
               "japanese": "タ"
             }
-          ]
+          ],
+          "gloss": "got inside (possession / 2ch horror meme)"
         },
         {
           "pieces": [
@@ -3318,7 +3368,8 @@
               "romaji": "ta",
               "japanese": "タ"
             }
-          ]
+          ],
+          "gloss": "got inside (possession / 2ch horror meme)"
         }
       ]
     },
@@ -3432,7 +3483,8 @@
               "romaji": "Hisshi",
               "japanese": "必死"
             }
-          ]
+          ],
+          "gloss": "desperately"
         },
         {
           "pieces": [
@@ -3465,7 +3517,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "crawled out"
         },
         {
           "pieces": [
@@ -3474,7 +3527,8 @@
               "romaji": "saki",
               "japanese": "先"
             }
-          ]
+          ],
+          "gloss": "beyond / ahead"
         },
         {
           "pieces": [
@@ -3492,7 +3546,8 @@
               "romaji": "kiri",
               "japanese": "霧"
             }
-          ]
+          ],
+          "gloss": "fog"
         },
         {
           "pieces": [
@@ -3520,7 +3575,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "cleared"
         }
       ]
     },
@@ -3643,7 +3699,8 @@
               "romaji": "ko",
               "japanese": "コ"
             }
-          ]
+          ],
+          "gloss": "bump (from dekoboko, mismatched pair)"
         },
         {
           "pieces": [
@@ -3666,7 +3723,8 @@
               "romaji": "ko",
               "japanese": "コ"
             }
-          ]
+          ],
+          "gloss": "dent (from dekoboko, mismatched pair)"
         },
         {
           "pieces": [
@@ -3689,7 +3747,8 @@
               "romaji": "ku",
               "japanese": "く"
             }
-          ]
+          ],
+          "gloss": "well / neatly"
         },
         {
           "pieces": [
@@ -3723,7 +3782,8 @@
               "romaji": "ra",
               "japanese": "ら"
             }
-          ]
+          ],
+          "gloss": "when they lock together"
         }
       ]
     },
@@ -3796,7 +3856,8 @@
               "romaji": "mi",
               "japanese": "み"
             }
-          ]
+          ],
+          "gloss": "pain"
         },
         {
           "pieces": [
@@ -3829,7 +3890,8 @@
               "romaji": "ra",
               "japanese": "ら"
             }
-          ]
+          ],
+          "gloss": "when it overlaps"
         }
       ]
     },
@@ -3919,7 +3981,8 @@
               "romaji": "ro",
               "japanese": "ロ"
             }
-          ]
+          ],
+          "gloss": "heart / mind"
         },
         {
           "pieces": [
@@ -3938,7 +4001,8 @@
               "romaji": "da",
               "japanese": "ダ"
             }
-          ]
+          ],
+          "gloss": "body"
         },
         {
           "pieces": [
@@ -3957,7 +4021,8 @@
               "romaji": "ma",
               "japanese": "マ"
             }
-          ]
+          ],
+          "gloss": "head"
         }
       ]
     },
@@ -4031,7 +4096,8 @@
               "romaji": "tte",
               "japanese": "って"
             }
-          ]
+          ],
+          "gloss": "surging / brimming"
         },
         {
           "pieces": [
@@ -4045,7 +4111,8 @@
               "romaji": "ku",
               "japanese": "く"
             }
-          ]
+          ],
+          "gloss": "keeps going"
         },
         {
           "pieces": [
@@ -4064,7 +4131,8 @@
               "romaji": "ka",
               "japanese": "か"
             }
-          ]
+          ],
+          "gloss": "somehow"
         }
       ]
     },
@@ -4162,7 +4230,8 @@
               "romaji": "Senaka",
               "japanese": "背中"
             }
-          ]
+          ],
+          "gloss": "back"
         },
         {
           "pieces": [
@@ -4180,7 +4249,8 @@
               "romaji": "ima",
               "japanese": "今"
             }
-          ]
+          ],
+          "gloss": "now"
         },
         {
           "pieces": [
@@ -4189,7 +4259,8 @@
               "romaji": "hane",
               "japanese": "羽"
             }
-          ]
+          ],
+          "gloss": "wings"
         },
         {
           "pieces": [
@@ -4217,7 +4288,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "sprouted / grew"
         },
         {
           "pieces": [
@@ -4312,7 +4384,8 @@
               "romaji": "Kurayami",
               "japanese": "暗闇"
             }
-          ]
+          ],
+          "gloss": "pitch darkness"
         },
         {
           "pieces": [
@@ -4350,7 +4423,8 @@
               "romaji": "ba",
               "japanese": "ば"
             }
-          ]
+          ],
+          "gloss": "farewell"
         },
         {
           "pieces": [
@@ -4462,7 +4536,8 @@
               "romaji": "te",
               "japanese": "て"
             }
-          ]
+          ],
+          "gloss": "taking flight"
         },
         {
           "pieces": [
@@ -4476,7 +4551,8 @@
               "romaji": "ku",
               "japanese": "く"
             }
-          ]
+          ],
+          "gloss": "going"
         },
         {
           "pieces": [
@@ -4485,7 +4561,8 @@
               "romaji": "kanata",
               "japanese": "彼方"
             }
-          ]
+          ],
+          "gloss": "far beyond"
         },
         {
           "pieces": [
@@ -4583,7 +4660,8 @@
               "romaji": "ro",
               "japanese": "ロ"
             }
-          ]
+          ],
+          "gloss": "heart / mind"
         },
         {
           "pieces": [
@@ -4602,7 +4680,8 @@
               "romaji": "da",
               "japanese": "ダ"
             }
-          ]
+          ],
+          "gloss": "body"
         },
         {
           "pieces": [
@@ -4621,7 +4700,8 @@
               "romaji": "ma",
               "japanese": "マ"
             }
-          ]
+          ],
+          "gloss": "head"
         }
       ]
     },
@@ -4704,7 +4784,8 @@
               "romaji": "i",
               "japanese": "い"
             }
-          ]
+          ],
+          "gloss": "nostalgic"
         },
         {
           "pieces": [
@@ -4723,7 +4804,8 @@
               "romaji": "sa",
               "japanese": "さ"
             }
-          ]
+          ],
+          "gloss": "warmth"
         }
       ]
     },
@@ -4834,7 +4916,8 @@
               "romaji": "moto",
               "japanese": "元"
             }
-          ]
+          ],
+          "gloss": "at my feet"
         },
         {
           "pieces": [
@@ -4852,7 +4935,8 @@
               "romaji": "ima",
               "japanese": "今"
             }
-          ]
+          ],
+          "gloss": "now"
         },
         {
           "pieces": [
@@ -4861,7 +4945,8 @@
               "romaji": "hana",
               "japanese": "花"
             }
-          ]
+          ],
+          "gloss": "flowers"
         },
         {
           "pieces": [
@@ -4889,7 +4974,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "bloomed"
         },
         {
           "pieces": [
@@ -4984,7 +5070,8 @@
               "romaji": "Kurayami",
               "japanese": "暗闇"
             }
-          ]
+          ],
+          "gloss": "pitch darkness"
         },
         {
           "pieces": [
@@ -5022,7 +5109,8 @@
               "romaji": "ba",
               "japanese": "ば"
             }
-          ]
+          ],
+          "gloss": "farewell"
         },
         {
           "pieces": [
@@ -5134,7 +5222,8 @@
               "romaji": "te",
               "japanese": "て"
             }
-          ]
+          ],
+          "gloss": "taking flight"
         },
         {
           "pieces": [
@@ -5148,7 +5237,8 @@
               "romaji": "ku",
               "japanese": "く"
             }
-          ]
+          ],
+          "gloss": "going"
         },
         {
           "pieces": [
@@ -5157,7 +5247,8 @@
               "romaji": "kanata",
               "japanese": "彼方"
             }
-          ]
+          ],
+          "gloss": "far beyond"
         },
         {
           "pieces": [
@@ -5226,7 +5317,8 @@
               "romaji": "Nando",
               "japanese": "何度"
             }
-          ]
+          ],
+          "gloss": "no matter how many times"
         },
         {
           "pieces": [
@@ -5259,7 +5351,8 @@
               "romaji": "ru",
               "japanese": "る"
             }
-          ]
+          ],
+          "gloss": "live on"
         }
       ]
     },
@@ -5327,7 +5420,8 @@
               "romaji": "mae",
               "japanese": "前"
             }
-          ]
+          ],
+          "gloss": "you (rough)"
         },
         {
           "pieces": [
@@ -5345,7 +5439,8 @@
               "romaji": "kimi",
               "japanese": "君"
             }
-          ]
+          ],
+          "gloss": "you"
         },
         {
           "pieces": [
@@ -5363,7 +5458,8 @@
               "romaji": "naka",
               "japanese": "中"
             }
-          ]
+          ],
+          "gloss": "inside"
         }
       ]
     },
@@ -5433,7 +5529,8 @@
               "romaji": "Mabuta",
               "japanese": "瞼"
             }
-          ]
+          ],
+          "gloss": "eyelids"
         },
         {
           "pieces": [
@@ -5451,7 +5548,8 @@
               "romaji": "ura",
               "japanese": "裏"
             }
-          ]
+          ],
+          "gloss": "back / underside"
         },
         {
           "pieces": [
@@ -5469,7 +5567,8 @@
               "romaji": "mimi",
               "japanese": "耳"
             }
-          ]
+          ],
+          "gloss": "ears"
         },
         {
           "pieces": [
@@ -5487,7 +5586,8 @@
               "romaji": "naka",
               "japanese": "中"
             }
-          ]
+          ],
+          "gloss": "inside"
         }
       ]
     },
@@ -5612,7 +5712,8 @@
               "romaji": "Mune",
               "japanese": "胸"
             }
-          ]
+          ],
+          "gloss": "chest / heart"
         },
         {
           "pieces": [
@@ -5630,7 +5731,8 @@
               "romaji": "oku",
               "japanese": "奥"
             }
-          ]
+          ],
+          "gloss": "depths"
         },
         {
           "pieces": [
@@ -5663,7 +5765,8 @@
               "romaji": "ru",
               "japanese": "る"
             }
-          ]
+          ],
+          "gloss": "settled in / haunting"
         },
         {
           "pieces": [
@@ -6994,7 +7097,8 @@
               "romaji": "Kyou",
               "japanese": "今日"
             }
-          ]
+          ],
+          "gloss": "today"
         },
         {
           "pieces": [
@@ -7012,7 +7116,8 @@
               "romaji": "sai",
               "japanese": "賽"
             }
-          ]
+          ],
+          "gloss": "Sai (Sai no Kawara — underworld riverbank)"
         },
         {
           "pieces": [
@@ -7030,7 +7135,8 @@
               "romaji": "kawara",
               "japanese": "河原"
             }
-          ]
+          ],
+          "gloss": "riverbed (where dead children stack stones)"
         },
         {
           "pieces": [
@@ -7054,7 +7160,8 @@
               "romaji": "naka",
               "japanese": "中"
             }
-          ]
+          ],
+          "gloss": "dead center"
         }
       ]
     },
@@ -7182,7 +7289,8 @@
               "romaji": "ku",
               "japanese": "く"
             }
-          ]
+          ],
+          "gloss": "stacking up (like stones in Sai no Kawara)"
         },
         {
           "pieces": [
@@ -7290,7 +7398,8 @@
               "romaji": "Oni",
               "japanese": "鬼"
             }
-          ]
+          ],
+          "gloss": "demons / oni"
         },
         {
           "pieces": [
@@ -7323,7 +7432,8 @@
               "romaji": "ra",
               "japanese": "ラ"
             }
-          ]
+          ],
+          "gloss": "sword fight"
         }
       ]
     },
@@ -7473,7 +7583,8 @@
               "romaji": "ru",
               "japanese": "る"
             }
-          ]
+          ],
+          "gloss": "crossing"
         },
         {
           "pieces": [
@@ -7482,7 +7593,8 @@
               "romaji": "oounabara",
               "japanese": "大海原"
             }
-          ]
+          ],
+          "gloss": "vast open sea"
         },
         {
           "pieces": [
@@ -7496,7 +7608,8 @@
               "romaji": "uta",
               "japanese": "歌"
             }
-          ]
+          ],
+          "gloss": "humming"
         },
         {
           "pieces": [
@@ -7646,7 +7759,8 @@
               "romaji": "i",
               "japanese": "い"
             }
-          ]
+          ],
+          "gloss": "want to exorcise"
         },
         {
           "pieces": [
@@ -7678,7 +7792,8 @@
               "romaji": "matsudai",
               "japanese": "末代"
             }
-          ]
+          ],
+          "gloss": "generations to come"
         },
         {
           "pieces": [
@@ -7710,7 +7825,8 @@
               "romaji": "satsutaba",
               "japanese": "札束"
             }
-          ]
+          ],
+          "gloss": "stacks of cash"
         },
         {
           "pieces": [
@@ -7897,7 +8013,8 @@
               "romaji": "Dare",
               "japanese": "誰"
             }
-          ]
+          ],
+          "gloss": "who"
         },
         {
           "pieces": [
@@ -7925,7 +8042,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "opened"
         },
         {
           "pieces": [
@@ -7948,7 +8066,8 @@
               "romaji": "dora",
               "japanese": "后"
             }
-          ]
+          ],
+          "gloss": "Kinkisaki (2ch horror legend / Pandora’s box)"
         },
         {
           "pieces": [
@@ -7957,7 +8076,8 @@
               "romaji": "ato",
               "japanese": "後"
             }
-          ]
+          ],
+          "gloss": "afterward"
         },
         {
           "pieces": [
@@ -7975,7 +8095,8 @@
               "romaji": "nan",
               "japanese": "何"
             }
-          ]
+          ],
+          "gloss": "whatever"
         },
         {
           "pieces": [
@@ -7998,7 +8119,8 @@
               "romaji": "tte",
               "japanese": "って"
             }
-          ]
+          ],
+          "gloss": "happens"
         },
         {
           "pieces": [
@@ -8026,7 +8148,8 @@
               "romaji": "n",
               "japanese": "ん"
             }
-          ]
+          ],
+          "gloss": "not my problem / don’t know"
         },
         {
           "pieces": [
@@ -8177,7 +8300,8 @@
                 0.85
               ]
             }
-          ]
+          ],
+          "gloss": "how many centuries"
         },
         {
           "pieces": [
@@ -8200,7 +8324,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "waited"
         },
         {
           "pieces": [
@@ -8218,7 +8343,8 @@
               "romaji": "chou",
               "japanese": "超"
             }
-          ]
+          ],
+          "gloss": "super"
         },
         {
           "pieces": [
@@ -8242,7 +8368,8 @@
               "romaji": "ri",
               "japanese": "り"
             }
-          ]
+          ],
+          "gloss": "long time no see"
         },
         {
           "pieces": [
@@ -8260,7 +8387,8 @@
               "romaji": "shaba",
               "japanese": "娑婆"
             }
-          ]
+          ],
+          "gloss": "the living world (lit. outside prison / mortal realm)"
         },
         {
           "pieces": [
@@ -8413,7 +8541,8 @@
               "romaji": "ki",
               "japanese": "キ"
             }
-          ]
+          ],
+          "gloss": "brats / kids"
         },
         {
           "pieces": [
@@ -8431,7 +8560,8 @@
               "romaji": "wakaba",
               "japanese": "若葉"
             }
-          ]
+          ],
+          "gloss": "greenhorns / rookies"
         },
         {
           "pieces": [
@@ -8445,7 +8575,8 @@
               "romaji": "da",
               "japanese": "だ"
             }
-          ]
+          ],
+          "gloss": "yet"
         },
         {
           "pieces": [
@@ -8459,7 +8590,8 @@
               "romaji": "chi",
               "japanese": "チ"
             }
-          ]
+          ],
+          "gloss": "over here (the afterlife)"
         },
         {
           "pieces": [
@@ -8483,7 +8615,8 @@
               "romaji": "nee",
               "japanese": "ねー"
             }
-          ]
+          ],
+          "gloss": "don’t come"
         },
         {
           "pieces": [
@@ -8506,7 +8639,8 @@
               "romaji": "ka",
               "japanese": "カ"
             }
-          ]
+          ],
+          "gloss": "idiots"
         },
         {
           "pieces": [
@@ -8602,7 +8736,8 @@
                 0.5
               ]
             }
-          ]
+          ],
+          "gloss": "just now"
         },
         {
           "pieces": [
@@ -8620,7 +8755,8 @@
               "romaji": "ka",
               "japanese": "か"
             }
-          ]
+          ],
+          "gloss": "definitely"
         },
         {
           "pieces": [
@@ -8638,7 +8774,8 @@
               "romaji": "me",
               "japanese": "目"
             }
-          ]
+          ],
+          "gloss": "eyes"
         },
         {
           "pieces": [
@@ -8666,7 +8803,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "met / locked"
         },
         {
           "pieces": [
@@ -8761,7 +8899,8 @@
               "romaji": "yuu",
               "japanese": "ゆー"
             }
-          ]
+          ],
+          "gloss": "this kind of"
         },
         {
           "pieces": [
@@ -8770,7 +8909,8 @@
               "romaji": "koto",
               "japanese": "事"
             }
-          ]
+          ],
+          "gloss": "thing / twist"
         },
         {
           "pieces": [
@@ -8812,7 +8952,8 @@
               "romaji": "n",
               "japanese": "ン"
             }
-          ]
+          ],
+          "gloss": "M. Night Shyamalan (The Sixth Sense)"
         }
       ]
     },
@@ -8984,7 +9125,8 @@
               "romaji": "ta",
               "japanese": "タ"
             }
-          ]
+          ],
+          "gloss": "got inside (possession / 2ch horror meme)"
         },
         {
           "pieces": [
@@ -9008,7 +9150,8 @@
               "romaji": "ta",
               "japanese": "タ"
             }
-          ]
+          ],
+          "gloss": "got inside (possession / 2ch horror meme)"
         },
         {
           "pieces": [
@@ -9032,7 +9175,8 @@
               "romaji": "ta",
               "japanese": "タ"
             }
-          ]
+          ],
+          "gloss": "got inside (possession / 2ch horror meme)"
         },
         {
           "pieces": [
@@ -9056,7 +9200,8 @@
               "romaji": "ta",
               "japanese": "タ"
             }
-          ]
+          ],
+          "gloss": "got inside (possession / 2ch horror meme)"
         },
         {
           "pieces": [
@@ -9080,7 +9225,8 @@
               "romaji": "ta",
               "japanese": "タ"
             }
-          ]
+          ],
+          "gloss": "got inside (possession / 2ch horror meme)"
         }
       ]
     },
@@ -9213,7 +9359,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "tired of sleeping"
         },
         {
           "pieces": [
@@ -9222,7 +9369,8 @@
               "romaji": "saki",
               "japanese": "先"
             }
-          ]
+          ],
+          "gloss": "beyond / on the other side"
         },
         {
           "pieces": [
@@ -9240,7 +9388,8 @@
               "romaji": "kimi",
               "japanese": "君"
             }
-          ]
+          ],
+          "gloss": "you"
         },
         {
           "pieces": [
@@ -9273,7 +9422,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "were waiting"
         }
       ]
     },
@@ -9379,7 +9529,8 @@
               "romaji": "Tate",
               "japanese": "盾"
             }
-          ]
+          ],
+          "gloss": "shield (contradiction: 矛盾)"
         },
         {
           "pieces": [
@@ -9397,7 +9548,8 @@
               "romaji": "hoko",
               "japanese": "矛"
             }
-          ]
+          ],
+          "gloss": "spear (contradiction: 矛盾)"
         },
         {
           "pieces": [
@@ -9415,7 +9567,8 @@
               "romaji": "kata",
               "japanese": "肩"
             }
-          ]
+          ],
+          "gloss": "shoulders"
         },
         {
           "pieces": [
@@ -9458,7 +9611,8 @@
               "romaji": "ra",
               "japanese": "ら"
             }
-          ]
+          ],
+          "gloss": "when they throw arms around each other"
         }
       ]
     },
@@ -9546,7 +9700,8 @@
               "romaji": "ri",
               "japanese": "り"
             }
-          ]
+          ],
+          "gloss": "anger"
         },
         {
           "pieces": [
@@ -9589,7 +9744,8 @@
               "romaji": "ra",
               "japanese": "ら"
             }
-          ]
+          ],
+          "gloss": "when it fades away"
         }
       ]
     },
@@ -9679,7 +9835,8 @@
               "romaji": "ro",
               "japanese": "ロ"
             }
-          ]
+          ],
+          "gloss": "heart / mind"
         },
         {
           "pieces": [
@@ -9698,7 +9855,8 @@
               "romaji": "da",
               "japanese": "ダ"
             }
-          ]
+          ],
+          "gloss": "body"
         },
         {
           "pieces": [
@@ -9717,7 +9875,8 @@
               "romaji": "ma",
               "japanese": "マ"
             }
-          ]
+          ],
+          "gloss": "head"
         }
       ]
     },
@@ -9791,7 +9950,8 @@
               "romaji": "tte",
               "japanese": "って"
             }
-          ]
+          ],
+          "gloss": "surging / brimming"
         },
         {
           "pieces": [
@@ -9805,7 +9965,8 @@
               "romaji": "ku",
               "japanese": "く"
             }
-          ]
+          ],
+          "gloss": "keeps going"
         },
         {
           "pieces": [
@@ -9824,7 +9985,8 @@
               "romaji": "ka",
               "japanese": "か"
             }
-          ]
+          ],
+          "gloss": "somehow"
         }
       ]
     },
@@ -9922,7 +10084,8 @@
               "romaji": "Senaka",
               "japanese": "背中"
             }
-          ]
+          ],
+          "gloss": "back"
         },
         {
           "pieces": [
@@ -9940,7 +10103,8 @@
               "romaji": "ima",
               "japanese": "今"
             }
-          ]
+          ],
+          "gloss": "now"
         },
         {
           "pieces": [
@@ -9949,7 +10113,8 @@
               "romaji": "hane",
               "japanese": "羽"
             }
-          ]
+          ],
+          "gloss": "wings"
         },
         {
           "pieces": [
@@ -9977,7 +10142,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "sprouted / grew"
         },
         {
           "pieces": [
@@ -10072,7 +10238,8 @@
               "romaji": "Kurayami",
               "japanese": "暗闇"
             }
-          ]
+          ],
+          "gloss": "pitch darkness"
         },
         {
           "pieces": [
@@ -10110,7 +10277,8 @@
               "romaji": "ba",
               "japanese": "ば"
             }
-          ]
+          ],
+          "gloss": "farewell"
         },
         {
           "pieces": [
@@ -10222,7 +10390,8 @@
               "romaji": "te",
               "japanese": "て"
             }
-          ]
+          ],
+          "gloss": "taking flight"
         },
         {
           "pieces": [
@@ -10236,7 +10405,8 @@
               "romaji": "ku",
               "japanese": "く"
             }
-          ]
+          ],
+          "gloss": "going"
         },
         {
           "pieces": [
@@ -10245,7 +10415,8 @@
               "romaji": "kanata",
               "japanese": "彼方"
             }
-          ]
+          ],
+          "gloss": "far beyond"
         },
         {
           "pieces": [
@@ -10343,7 +10514,8 @@
               "romaji": "ro",
               "japanese": "ロ"
             }
-          ]
+          ],
+          "gloss": "heart / mind"
         },
         {
           "pieces": [
@@ -10362,7 +10534,8 @@
               "romaji": "da",
               "japanese": "ダ"
             }
-          ]
+          ],
+          "gloss": "body"
         },
         {
           "pieces": [
@@ -10381,7 +10554,8 @@
               "romaji": "ma",
               "japanese": "マ"
             }
-          ]
+          ],
+          "gloss": "head"
         }
       ]
     },
@@ -10464,7 +10638,8 @@
               "romaji": "i",
               "japanese": "い"
             }
-          ]
+          ],
+          "gloss": "nostalgic"
         },
         {
           "pieces": [
@@ -10483,7 +10658,8 @@
               "romaji": "sa",
               "japanese": "さ"
             }
-          ]
+          ],
+          "gloss": "warmth"
         }
       ]
     },
@@ -10594,7 +10770,8 @@
               "romaji": "moto",
               "japanese": "元"
             }
-          ]
+          ],
+          "gloss": "at my feet"
         },
         {
           "pieces": [
@@ -10612,7 +10789,8 @@
               "romaji": "ima",
               "japanese": "今"
             }
-          ]
+          ],
+          "gloss": "now"
         },
         {
           "pieces": [
@@ -10621,7 +10799,8 @@
               "romaji": "hana",
               "japanese": "花"
             }
-          ]
+          ],
+          "gloss": "flowers"
         },
         {
           "pieces": [
@@ -10649,7 +10828,8 @@
               "romaji": "ta",
               "japanese": "た"
             }
-          ]
+          ],
+          "gloss": "bloomed"
         },
         {
           "pieces": [
@@ -10744,7 +10924,8 @@
               "romaji": "Kurayami",
               "japanese": "暗闇"
             }
-          ]
+          ],
+          "gloss": "pitch darkness"
         },
         {
           "pieces": [
@@ -10782,7 +10963,8 @@
               "romaji": "ba",
               "japanese": "ば"
             }
-          ]
+          ],
+          "gloss": "farewell"
         },
         {
           "pieces": [
@@ -10894,7 +11076,8 @@
               "romaji": "te",
               "japanese": "て"
             }
-          ]
+          ],
+          "gloss": "taking flight"
         },
         {
           "pieces": [
@@ -10908,7 +11091,8 @@
               "romaji": "ku",
               "japanese": "く"
             }
-          ]
+          ],
+          "gloss": "going"
         },
         {
           "pieces": [
@@ -10917,7 +11101,8 @@
               "romaji": "kanata",
               "japanese": "彼方"
             }
-          ]
+          ],
+          "gloss": "far beyond"
         },
         {
           "pieces": [
@@ -10986,7 +11171,8 @@
               "romaji": "Nando",
               "japanese": "何度"
             }
-          ]
+          ],
+          "gloss": "no matter how many times"
         },
         {
           "pieces": [
@@ -11019,7 +11205,8 @@
               "romaji": "ru",
               "japanese": "る"
             }
-          ]
+          ],
+          "gloss": "live on"
         }
       ]
     },
@@ -11087,7 +11274,8 @@
               "romaji": "mae",
               "japanese": "前"
             }
-          ]
+          ],
+          "gloss": "you (rough)"
         },
         {
           "pieces": [
@@ -11105,7 +11293,8 @@
               "romaji": "kimi",
               "japanese": "君"
             }
-          ]
+          ],
+          "gloss": "you"
         },
         {
           "pieces": [
@@ -11123,7 +11312,8 @@
               "romaji": "naka",
               "japanese": "中"
             }
-          ]
+          ],
+          "gloss": "inside"
         }
       ]
     },
@@ -11193,7 +11383,8 @@
               "romaji": "Mabuta",
               "japanese": "瞼"
             }
-          ]
+          ],
+          "gloss": "eyelids"
         },
         {
           "pieces": [
@@ -11211,7 +11402,8 @@
               "romaji": "ura",
               "japanese": "裏"
             }
-          ]
+          ],
+          "gloss": "back / underside"
         },
         {
           "pieces": [
@@ -11229,7 +11421,8 @@
               "romaji": "mimi",
               "japanese": "耳"
             }
-          ]
+          ],
+          "gloss": "ears"
         },
         {
           "pieces": [
@@ -11247,7 +11440,8 @@
               "romaji": "naka",
               "japanese": "中"
             }
-          ]
+          ],
+          "gloss": "inside"
         }
       ]
     },
@@ -11372,7 +11566,8 @@
               "romaji": "Mune",
               "japanese": "胸"
             }
-          ]
+          ],
+          "gloss": "chest / heart"
         },
         {
           "pieces": [
@@ -11390,7 +11585,8 @@
               "romaji": "oku",
               "japanese": "奥"
             }
-          ]
+          ],
+          "gloss": "depths"
         },
         {
           "pieces": [
@@ -11423,7 +11619,8 @@
               "romaji": "ru",
               "japanese": "る"
             }
-          ]
+          ],
+          "gloss": "settled in / haunting"
         },
         {
           "pieces": [

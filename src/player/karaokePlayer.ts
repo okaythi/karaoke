@@ -15,6 +15,7 @@ import { createStage, type LoadedScore } from './stage';
 import { createTransport } from './transport';
 import { createViewCounter } from './viewCounter';
 import { createVotes } from './votes';
+import { createWordGloss } from './wordGloss';
 
 /** A protected song's playback grant is renewed this often while it plays. */
 const GRANT_RENEWAL_MS = 60_000;
@@ -45,7 +46,14 @@ export function initKaraokeTheater({ showLibrary }: TheaterOptions): void {
   const identity = createIdentity();
   const stage = createStage(video);
   const audioMix = createAudioMix(video);
-  const nowPlaying = createNowPlaying(enabled => stage.setRomajiMode(enabled));
+  const wordGloss = createWordGloss();
+  const nowPlaying = createNowPlaying({
+    onRomajiChange: enabled => {
+      wordGloss.hide();
+      stage.setRomajiMode(enabled);
+    },
+    onGlossChange: enabled => wordGloss.setEnabled(enabled)
+  });
   const votes = createVotes(identity);
   const views = createViewCounter(video, identity);
   const transport = createTransport(video, () => void togglePlay());
@@ -96,6 +104,7 @@ export function initKaraokeTheater({ showLibrary }: TheaterOptions): void {
     nowPlaying.show(song);
     mediaSession.show(song);
     views.watch(song.videoFile);
+    wordGloss.hide();
     stage.clear();
     audioMix.setStem(song.instrumentalUrl ?? null);
 
@@ -132,6 +141,7 @@ export function initKaraokeTheater({ showLibrary }: TheaterOptions): void {
     const [lyricFile, loadedScore] = await Promise.all([lyrics, score]);
     if (signal.aborted) return;
     nowPlaying.setRomajiAvailable(Boolean(song.hasRomaji || lyricFile?.hasRomaji || lyricFile?.lyricsData?.some(v => v.romaji?.length)));
+    nowPlaying.setGlossAvailable(Boolean(song.hasGloss || lyricFile?.hasGloss || lyricFile?.lyricsData?.some(v => v.romaji?.some(g => Boolean(g.gloss)))));
     stage.mount({
       songId: song.id,
       title: song.title,

@@ -103,6 +103,31 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
 
   const isRomajiVerse = (verse: Verse): boolean => romajiMode && Boolean(verse.romaji?.length);
 
+  const wordGlossMap = (verse: Verse): Map<number, { gloss: string; group: string }> => {
+    const result = new Map<number, { gloss: string; group: string }>();
+    if (!verse.romaji?.length) return result;
+    const grouped = new Map<number, { glosses: string[]; groupIds: number[] }>();
+    verse.romaji.forEach((group, gIdx) => {
+      if (!group.gloss) return;
+      for (const piece of group.pieces) {
+        let entry = grouped.get(piece.wordIndex);
+        if (!entry) {
+          entry = { glosses: [], groupIds: [] };
+          grouped.set(piece.wordIndex, entry);
+        }
+        if (!entry.glosses.includes(group.gloss)) entry.glosses.push(group.gloss);
+        if (!entry.groupIds.includes(gIdx)) entry.groupIds.push(gIdx);
+      }
+    });
+    grouped.forEach((entry, wordIndex) => {
+      result.set(wordIndex, {
+        gloss: entry.glosses.join(' · '),
+        group: entry.groupIds.length === 1 ? String(entry.groupIds[0]) : `w-${wordIndex}`
+      });
+    });
+    return result;
+  };
+
   const romajiVerseHtml = (verse: Verse): string => {
     const groups = verse.romaji!;
     const verseHasJapanese = groups.some(group => group.pieces.some(piece => !!piece.japanese));
@@ -118,6 +143,7 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
       });
       const firstTimed = groupPieces.find(entry => entry.firstStart !== undefined)?.firstStart;
       const groupStartAttr = firstTimed !== undefined ? ` data-start="${firstTimed}"` : '';
+      const glossAttr = group.gloss ? ` data-gloss="${escapeHtml(group.gloss)}"` : '';
       const groupHasJapanese = groupPieces.some(entry => !!entry.piece.japanese);
 
       const furiRow = !verseHasJapanese
@@ -139,14 +165,15 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
         })
         .join('')}</span>`;
 
-      return `<span class="romaji-word"${groupStartAttr}>${furiRow}${baseRow}</span>`;
+      return `<span class="romaji-word"${groupStartAttr}${glossAttr}>${furiRow}${baseRow}</span>`;
     }).join('');
     return verse.translation ? `${words}<span class="k-line-translation">${lyricHtml(verse.translation)}</span>` : words;
   };
 
   const verseHtml = (verse: Verse): string => {
     if (isRomajiVerse(verse)) return romajiVerseHtml(verse);
-    const words = verse.words.map(word => {
+    const glossByWord = wordGlossMap(verse);
+    const words = verse.words.map((word, wordIndex) => {
       const hasBreak = !singleLine && /\r?\n/.test(word.word);
       const text = lyricHtml(word.word.replace(/\r?\n/g, singleLine ? ' ' : ''));
       const display = word.furigana
@@ -154,7 +181,11 @@ export function createRenderEngine(options: RenderEngineOptions): RenderEngineCo
         : text;
       const classes = `word-wrapper${word.furigana ? ' word-has-ruby' : ''}${hasCjk(word.word) ? ' word-cjk' : ''}`;
       const startAttr = isTimed(word) ? ` data-start="${word.start}"` : '';
-      const span = `<span class="${classes}"${startAttr}><span class="word-base">${display}</span><span class="word-highlight" aria-hidden="true">${display}</span></span>`;
+      const glossInfo = glossByWord.get(wordIndex);
+      const glossAttrs = glossInfo
+        ? ` data-gloss="${escapeHtml(glossInfo.gloss)}" data-gloss-group="${glossInfo.group}"`
+        : '';
+      const span = `<span class="${classes}"${startAttr}${glossAttrs}><span class="word-base">${display}</span><span class="word-highlight" aria-hidden="true">${display}</span></span>`;
       return hasBreak ? `${span}<span class="k-verse-break" aria-hidden="true"></span>` : span;
     }).join('');
     return verse.translation ? `${words}<span class="k-line-translation">${lyricHtml(verse.translation)}</span>` : words;

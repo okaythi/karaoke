@@ -22,6 +22,8 @@ export interface RomajiPiece {
 
 export interface RomajiWordGroup {
   pieces: RomajiPiece[];
+  /** Contextual English gloss for this lexical word group, shown on hover when enabled. */
+  gloss?: string;
 }
 
 export interface Verse {
@@ -63,6 +65,7 @@ export interface SongMetadata {
   hasTranslation: boolean;
   isDialect: boolean;
   hasRomaji?: boolean;
+  hasGloss?: boolean;
   instrumentalFile?: string;
   support?: boolean | SupportItem[];
   supportItems?: SupportItem[];
@@ -98,6 +101,7 @@ export interface SaveLyricsPayload {
   isDialect?: boolean;
   hasTranslation?: boolean;
   hasRomaji?: boolean;
+  hasGloss?: boolean;
   support?: boolean | SupportItem[];
   supportItems?: SupportItem[];
   shareCode?: string;

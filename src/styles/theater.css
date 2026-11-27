@@ -1181,6 +1181,21 @@
   pointer-events: none;
 }
 
+.word-gloss-tooltip {
+  position: fixed;
+  z-index: 1100;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 5px 9px;
+  border: 1px solid var(--theater-border);
+  border-radius: 5px;
+  background: var(--theater-surface);
+  color: var(--theater-text);
+  font: italic 12px/1.35 var(--font-sans);
+  pointer-events: none;
+  white-space: normal;
+  text-align: center;
+}
+
 .volume-deck-group {
   display: flex;
   align-items: center;
@@ -1212,7 +1227,8 @@
   color: var(--accent-brass);
 }
 
-.deck-romaji-btn {
+.deck-romaji-btn,
+.deck-gloss-btn {
   height: 22px;
   padding: 0 7px;
   border-radius: 4px;
@@ -1227,17 +1243,20 @@
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.deck-romaji-btn[hidden] {
+.deck-romaji-btn[hidden],
+.deck-gloss-btn[hidden] {
   display: none;
 }
 
-.deck-romaji-btn:hover {
+.deck-romaji-btn:hover,
+.deck-gloss-btn:hover {
   background: var(--theater-surface-hover);
   border-color: var(--accent-brass);
   color: var(--theater-text);
 }
 
-.deck-romaji-btn.active {
+.deck-romaji-btn.active,
+.deck-gloss-btn.active {
   background: var(--accent-brass-dim);
   border-color: var(--accent-brass);
   color: var(--accent-brass);

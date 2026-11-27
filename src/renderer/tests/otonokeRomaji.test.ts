@@ -175,6 +175,7 @@ test('renderEngine switches between Japanese and Romaji mid-syllable with identi
 
   // Default Japanese mode: 6 word-wrappers, first word ("諦") at 50%, second ("め") at 0%.
   assert.ok(top.innerHTML.includes('data-furi="あきら"'));
+  assert.ok(top.innerHTML.includes('data-gloss="giving up" data-gloss-group="0"'));
   assert.equal(top.childrenParsed.length, 6);
   const jpFirstWipe = top.childrenParsed[0].style.props.get('--wipe-progress');
   assert.equal(jpFirstWipe, `${wordProgress(firstWord.start, firstWord.end, midFirstWord)}%`);
@@ -185,6 +186,7 @@ test('renderEngine switches between Japanese and Romaji mid-syllable with identi
   engine.setRomajiMode!(true);
   assert.ok(top.classList.contains('k-line-romaji'));
   assert.ok(top.innerHTML.includes('class="romaji-word"'));
+  assert.ok(top.innerHTML.includes('data-gloss="giving up"'));
   assert.ok(top.innerHTML.includes('>Akira<'));
   assert.ok(top.innerHTML.includes('>me<'));
   assert.ok(top.innerHTML.includes('>諦<'));
@@ -198,4 +200,39 @@ test('renderEngine switches between Japanese and Romaji mid-syllable with identi
   for (const el of piece1Els) assert.equal(el.style.props.get('--wipe-progress'), '0%');
 
   engine.destroy();
+});
+
+test('Otonoke has curated glosses on content words and skips particles, chants and loanwords', () => {
+  assert.equal(otonoke.hasGloss, true);
+  // Verse 0: ダンダダン chant has no glosses
+  assert.equal(otonoke.lyricsData[0].romaji!.some(g => Boolean(g.gloss)), false);
+  // Verse 4: 諦め | の | 悪い | 輩 -> particle の skipped
+  assert.equal(otonoke.lyricsData[4].romaji![0].gloss, 'giving up');
+  assert.equal(otonoke.lyricsData[4].romaji![1].gloss, undefined);
+  assert.equal(otonoke.lyricsData[4].romaji![3].gloss, 'lot / bunch');
+  // Verse 30: メロディー / リズム skipped, 居着いてる glossed
+  assert.ok(otonoke.lyricsData[30].romaji![4].gloss);
+  assert.equal(otonoke.lyricsData[30].romaji![5].gloss, undefined);
+  assert.equal(otonoke.lyricsData[30].romaji![6].gloss, undefined);
+  // Cultural references kept
+  assert.ok(otonoke.lyricsData[12].romaji![7].gloss?.includes('possessed'));
+  assert.ok(otonoke.lyricsData[13].romaji![0].gloss?.includes('got inside'));
+  assert.ok(otonoke.lyricsData[45].romaji![4].gloss?.includes('Shyamalan'));
+});
+
+test('mergeBundledRomaji attaches bundled glosses onto a live overlay that already has romaji', () => {
+  const liveWithRomajiOnly: SongLyricFile = {
+    ...otonoke,
+    hasGloss: undefined,
+    lyricsData: otonoke.lyricsData.map(verse => ({
+      ...verse,
+      romaji: verse.romaji?.map(({ pieces }) => ({ pieces }))
+    }))
+  };
+
+  const merged = mergeBundledRomaji(liveWithRomajiOnly, otonoke);
+  assert.equal(merged.hasRomaji, true);
+  assert.equal(merged.hasGloss, true);
+  assert.equal(merged.lyricsData[4].romaji![0].gloss, otonoke.lyricsData[4].romaji![0].gloss);
+  assert.equal(merged.lyricsData[4].romaji![1].gloss, undefined);
 });
