@@ -33,6 +33,7 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
   const bottom: LyricLine = { element: options.bottomLineElement, verseIndex: UNMOUNTED, targets: [], written: [], emphasized: false };
   let singleLine = false;
   let romajiMode = Boolean(options.romajiMode);
+  let glossMode = Boolean(options.glossMode);
   let lastTime = NaN;
 
   const mount = (line: LyricLine, target: number, stageEmpty: boolean): boolean => {
@@ -40,13 +41,13 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
     line.verseIndex = target;
     const verse = lyrics[target];
     if (verse) {
-      line.targets = populateVerseElement(line.element, verse, { singleLine, romajiMode });
+      line.targets = populateVerseElement(line.element, verse, { singleLine, romajiMode, glossMode });
       line.written = [];
       line.element.style.visibility = 'visible';
     } else if (!stageEmpty) {
       line.element.innerHTML = '';
       line.targets = [];
-      line.element.classList.remove('k-line-has-ruby', 'k-line-romaji', 'k-line-dense');
+      line.element.classList.remove('k-line-has-ruby', 'k-line-romaji', 'k-line-gloss', 'k-line-dense');
       line.element.style.visibility = 'hidden';
     }
     return true;
@@ -158,8 +159,12 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
     else ownFrames!.draw();
   };
 
-  const syncRomajiClass = () => {
+  const syncModeClasses = () => {
     containerElement.classList.toggle('lyrics-romaji-mode', romajiMode && lyrics.some(v => Boolean(v.romaji?.length)));
+    containerElement.classList.toggle(
+      'lyrics-gloss-mode',
+      glossMode && lyrics.some(v => Boolean(v.romaji?.some(g => Boolean(g.gloss))))
+    );
   };
 
   const setLineMode = (mode: LineMode) => {
@@ -167,7 +172,7 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
     containerElement.classList.toggle('lyrics-single-line', singleLine);
     bottom.element.hidden = singleLine;
     top.verseIndex = bottom.verseIndex = UNMOUNTED;
-    syncRomajiClass();
+    syncModeClasses();
     redraw();
   };
 
@@ -175,7 +180,15 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
     if (romajiMode === enabled) return;
     romajiMode = enabled;
     top.verseIndex = bottom.verseIndex = UNMOUNTED;
-    syncRomajiClass();
+    syncModeClasses();
+    redraw();
+  };
+
+  const setGlossMode = (enabled: boolean) => {
+    if (glossMode === enabled) return;
+    glossMode = enabled;
+    top.verseIndex = bottom.verseIndex = UNMOUNTED;
+    syncModeClasses();
     redraw();
   };
 
@@ -187,7 +200,14 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
     line.element.innerHTML = '';
     line.element.style.fontSize = '';
     line.element.style.visibility = '';
-    line.element.classList.remove('k-line-active', 'k-line-idle', 'k-line-dense', 'k-line-romaji', 'k-line-has-ruby');
+    line.element.classList.remove(
+      'k-line-active',
+      'k-line-idle',
+      'k-line-dense',
+      'k-line-romaji',
+      'k-line-gloss',
+      'k-line-has-ruby'
+    );
   };
 
   return {
@@ -200,14 +220,16 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
       clearLine(top);
       clearLine(bottom);
       containerElement.style.opacity = '';
-      containerElement.classList.remove('lyrics-single-line', 'lyrics-romaji-mode');
+      containerElement.classList.remove('lyrics-single-line', 'lyrics-romaji-mode', 'lyrics-gloss-mode');
       bottom.element.hidden = false;
     },
     setLineMode,
     setRomajiMode,
+    setGlossMode,
     refreshTimings: () => {
       lyrics = normalizeLyrics(options.lyricsData);
       top.verseIndex = bottom.verseIndex = UNMOUNTED;
+      syncModeClasses();
       redraw();
     }
   };

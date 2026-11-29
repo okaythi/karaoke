@@ -28,6 +28,14 @@
   gap: 8px;
 }
 
+.lyrics-stage-container.lyrics-gloss-mode {
+  max-width: min(920px, 95vw);
+  height: 164px;
+  min-height: 164px;
+  max-height: 164px;
+  gap: 8px;
+}
+
 .stage-middle .lyrics-stage-container.lyrics-single-line {
   order: 1;
   flex: 0 0 auto;
@@ -263,17 +271,64 @@
   margin: 0;
 }
 
-.word-gloss-tooltip {
-  position: fixed;
-  z-index: 1100;
-  max-width: min(280px, calc(100vw - 16px));
-  padding: 5px 9px;
-  border: 1px solid var(--theater-border);
-  border-radius: 5px;
-  background: var(--theater-surface);
-  color: var(--theater-text);
-  font: italic 12px/1.35 var(--font-sans);
+/* Interlinear Word Gloss (underneath main text, concurrent with Furigana & Romaji) */
+.k-line.k-line-gloss,
+.ensemble-line.k-line-gloss {
+  align-items: flex-end;
+  row-gap: 6px;
+}
+
+.k-line.k-line-gloss.k-line-has-ruby,
+.ensemble-line.k-line-gloss.k-line-has-ruby {
+  padding-top: 14px;
+  row-gap: 12px;
+}
+
+.gloss-word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0 0.04em;
+  vertical-align: bottom;
+}
+
+.gloss-word.has-gloss {
+  margin: 0 0.24em;
+}
+
+.k-line-gloss .romaji-word.has-gloss {
+  margin: 0 0.28em;
+}
+
+.gloss-base-row {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1.18;
+}
+
+.word-gloss {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.45em;
+  line-height: 1.18;
+  min-height: 1.18em;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--theater-text-muted);
+  opacity: 0.88;
+  white-space: nowrap;
+  margin-top: 2px;
+  user-select: none;
   pointer-events: none;
-  white-space: normal;
-  text-align: center;
+}
+
+.k-line-idle .word-gloss {
+  opacity: 0.65;
+}
+
+.word-gloss-empty {
+  pointer-events: none;
 }

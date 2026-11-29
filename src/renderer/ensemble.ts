@@ -46,6 +46,7 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
   let voiceOrder = ensembleVoiceOrder(verses);
   let singleLine = options.lineMode === 'single';
   let romajiMode = Boolean(options.romajiMode);
+  let glossMode = Boolean(options.glossMode);
 
   const stage = document.createElement('div');
   stage.className = `ensemble-stage${letterboxBars ? ' ensemble-letterbox' : ''}`;
@@ -83,7 +84,7 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
     const verse = verses[target];
     const element = document.createElement('div');
     element.className = 'ensemble-line';
-    const targets = populateVerseElement(element, verse, { singleLine, romajiMode }, { applyDensity: false });
+    const targets = populateVerseElement(element, verse, { singleLine, romajiMode, glossMode }, { applyDensity: false });
     return { element, targets, written: [] };
   };
 
@@ -95,7 +96,7 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
     for (const lane of lanes.values()) {
       const width = lane.element.getBoundingClientRect().width;
       if (!width) continue;
-      const typography = `${width}:${getComputedStyle(lane.element).fontSize}:${romajiMode}:${singleLine}`;
+      const typography = `${width}:${getComputedStyle(lane.element).fontSize}:${romajiMode}:${glossMode}:${singleLine}`;
       if (typography !== lane.typography) {
         lane.typography = typography;
         lane.heights.clear();
@@ -219,13 +220,21 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
     }
   };
 
+  const syncModeClasses = () => {
+    container.classList.toggle('lyrics-romaji-mode', romajiMode && verses.some(v => Boolean(v.romaji?.length)));
+    container.classList.toggle(
+      'lyrics-gloss-mode',
+      glossMode && verses.some(v => Boolean(v.romaji?.some(g => Boolean(g.gloss))))
+    );
+    container.classList.toggle('lyrics-single-line', singleLine);
+  };
+
   const remountPhrases = () => {
     for (const lane of lanes.values()) {
       lane.target = -1;
       lane.heights.clear();
     }
-    container.classList.toggle('lyrics-romaji-mode', romajiMode && verses.some(v => Boolean(v.romaji?.length)));
-    container.classList.toggle('lyrics-single-line', singleLine);
+    syncModeClasses();
     fit();
     lastTime = NaN;
     drawAt(options.clock ? options.clock.now() : video.currentTime - (options.globalOffset ?? 0));
@@ -244,8 +253,7 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
 
   const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : undefined;
   resize?.observe(container);
-  container.classList.toggle('lyrics-romaji-mode', romajiMode && verses.some(v => Boolean(v.romaji?.length)));
-  container.classList.toggle('lyrics-single-line', singleLine);
+  syncModeClasses();
   if (!options.clock) drawAt(video.currentTime - (options.globalOffset ?? 0));
 
   return {
@@ -268,6 +276,11 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
       romajiMode = enabled;
       remountPhrases();
     },
+    setGlossMode(enabled: boolean) {
+      if (glossMode === enabled) return;
+      glossMode = enabled;
+      remountPhrases();
+    },
     destroy() {
       ownFrames?.stop();
       unsubscribeClock?.();
@@ -276,7 +289,7 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
       stage.remove();
       probe.remove();
       document.fonts?.removeEventListener('loadingdone', fontsLoaded);
-      container.classList.remove('lyrics-single-line', 'lyrics-romaji-mode');
+      container.classList.remove('lyrics-single-line', 'lyrics-romaji-mode', 'lyrics-gloss-mode');
       if (!letterboxBars) {
         container.classList.remove('ensemble-lyrics');
         container.style.opacity = '';

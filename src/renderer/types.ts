@@ -19,12 +19,15 @@ export interface RenderEngineOptions {
   letterboxBars?: boolean;
   /** Displays romanized words on the main baseline with the Japanese words aligned above each word. */
   romajiMode?: boolean;
+  /** Displays concise interlinear word glosses directly underneath each word or word group. */
+  glossMode?: boolean;
 }
 
 export interface RenderEngineController {
   destroy: () => void;
   setLineMode: (mode: LineMode) => void;
   setRomajiMode: (enabled: boolean) => void;
+  setGlossMode: (enabled: boolean) => void;
   /** Redraw changed timestamps without remounting the lyric renderer. */
   refreshTimings: () => void;
 }

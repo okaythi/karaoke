@@ -67,7 +67,6 @@ export interface TheaterStageDom {
   topLine: HTMLElement;
   bottomLine: HTMLElement;
   scoreContainer: HTMLElement;
-  glossTooltip: HTMLElement;
 }
 
 export interface TheaterDom {
@@ -153,8 +152,7 @@ export function resolveTheaterDom(): TheaterDom {
       lyricsContainer: byId('lyrics-stage-container'),
       topLine: byId('k-line-top'),
       bottomLine: byId('k-line-bottom'),
-      scoreContainer: byId('piano-score-container'),
-      glossTooltip: byId('word-gloss-tooltip')
+      scoreContainer: byId('piano-score-container')
     },
     voicePill: byId('voice-pointer-pill'),
     voteTooltip: byId('vote-tooltip')

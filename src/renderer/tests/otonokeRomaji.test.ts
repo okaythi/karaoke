@@ -181,12 +181,27 @@ test('renderEngine switches between Japanese and Romaji mid-syllable with identi
   assert.equal(jpFirstWipe, `${wordProgress(firstWord.start, firstWord.end, midFirstWord)}%`);
   assert.equal(top.childrenParsed[1].style.props.get('--wipe-progress'), '0%');
 
-  // Switch to Romaji mode at the exact same timestamp:
-  // "Akirame" has "諦め" above it, and piece 0 ("Akira" + "諦") is at the exact same 50%, while piece 1 ("me" + "め") is 0%!
-  engine.setRomajiMode!(true);
+  // Enable interlinear gloss in Japanese mode: clustered under each semantic word with identical wipe progress.
+  engine.setGlossMode(true);
+  assert.ok(top.classList.contains('k-line-gloss'));
+  assert.ok(!top.classList.contains('k-line-romaji'));
+  assert.ok(top.innerHTML.includes('class="gloss-word has-gloss"'));
+  assert.ok(top.innerHTML.includes('<span class="word-gloss">giving up</span>'));
+  assert.ok(top.innerHTML.includes('class="word-gloss word-gloss-empty"'));
+  assert.ok(top.innerHTML.includes('data-furi="あきら"'));
+  assert.equal(top.childrenParsed.length, 6);
+  assert.equal(top.childrenParsed[0].style.props.get('--wipe-progress'), jpFirstWipe);
+  assert.equal(top.childrenParsed[1].style.props.get('--wipe-progress'), '0%');
+
+  // Switch to Romaji mode at the exact same timestamp while Gloss stays enabled (concurrent Romaji + Gloss):
+  // "Akirame" has "諦め" above it and "giving up" underneath it, with piece 0 at the exact same 50%!
+  engine.setRomajiMode(true);
   assert.ok(top.classList.contains('k-line-romaji'));
-  assert.ok(top.innerHTML.includes('class="romaji-word"'));
+  assert.ok(top.classList.contains('k-line-gloss'));
+  assert.ok(top.innerHTML.includes('class="romaji-word has-gloss"'));
   assert.ok(top.innerHTML.includes('data-gloss="giving up"'));
+  assert.ok(top.innerHTML.includes('<span class="word-gloss">giving up</span>'));
+  assert.ok(top.innerHTML.includes('class="word-gloss word-gloss-empty"'));
   assert.ok(top.innerHTML.includes('>Akira<'));
   assert.ok(top.innerHTML.includes('>me<'));
   assert.ok(top.innerHTML.includes('>諦<'));
@@ -199,11 +214,25 @@ test('renderEngine switches between Japanese and Romaji mid-syllable with identi
   for (const el of piece0Els) assert.equal(el.style.props.get('--wipe-progress'), jpFirstWipe);
   for (const el of piece1Els) assert.equal(el.style.props.get('--wipe-progress'), '0%');
 
+  // Turn Gloss off while staying in Romaji mode: interlinear glosses disappear cleanly.
+  engine.setGlossMode(false);
+  assert.ok(top.classList.contains('k-line-romaji'));
+  assert.ok(!top.classList.contains('k-line-gloss'));
+  assert.ok(!top.innerHTML.includes('class="word-gloss'));
+
   engine.destroy();
 });
 
-test('Otonoke has curated glosses on content words and skips particles, chants and loanwords', () => {
+test('Otonoke has curated concise glosses without parenthetical comments and skips particles, chants and loanwords', () => {
   assert.equal(otonoke.hasGloss, true);
+  // No parenthetical explanatory comments left in interlinear glosses
+  for (const verse of otonoke.lyricsData) {
+    for (const group of verse.romaji ?? []) {
+      if (group.gloss) {
+        assert.ok(!/[()]/.test(group.gloss), `Gloss should not contain parenthetical comments: "${group.gloss}"`);
+      }
+    }
+  }
   // Verse 0: ダンダダン chant has no glosses
   assert.equal(otonoke.lyricsData[0].romaji!.some(g => Boolean(g.gloss)), false);
   // Verse 4: 諦め | の | 悪い | 輩 -> particle の skipped
@@ -214,10 +243,10 @@ test('Otonoke has curated glosses on content words and skips particles, chants a
   assert.ok(otonoke.lyricsData[30].romaji![4].gloss);
   assert.equal(otonoke.lyricsData[30].romaji![5].gloss, undefined);
   assert.equal(otonoke.lyricsData[30].romaji![6].gloss, undefined);
-  // Cultural references kept
-  assert.ok(otonoke.lyricsData[12].romaji![7].gloss?.includes('possessed'));
-  assert.ok(otonoke.lyricsData[13].romaji![0].gloss?.includes('got inside'));
-  assert.ok(otonoke.lyricsData[45].romaji![4].gloss?.includes('Shyamalan'));
+  // Cultural references kept (concise, without comments)
+  assert.equal(otonoke.lyricsData[12].romaji![7].gloss, 'possessed');
+  assert.equal(otonoke.lyricsData[13].romaji![0].gloss, 'got inside');
+  assert.equal(otonoke.lyricsData[45].romaji![4].gloss, 'M. Night Shyamalan');
 });
 
 test('mergeBundledRomaji attaches bundled glosses onto a live overlay that already has romaji', () => {

@@ -67,7 +67,7 @@ export function createNowPlaying({ store, header, deck, sidebar }: NowPlayingOpt
     glossButton.hidden = !glossAvailable;
     glossButton.setAttribute('aria-pressed', String(glossEnabled));
     glossButton.classList.toggle('active', glossEnabled);
-    const glossLabel = glossEnabled ? 'Hide Word Translations on Hover' : 'Show Word Translations on Hover';
+    const glossLabel = glossEnabled ? 'Hide Word Glosses' : 'Show Word Glosses';
     glossButton.title = glossLabel;
     glossButton.setAttribute('aria-label', glossLabel);
   };

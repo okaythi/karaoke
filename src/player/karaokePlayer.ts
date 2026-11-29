@@ -18,7 +18,6 @@ import { createTheaterStore } from './store';
 import { createTransport } from './transport';
 import { createViewCounter } from './viewCounter';
 import { createVotes } from './votes';
-import { createWordGloss } from './wordGloss';
 
 const GRANT_RENEWAL_MS = 60_000;
 
@@ -51,7 +50,6 @@ export function initKaraokeTheater({ showLibrary, dom: providedDom }: TheaterOpt
   const identity = createIdentity();
   const stage = createStage(video, dom.stage);
   const audioMix = createAudioMix(video, { deck: dom.deck, voicePill: dom.voicePill });
-  const wordGloss = createWordGloss(dom.stage.root, dom.stage.glossTooltip);
   const nowPlaying = createNowPlaying({
     store,
     header: dom.header,
@@ -66,11 +64,10 @@ export function initKaraokeTheater({ showLibrary, dom: providedDom }: TheaterOpt
 
   const unsubscribeStore = store.subscribe((next, prev) => {
     if (next.romajiEnabled !== prev.romajiEnabled) {
-      wordGloss.hide();
       stage.setRomajiMode(next.romajiEnabled);
     }
     if (next.glossEnabled !== prev.glossEnabled) {
-      wordGloss.setEnabled(next.glossEnabled);
+      stage.setGlossMode(next.glossEnabled);
     }
   });
 
@@ -135,7 +132,6 @@ export function initKaraokeTheater({ showLibrary, dom: providedDom }: TheaterOpt
     mediaSession.show(song);
     votes.show(song.videoFile);
     views.watch(song.videoFile);
-    wordGloss.hide();
     stage.clear();
     audioMix.setStem(song.instrumentalUrl ?? null);
 
@@ -327,7 +323,6 @@ export function initKaraokeTheater({ showLibrary, dom: providedDom }: TheaterOpt
       fullscreen.destroy();
       stage.destroy();
       audioMix.destroy();
-      wordGloss.destroy();
       nowPlaying.destroy();
       library.destroy();
       transport.destroy();
