@@ -223,13 +223,13 @@ test('renderEngine switches between Japanese and Romaji mid-syllable with identi
   engine.destroy();
 });
 
-test('Otonoke has curated concise glosses without parenthetical comments and skips particles, chants and loanwords', () => {
+test('Otonoke has single contextual glosses without comments or slash alternatives and skips particles, chants and loanwords', () => {
   assert.equal(otonoke.hasGloss, true);
-  // No parenthetical explanatory comments left in interlinear glosses
+  // Every interlinear gloss is a single contextual meaning (no parentheticals or slash alternatives)
   for (const verse of otonoke.lyricsData) {
     for (const group of verse.romaji ?? []) {
       if (group.gloss) {
-        assert.ok(!/[()]/.test(group.gloss), `Gloss should not contain parenthetical comments: "${group.gloss}"`);
+        assert.ok(!/[()/]/.test(group.gloss), `Gloss should be a single concise meaning: "${group.gloss}"`);
       }
     }
   }
@@ -238,15 +238,15 @@ test('Otonoke has curated concise glosses without parenthetical comments and ski
   // Verse 4: 諦め | の | 悪い | 輩 -> particle の skipped
   assert.equal(otonoke.lyricsData[4].romaji![0].gloss, 'giving up');
   assert.equal(otonoke.lyricsData[4].romaji![1].gloss, undefined);
-  assert.equal(otonoke.lyricsData[4].romaji![3].gloss, 'lot / bunch');
+  assert.equal(otonoke.lyricsData[4].romaji![3].gloss, 'fools');
   // Verse 30: メロディー / リズム skipped, 居着いてる glossed
   assert.ok(otonoke.lyricsData[30].romaji![4].gloss);
   assert.equal(otonoke.lyricsData[30].romaji![5].gloss, undefined);
   assert.equal(otonoke.lyricsData[30].romaji![6].gloss, undefined);
-  // Cultural references kept (concise, without comments)
+  // Cultural references kept (concise, contextual)
   assert.equal(otonoke.lyricsData[12].romaji![7].gloss, 'possessed');
   assert.equal(otonoke.lyricsData[13].romaji![0].gloss, 'got inside');
-  assert.equal(otonoke.lyricsData[45].romaji![4].gloss, 'M. Night Shyamalan');
+  assert.equal(otonoke.lyricsData[45].romaji![4].gloss, 'Shyamalan');
 });
 
 test('mergeBundledRomaji attaches bundled glosses onto a live overlay that already has romaji', () => {
