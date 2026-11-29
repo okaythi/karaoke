@@ -3,10 +3,11 @@
   "videoFile": "IC3PEAK - Boo-Hoo.mp4",
   "title": "Boo-Hoo",
   "artist": "IC3PEAK",
-  "itunesTrack": "Плак-плак",
   "globalOffset": 0,
   "isDialect": false,
   "hasTranslation": true,
+  "itunesTrack": "Плак-плак",
+  "shareCode": "FCKF9T",
   "lyricsData": [
     {
       "verseStart": 2.24,
@@ -2108,6 +2109,5 @@
       ],
       "translation": "Flowers will sprout in this wept-over earth"
     }
-  ],
-  "shareCode": "FCKF9T"
+  ]
 }

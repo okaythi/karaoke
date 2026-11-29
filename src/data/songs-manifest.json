@@ -7,7 +7,8 @@
     "scoreOnly": true,
     "globalOffset": 0,
     "isDialect": false,
-    "hasTranslation": false
+    "hasTranslation": false,
+    "access": "protected"
   },
   {
     "id": "itsumo-nando-demo",

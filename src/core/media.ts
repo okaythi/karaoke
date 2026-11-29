@@ -1,6 +1,10 @@
-/** Public CDN in front of the media bucket. */
-export const MEDIA_ORIGIN = 'https://cdn.sudothy.me';
-
-export const mediaUrl = (key: string): string => `${MEDIA_ORIGIN}/${encodeURIComponent(key)}`;
-
-export const VIDEO_EXTENSION = /\.(mp4|webm|mkv)$/i;
+export {
+  MEDIA_ORIGIN,
+  SHARE_CODE_CHARS,
+  SHARE_CODE_LENGTH,
+  STEM_EXTENSION,
+  VIDEO_EXTENSION,
+  generateShareCode,
+  mediaUrl,
+  videoMimeType
+} from '../domain/media';

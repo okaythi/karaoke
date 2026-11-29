@@ -1,9 +1,9 @@
-import { mediaUrl } from '../core/media';
-import { resolveLyricSource } from '../core/script';
-import { parseSongInfoFromFilename, canonicalSongId } from '../core/tokenizer';
+import { canonicalSongId, parseSongInfoFromFilename } from '../core/tokenizer';
 import manifestData from '../data/songs-manifest.json';
-import { isProtectedSong, PROTECTED_MEDIA_PATH, PROTECTED_SONG_ID } from '../security/protectedSong.js';
-import type { SongMetadata, SongCatalogItem, SongLyricFile, R2VideoItem } from '../types/karaoke';
+import { applyLegacyOverlaySpeakers, resolveLyricSource } from '../domain/legacyOverlays';
+import { mediaUrl } from '../domain/media';
+import type { R2VideoItem, SongCatalogItem, SongLyricFile, SongMetadata } from '../domain/types';
+import { PROTECTED_MEDIA_PATH, PROTECTED_SONG_ID, isProtectedSong } from '../security/protectedMedia';
 import { sortSongs } from './sorter';
 
 const manifest = manifestData as SongMetadata[];
@@ -11,9 +11,14 @@ const manifest = manifestData as SongMetadata[];
 // One lazily loaded chunk per lyric file committed to git.
 const lyricModules = import.meta.glob<SongLyricFile>('../data/lyrics/*.json', { import: 'default' });
 
-/** What R2 holds: the video files, and the songs with a live lyric overlay. */
-interface MediaListing {
+function hasBundledLyrics(songId: string): boolean {
+  return Boolean(lyricModules[`../data/lyrics/${songId}.json`]);
+}
+
+/** What R2 holds: video files, audio stems, and live lyric overlays. */
+export interface MediaListing {
   videoKeys: string[];
+  stemKeys: Set<string>;
   liveLyrics: Set<string>;
 }
 
@@ -21,9 +26,15 @@ async function fetchMediaListing(): Promise<MediaListing | null> {
   try {
     const res = await fetch('/api/karaoke/videos');
     if (!res.ok) return null;
-    const data = await res.json() as { videos?: (R2VideoItem | string)[]; liveLyrics?: string[] };
+    const data = (await res.json()) as {
+      videos?: (R2VideoItem | string)[];
+      stems?: string[];
+      liveLyrics?: string[];
+    };
+    const videoKeys = (data.videos ?? []).map(video => (typeof video === 'string' ? video : video.key));
     return {
-      videoKeys: (data.videos ?? []).map(video => typeof video === 'string' ? video : video.key),
+      videoKeys,
+      stemKeys: new Set([...(data.stems ?? []), ...videoKeys]),
       liveLyrics: new Set(data.liveLyrics ?? [])
     };
   } catch (error) {
@@ -32,25 +43,51 @@ async function fetchMediaListing(): Promise<MediaListing | null> {
   }
 }
 
-/** The stem that replaces a video's audio when the vocals are removed, if R2 holds one. */
-function instrumentalKey(song: SongMetadata, videoKeys: Set<string> | null): string | null {
-  if (song.instrumentalFile) return song.instrumentalFile;
-  const conventional = `${song.videoFile.replace(/\.[^/.]+$/, '')} (Instrumental).m4a`;
-  return videoKeys?.has(conventional) ? conventional : null;
+/** The stem that replaces a video's audio when the vocals are removed, if R2 or the manifest holds one. */
+function resolveInstrumentalKey(videoFile: string, explicitFile: string | undefined, stemKeys: Set<string> | null): string | null {
+  if (explicitFile) return explicitFile;
+  if (!stemKeys) return null;
+  const base = videoFile.replace(/\.[^/.]+$/, '');
+  for (const ext of ['m4a', 'opus', 'mp3', 'ogg'] as const) {
+    const conventional = `${base} (Instrumental).${ext}`;
+    if (stemKeys.has(conventional)) return conventional;
+  }
+  return null;
+}
+
+function applyDevPreview(catalog: SongCatalogItem[]): SongCatalogItem[] {
+  if (
+    !import.meta.env.DEV ||
+    typeof location === 'undefined' ||
+    new URLSearchParams(location.search).get('preview') !== 'fantaisie'
+  ) {
+    return catalog;
+  }
+  return catalog.map(song =>
+    song.id === PROTECTED_SONG_ID
+      ? {
+          ...song,
+          isOnR2: true,
+          videoUrl: `/${encodeURIComponent('Fantaisie-impromptu op 66')}/${encodeURIComponent('fantaisie-tokyo-ghoul-final-720p.mp4')}`
+        }
+      : song
+  );
 }
 
 /** Without a listing, every manifest song is assumed to be in R2. */
-function buildCatalog(listing: MediaListing | null): SongCatalogItem[] {
+export function buildCatalog(listing: MediaListing | null): SongCatalogItem[] {
   const videoKeys = listing ? new Set(listing.videoKeys) : null;
+  const stemKeys = listing?.stemKeys ?? null;
 
   const catalog: SongCatalogItem[] = manifest.map(song => {
-    const isProtected = isProtectedSong(song.id);
-    const stem = isProtected ? null : instrumentalKey(song, videoKeys);
+    const isProtected = song.access === 'protected' || isProtectedSong(song.id);
+    const stem = isProtected ? null : resolveInstrumentalKey(song.videoFile, song.instrumentalFile, stemKeys);
+    const hasLive = listing?.liveLyrics.has(song.id);
     return {
       ...song,
       isOnR2: videoKeys ? videoKeys.has(song.videoFile) : true,
-      hasLyrics: !song.scoreOnly,
-      hasLiveLyrics: listing?.liveLyrics.has(song.id),
+      hasLyrics: Boolean(hasLive || (!song.scoreOnly && hasBundledLyrics(song.id))),
+      hasLiveLyrics: hasLive,
       videoUrl: isProtected ? PROTECTED_MEDIA_PATH : mediaUrl(song.videoFile),
       instrumentalUrl: stem ? mediaUrl(stem) : null
     };
@@ -62,7 +99,8 @@ function buildCatalog(listing: MediaListing | null): SongCatalogItem[] {
     if (known.has(videoKey)) continue;
     const { artist, title } = parseSongInfoFromFilename(videoKey);
     const id = canonicalSongId(artist, title);
-    const hasLyrics = listing!.liveLyrics.has(id);
+    const hasLyrics = Boolean(listing?.liveLyrics.has(id) || hasBundledLyrics(id));
+    const stem = resolveInstrumentalKey(videoKey, undefined, stemKeys);
     catalog.push({
       id,
       videoFile: videoKey,
@@ -73,25 +111,13 @@ function buildCatalog(listing: MediaListing | null): SongCatalogItem[] {
       isDialect: false,
       isOnR2: true,
       hasLyrics,
-      hasLiveLyrics: hasLyrics,
-      videoUrl: mediaUrl(videoKey)
+      hasLiveLyrics: listing?.liveLyrics.has(id),
+      videoUrl: mediaUrl(videoKey),
+      instrumentalUrl: stem ? mediaUrl(stem) : null
     });
   }
 
-  return sortSongs(withLocalPreview(catalog));
-}
-
-/**
- * Local review of the protected piece: `?preview=fantaisie` in development
- * plays the copy Vite serves from the working directory.
- */
-function withLocalPreview(catalog: SongCatalogItem[]): SongCatalogItem[] {
-  if (!import.meta.env.DEV || new URLSearchParams(location.search).get('preview') !== 'fantaisie') return catalog;
-  return catalog.map(song => song.id === PROTECTED_SONG_ID ? {
-    ...song,
-    isOnR2: true,
-    videoUrl: `/${encodeURIComponent('Fantaisie-impromptu op 66')}/${encodeURIComponent('fantaisie-tokyo-ghoul-final-720p.mp4')}`
-  } : song);
+  return sortSongs(applyDevPreview(catalog));
 }
 
 /** The catalog as the bundled manifest describes it, available without a request. */
@@ -99,19 +125,21 @@ export function localCatalog(): SongCatalogItem[] {
   return buildCatalog(null);
 }
 
-/** The catalog checked against R2: missing videos marked, uploaded ones added, live lyrics known. */
+/** The catalog checked against R2: missing videos marked, uploaded ones added, live lyrics and stems known. */
 export async function loadCatalog(): Promise<SongCatalogItem[]> {
   return buildCatalog(await fetchMediaListing());
 }
 
 async function fetchLiveLyrics(songId: string, signal?: AbortSignal): Promise<SongLyricFile | null> {
   try {
-    const res = await fetch(`/api/karaoke/lyrics?id=${encodeURIComponent(songId)}`, { headers: { Accept: 'application/json' }, signal });
+    const res = await fetch(`/api/karaoke/lyrics?id=${encodeURIComponent(songId)}`, {
+      headers: { Accept: 'application/json' },
+      signal
+    });
     if (!res.ok) return null;
-    const data = await res.json() as SongLyricFile | null;
+    const data = (await res.json()) as SongLyricFile | null;
     return data?.lyricsData ? data : null;
   } catch {
-    // No overlay endpoint (local development) or the request was aborted; the bundled file is used.
     return null;
   }
 }
@@ -127,39 +155,20 @@ async function loadBundledLyrics(songId: string): Promise<SongLyricFile | null> 
   }
 }
 
-/** Speaker labels for overlay files saved before the studio recorded them, by song and sung line. */
-const SPEAKERS: Record<string, Record<string, string>> = {
-  'the-fairly-odd-parents-theme-song': {
-    'wands and wings': 'Wanda',
-    'floaty crowny things': 'Cosmo'
-  }
-};
-
-function withSpeakers(file: SongLyricFile, songId: string): SongLyricFile {
-  const speakers = SPEAKERS[songId];
-  if (!speakers) return file;
-  return {
-    ...file,
-    lyricsData: file.lyricsData.map(verse => {
-      if (verse.speaker) return verse;
-      const line = verse.words.map(word => word.word).join(' ').replace(/\s+/g, ' ').trim().toLowerCase();
-      return speakers[line] ? { ...verse, speaker: speakers[line] } : verse;
-    })
-  };
-}
-
 /**
  * A song's word and verse timings. A live overlay in R2 wins over the file
  * bundled from git unless the bundled file carries a newer `timingRevision`,
  * so a save in the studio shows without a deploy while newer git re-syncs
  * are never shadowed by stale overlays. `live: false` skips the overlay fetch.
  */
-export async function loadLyrics(songId: string, options: { live?: boolean; signal?: AbortSignal } = {}): Promise<SongLyricFile | null> {
+export async function loadLyrics(
+  songId: string,
+  options: { live?: boolean; signal?: AbortSignal } = {}
+): Promise<SongLyricFile | null> {
   const [live, bundled] = await Promise.all([
     options.live === false ? null : fetchLiveLyrics(songId, options.signal),
     loadBundledLyrics(songId)
   ]);
   const file = resolveLyricSource(live, bundled);
-  if (!file) console.warn(`[catalog] no lyrics found for "${songId}"`);
-  return file && withSpeakers(file, songId);
+  return file && applyLegacyOverlaySpeakers(file, songId);
 }

@@ -1,11 +1,10 @@
-import type { Context } from '../../../../src/server/http';
-import { issuePlaybackGrant, playbackError, PRIVATE_HEADERS, sameOriginRequest } from '../../../../src/server/playbackGate';
+import { getProtectedSong, resolveProtectedSongFromRequest } from '../../../../src/security/protectedMedia';
+import { json, type Context } from '../../../../src/server/http';
+import { PRIVATE_HEADERS, issuePlaybackGrant, playbackError, sameOriginRequest } from '../../../../src/server/playbackGate';
 import { verifyTurnstile } from '../../../../src/server/turnstile';
 
-/** The token itself is at most 2048 characters. */
 const MAX_BODY_BYTES = 4096;
 
-/** Reads the body up to the limit; `null` when it is larger. */
 async function readBounded(body: ReadableStream<Uint8Array>): Promise<Uint8Array | null> {
   const reader = body.getReader();
   const chunks: Uint8Array[] = [];
@@ -30,23 +29,38 @@ async function readBounded(body: ReadableStream<Uint8Array>): Promise<Uint8Array
 }
 
 export async function onRequest({ request, env }: Context): Promise<Response> {
+  const defaultSong = resolveProtectedSongFromRequest(request);
+  if (!defaultSong) return playbackError(404, 'Protected song not found');
+
   if (request.method === 'GET') {
     if (!sameOriginRequest(request)) return playbackError(403, 'Forbidden');
-    if (!env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY || !env.PROTECTED_MEDIA_BUCKET || !env.PLAYBACK_SIGNING_SECRET)
+    if (
+      !env.TURNSTILE_SITE_KEY ||
+      !env.TURNSTILE_SECRET_KEY ||
+      !env.PROTECTED_MEDIA_BUCKET ||
+      !env.PLAYBACK_SIGNING_SECRET
+    ) {
       return playbackError(503, 'Protected playback unavailable');
-    return Response.json({ siteKey: env.TURNSTILE_SITE_KEY }, { headers: PRIVATE_HEADERS });
+    }
+    return json({ siteKey: env.TURNSTILE_SITE_KEY }, 200, PRIVATE_HEADERS);
   }
+
   if (request.method !== 'POST') return playbackError(405, 'Method not allowed');
   if (!sameOriginRequest(request, true)) return playbackError(403, 'Forbidden');
-  if (!(request.headers.get('content-type') || '').startsWith('application/json')) return playbackError(415, 'JSON required');
+  if (!(request.headers.get('content-type') || '').startsWith('application/json')) {
+    return playbackError(415, 'JSON required');
+  }
   if (!request.body) return playbackError(400, 'Invalid playback request');
+
   try {
-    // Bound the payload before parsing it.
     const bytes = await readBounded(request.body as ReadableStream<Uint8Array>);
     if (!bytes) return playbackError(413, 'Request too large');
-    const body = JSON.parse(new TextDecoder().decode(bytes));
-    if (!await verifyTurnstile(request, env, body.token)) return playbackError(403, 'Playback verification failed');
-    return issuePlaybackGrant(request, env);
+    const body = JSON.parse(new TextDecoder().decode(bytes)) as { token?: unknown; song?: string };
+    const song = (body.song ? getProtectedSong(body.song) : defaultSong) ?? defaultSong;
+    if (!(await verifyTurnstile(request, env, body.token, song.turnstileAction))) {
+      return playbackError(403, 'Playback verification failed');
+    }
+    return issuePlaybackGrant(request, env, Date.now(), song.id);
   } catch {
     return playbackError(400, 'Invalid playback request');
   }

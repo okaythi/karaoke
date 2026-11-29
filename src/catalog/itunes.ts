@@ -1,3 +1,4 @@
+import { stripDiacritics } from '../domain/text';
 import type { SongMetadata } from '../types/karaoke';
 
 /** What to look a song's cover up by. `coverUrl` skips the lookup. */
@@ -27,9 +28,12 @@ const DEFAULT_SIZE = 600;
 const FALLBACK_STOREFRONTS = ['gb', 'no', 'be', 'fr', 'jp', 'us'];
 const STORE_PREFIX = 'karaoke.art.';
 const NOT_FOUND = 'none';
+const MAX_STORED_COVERS = 200;
 
 /** Lookups by query, shared so the same cover is never requested twice at once. */
 const lookups = new Map<string, Promise<string | null>>();
+/** Active request token per image element so stale async responses never overwrite newer selections. */
+const activeImageRequests = new WeakMap<HTMLImageElement, symbol>();
 
 const MAX_CONCURRENT_LOOKUPS = 3;
 let activeLookups = 0;
@@ -59,7 +63,7 @@ export function albumArtQuery(song: SongMetadata): AlbumArtQuery {
 }
 
 function normalize(text: string): string {
-  return (text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  return stripDiacritics(text || '').toLowerCase().trim();
 }
 
 /** Punctuation such as the `!` in "Chop Suey!" derails the iTunes search tokenizer. */
@@ -68,7 +72,7 @@ function cleanQueryTerm(term: string): string {
 }
 
 /** How well a search result matches the song; higher is better, and remixes, covers and karaoke versions lose. */
-function scoreResult(artist: string, track: string, result: ItunesResult): number {
+export function scoreItunesResult(artist: string, track: string, result: ItunesResult): number {
   if (!result.artworkUrl100) return -1;
 
   const wantedArtist = normalize(artist);
@@ -78,10 +82,10 @@ function scoreResult(artist: string, track: string, result: ItunesResult): numbe
 
   let score = 0;
   if (foundTrack === wantedTrack) score += 100;
-  else if (foundTrack.includes(wantedTrack) || wantedTrack.includes(foundTrack)) score += 60;
+  else if (wantedTrack && foundTrack && (foundTrack.includes(wantedTrack) || wantedTrack.includes(foundTrack))) score += 60;
 
   if (foundArtist === wantedArtist) score += 50;
-  else if (foundArtist.includes(wantedArtist) || wantedArtist.includes(foundArtist)) score += 30;
+  else if (wantedArtist && foundArtist && (foundArtist.includes(wantedArtist) || wantedArtist.includes(foundArtist))) score += 30;
 
   const wantsRemix = wantedTrack.includes('remix') || wantedArtist.includes('remix');
   if (foundTrack.includes('remix') && !wantsRemix) score -= 40;
@@ -97,19 +101,21 @@ async function searchStorefront(artist: string, track: string, country?: string)
   try {
     const res = await fetch(`https://itunes.apple.com/search?term=${term}&entity=song&limit=10${countryParam}`);
     if (!res.ok) return null;
-    const results = (await res.json() as { results?: ItunesResult[] }).results ?? [];
+    const results = ((await res.json()) as { results?: ItunesResult[] }).results ?? [];
 
     let best: ItunesResult | undefined;
     let bestScore = 0;
+    let neutralFallback: ItunesResult | undefined;
     for (const result of results) {
-      const score = scoreResult(artist, track, result);
+      const score = scoreItunesResult(artist, track, result);
       if (score > bestScore) {
         bestScore = score;
         best = result;
+      } else if (!neutralFallback && score >= 0) {
+        neutralFallback = result;
       }
     }
-    // Nothing scored as a match: the first result's cover is still better than none.
-    return (best ?? results[0])?.artworkUrl100 ?? null;
+    return (best ?? neutralFallback)?.artworkUrl100 ?? null;
   } catch {
     return null;
   }
@@ -125,8 +131,6 @@ async function searchItunes({ artist, track, country }: AlbumArtQuery): Promise<
   return null;
 }
 
-// Covers are remembered across visits; a miss only for this session, so it is retried later.
-// Storage throws in private windows and when site data is blocked, where every visit looks covers up again.
 function readStored(key: string): string | null | undefined {
   try {
     const found = localStorage.getItem(STORE_PREFIX + key);
@@ -137,27 +141,52 @@ function readStored(key: string): string | null | undefined {
   }
 }
 
+function evictExcessStoredCovers(): void {
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(STORE_PREFIX)) keys.push(key);
+    }
+    while (keys.length >= MAX_STORED_COVERS) {
+      const victim = keys.shift();
+      if (victim) localStorage.removeItem(victim);
+    }
+  } catch {
+    // Storage unavailable or restricted.
+  }
+}
+
 function store(key: string, url: string | null): void {
   try {
-    if (url) localStorage.setItem(STORE_PREFIX + key, url);
-    else sessionStorage.setItem(STORE_PREFIX + key, NOT_FOUND);
+    if (url) {
+      if (localStorage.getItem(STORE_PREFIX + key) === null) evictExcessStoredCovers();
+      localStorage.setItem(STORE_PREFIX + key, url);
+    } else {
+      sessionStorage.setItem(STORE_PREFIX + key, NOT_FOUND);
+    }
   } catch {
-    // The lookup still succeeded; it just will not be remembered.
+    // Lookup succeeded; persistence is best-effort.
   }
+}
+
+function cacheKey(query: AlbumArtQuery): string {
+  return `${query.artist}::${query.track}::${query.country || 'default'}`;
 }
 
 /** The song's 100px iTunes artwork URL, or null when iTunes has no match. */
 function lookUp(query: AlbumArtQuery): Promise<string | null> {
-  const key = `${query.artist}::${query.track}::${query.country || 'default'}`;
+  const key = cacheKey(query);
   let lookup = lookups.get(key);
   if (!lookup) {
     const stored = readStored(key);
-    lookup = stored !== undefined
-      ? Promise.resolve(stored)
-      : scheduleLookup(() => searchItunes(query)).then(url => {
-        store(key, url);
-        return url;
-      });
+    lookup =
+      stored !== undefined
+        ? Promise.resolve(stored)
+        : scheduleLookup(() => searchItunes(query)).then(url => {
+            store(key, url);
+            return url;
+          });
     lookups.set(key, lookup);
   }
   return lookup;
@@ -175,9 +204,8 @@ export function fetchAlbumArt(query: AlbumArtQuery, imgEl: HTMLImageElement, { s
   const setBadge = (text: string) => {
     if (badgeEl) badgeEl.textContent = text;
   };
-  // The image element is reused between songs; a slower, older lookup must not overwrite a newer one.
-  const request = `${query.artist}::${query.track}::${query.coverUrl ?? ''}`;
-  imgEl.dataset.artRequest = request;
+  const token = Symbol('art-request');
+  activeImageRequests.set(imgEl, token);
 
   if (query.coverUrl) {
     imgEl.src = query.coverUrl;
@@ -186,8 +214,8 @@ export function fetchAlbumArt(query: AlbumArtQuery, imgEl: HTMLImageElement, { s
   }
 
   setBadge('Searching iTunes...');
-  lookUp(query).then(url => {
-    if (imgEl.dataset.artRequest !== request) return;
+  void lookUp(query).then(url => {
+    if (activeImageRequests.get(imgEl) !== token) return;
     if (url) imgEl.src = url.replace('100x100bb', `${size}x${size}bb`);
     setBadge(url ? 'iTunes Match' : 'No Art Found');
   });
@@ -202,18 +230,21 @@ function getArtObserver(): IntersectionObserver | null {
     artObserver = null;
     return null;
   }
-  artObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const img = entry.target as HTMLImageElement;
-      artObserver?.unobserve(img);
-      const pending = pendingArt.get(img);
-      if (pending) {
-        pendingArt.delete(img);
-        fetchAlbumArt(pending.query, img, pending.options);
+  artObserver = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const img = entry.target as HTMLImageElement;
+        artObserver?.unobserve(img);
+        const pending = pendingArt.get(img);
+        if (pending) {
+          pendingArt.delete(img);
+          fetchAlbumArt(pending.query, img, pending.options);
+        }
       }
-    }
-  }, { rootMargin: '160px 0px' });
+    },
+    { rootMargin: '160px 0px' }
+  );
   return artObserver;
 }
 

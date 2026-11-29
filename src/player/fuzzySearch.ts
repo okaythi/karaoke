@@ -1,4 +1,5 @@
 import type { SongCatalogItem } from '../types/karaoke';
+import { stripDiacritics } from '../domain/text';
 import { kanaToRomaji, getSortKey } from '../catalog/sorter';
 
 interface FuzzySearchResult {
@@ -13,11 +14,7 @@ function normalizeForSearch(text: string): string {
   if (!text) return '';
   const romaji = kanaToRomaji(text);
   const combined = romaji && romaji !== text ? `${text} ${romaji}` : text;
-  return combined
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
+  return stripDiacritics(combined).toLowerCase().trim();
 }
 
 /**

@@ -4,8 +4,9 @@
   "title": "オトナブルー",
   "artist": "ATARASHII GAKKO!",
   "globalOffset": 0,
-  "hasTranslation": false,
   "isDialect": false,
+  "hasTranslation": false,
+  "shareCode": "65NPVc",
   "lyricsData": [
     {
       "verseStart": 16.357,
@@ -1967,6 +1968,5 @@
         }
       ]
     }
-  ],
-  "shareCode": "65NPVc"
+  ]
 }

@@ -1,0 +1,72 @@
+---
+// Center column: video monitor, synchronized lyric preview, timeline blocks, loop & transport controls.
+---
+<section class="panel-center">
+  <div class="stage-heading">
+    <div><span class="eyebrow">WORKSPACE / 02</span><h2>Preview & timing</h2></div>
+    <span class="stage-hint">Video monitor</span>
+  </div>
+  <div class="video-viewport">
+    <video id="studio-video" src="" preload="metadata" playsinline></video>
+  </div>
+
+  <!-- Lyrics beneath the video: ensemble parts never cover the picture. -->
+  <div class="active-hud" id="active-hud">
+    <div class="k-line k-line-top" id="active-hud-words"></div>
+    <div class="k-line k-line-bottom" id="active-hud-translation"></div>
+  </div>
+
+  <div class="transport-deck">
+    <div class="timeline-scrubber-track" id="timeline-track">
+      <div class="timeline-playhead" id="timeline-playhead"></div>
+      <div id="timeline-blocks-container"></div>
+    </div>
+
+    <div class="ensemble-controls">
+      <label>Loop start (s)<input class="field-input" id="loop-start" type="number" min="0" step="0.01" value="0" /></label>
+      <label>Loop end (s)<input class="field-input" id="loop-end" type="number" min="0" step="0.01" value="0" /></label>
+      <label class="loop-toggle"><input id="loop-enabled" type="checkbox" /> Loop section</label>
+      <button class="micro-btn" id="btn-loop-restart">Restart pass</button>
+    </div>
+
+    <div class="transport-controls">
+      <div class="transport-left">
+        <button class="btn btn-secondary" id="btn-play-pause">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span id="play-pause-label">Play (K)</span>
+        </button>
+        <button class="micro-btn" id="btn-seek-back">-2s (J)</button>
+        <button class="micro-btn" id="btn-seek-fwd">+2s (L)</button>
+
+        <div class="control-group">
+          <span class="group-label">Rate</span>
+          <button class="micro-btn" data-rate="0.5">0.5x</button>
+          <button class="micro-btn" data-rate="0.75">0.75x</button>
+          <button class="micro-btn active" data-rate="1.0">1.0x</button>
+          <button class="micro-btn" data-rate="1.25">1.25x</button>
+        </div>
+
+        <div class="control-group">
+          <span class="group-label">Offset</span>
+          <button class="micro-btn" id="btn-offset-m100">-100</button>
+          <button class="micro-btn" id="btn-offset-m50">-50</button>
+          <span class="offset-val-display" id="offset-display">0.00s</span>
+          <button class="micro-btn" id="btn-offset-p50">+50</button>
+          <button class="micro-btn" id="btn-offset-p100">+100</button>
+        </div>
+      </div>
+
+      <div class="transport-center">
+        <span style="color: var(--text-dim); font-size: 11px;">Focus timing matrix: <kbd class="kbd-chip">SPACE</kbd> starts a word · <kbd class="kbd-chip">E</kbd> ends the word just tapped</span>
+      </div>
+
+      <div class="transport-right">
+        <button class="btn btn-danger" id="btn-wipe-timestamps">Wipe Timestamps</button>
+        <button class="btn btn-primary" id="btn-save-deck">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save Master (Ctrl+S)
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

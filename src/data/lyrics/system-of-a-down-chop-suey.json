@@ -6,6 +6,8 @@
   "globalOffset": 0,
   "isDialect": false,
   "hasTranslation": false,
+  "itunesTrack": "Chop Suey",
+  "shareCode": "8ZOLFi",
   "lyricsData": [
     {
       "verseStart": 44.842,
@@ -1582,6 +1584,5 @@
         }
       ]
     }
-  ],
-  "shareCode": "8ZOLFi"
+  ]
 }

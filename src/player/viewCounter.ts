@@ -1,12 +1,12 @@
 import { reportView } from './api';
 import type { Identity } from './identity';
 
-/** A song counts as viewed once it has actually played for this long; paused time does not count. */
+/** A song counts as viewed once it has actually played for this long; paused or buffering time does not count. */
 const VIEW_THRESHOLD_MS = 5470;
 
 export interface ViewCounter {
-  /** Starts counting afresh for a newly selected song. */
   watch(videoKey: string): void;
+  destroy(): void;
 }
 
 /** Reports one view per selection of a song, after the listener has genuinely played it. */
@@ -23,28 +23,32 @@ export function createViewCounter(video: HTMLVideoElement, identity: Identity): 
     playingSince = null;
   };
 
-  const onPlay = () => {
-    if (counted || !videoKey) return;
+  const onPlaying = () => {
+    if (counted || !videoKey || playingSince !== null) return;
     const key = videoKey;
     clearTimeout(timer);
     playingSince = performance.now();
-    timer = setTimeout(async () => {
-      if (counted || videoKey !== key) return;
-      counted = true;
-      await reportView(key, await identity.now());
-    }, VIEW_THRESHOLD_MS - playedMs);
+    timer = setTimeout(
+      async () => {
+        if (counted || videoKey !== key) return;
+        counted = true;
+        stopClock();
+        await reportView(key, await identity.now());
+      },
+      Math.max(0, VIEW_THRESHOLD_MS - playedMs)
+    );
   };
 
   const onStop = () => {
     if (counted) return;
-    // Keep what has been played so far, so resuming does not restart the clock.
     if (playingSince !== null) playedMs += performance.now() - playingSince;
     stopClock();
   };
 
-  video.addEventListener('play', onPlay);
-  video.addEventListener('pause', onStop);
-  video.addEventListener('error', onStop);
+  video.addEventListener('playing', onPlaying);
+  for (const type of ['pause', 'waiting', 'stalled', 'ended', 'error'] as const) {
+    video.addEventListener(type, onStop);
+  }
 
   return {
     watch(key) {
@@ -52,6 +56,13 @@ export function createViewCounter(video: HTMLVideoElement, identity: Identity): 
       videoKey = key;
       counted = false;
       playedMs = 0;
+    },
+    destroy() {
+      stopClock();
+      video.removeEventListener('playing', onPlaying);
+      for (const type of ['pause', 'waiting', 'stalled', 'ended', 'error'] as const) {
+        video.removeEventListener(type, onStop);
+      }
     }
   };
 }

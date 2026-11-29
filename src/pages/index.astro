@@ -103,21 +103,22 @@ import '../notation/render/notation.css';
   <div id="vote-tooltip" class="vote-tooltip" role="tooltip" hidden>Logged in users can like songs.</div>
 
   <script>
+    import { resolveTheaterDom } from '../player/dom';
     import { initKaraokeTheater } from '../player/karaokePlayer';
-    import { createSwipeDrawer } from '../player/swipeDrawer';
     import { initMusicVisitorControls } from '../player/musicVisitor';
-    import { byId } from '../player/dom';
+    import { createSwipeDrawer } from '../player/swipeDrawer';
 
     document.addEventListener('DOMContentLoaded', () => {
-      initMusicVisitorControls();
+      const dom = resolveTheaterDom();
+      initMusicVisitorControls(dom.deck.voteGroup, dom.voteTooltip);
       const drawer = createSwipeDrawer({
-        app: document.querySelector<HTMLElement>('.theater-app')!,
-        drawer: byId('theater-sidebar'),
-        handle: byId<HTMLButtonElement>('drawer-handle'),
-        scrim: byId('drawer-scrim'),
-        toggle: byId<HTMLButtonElement>('mobile-queue-btn')
+        app: dom.app,
+        drawer: dom.sidebar.drawer,
+        handle: dom.sidebar.handle,
+        scrim: dom.sidebar.scrim,
+        toggle: dom.header.mobileQueueButton
       });
-      initKaraokeTheater({ showLibrary: drawer.open });
+      initKaraokeTheater({ showLibrary: drawer.open, dom });
     });
   </script>
 </body>

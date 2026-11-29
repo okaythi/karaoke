@@ -6,6 +6,7 @@
   "globalOffset": 0,
   "isDialect": false,
   "hasTranslation": false,
+  "shareCode": "JMgDf3",
   "lyricsData": [
     {
       "verseStart": 11.18,
@@ -37,7 +38,7 @@
           "end": 12.118
         }
       ],
-      "speaker": "<i>Girl:</i>"
+      "speaker": "Girl"
     },
     {
       "verseStart": 12.118,
@@ -3598,6 +3599,5 @@
         }
       ]
     }
-  ],
-  "shareCode": "JMgDf3"
+  ]
 }

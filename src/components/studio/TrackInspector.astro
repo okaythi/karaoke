@@ -1,0 +1,75 @@
+---
+// Left column: artwork, sync telemetry, and track metadata inspector.
+---
+<aside class="panel-left">
+  <div class="inspector-heading">
+    <span class="eyebrow">WORKSPACE / 01</span>
+    <h1>Track inspector</h1>
+    <p>Artwork, sync status and song details.</p>
+  </div>
+  <div class="artwork-card">
+    <div class="section-title">Track Artwork</div>
+    <div class="art-container">
+      <img id="track-art-img" class="art-image" src="" alt="Album Artwork" />
+      <div class="art-badge" id="art-status-badge">iTunes Auto-Match</div>
+    </div>
+  </div>
+
+  <div class="telemetry-card">
+    <div class="section-title" style="margin-bottom: 0;">Synchronization Progress</div>
+    <div class="sync-progress-bar">
+      <div class="sync-progress-fill" id="sync-progress-fill"></div>
+    </div>
+    <div class="telemetry-row">
+      <span class="telemetry-label">Words Timed</span>
+      <span class="telemetry-val" id="stats-words-timed">0 / 0 (0%)</span>
+    </div>
+    <div class="telemetry-row">
+      <span class="telemetry-label">Verses Count</span>
+      <span class="telemetry-val" id="stats-verses-count">0</span>
+    </div>
+    <div class="telemetry-row">
+      <span class="telemetry-label">R2 Video File</span>
+      <span class="telemetry-val" id="stats-r2-status" style="color: var(--accent-green);">Bound</span>
+    </div>
+    <button class="btn btn-primary" id="btn-save-telemetry" style="width: 100%; margin-top: 10px; justify-content: center;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      Save & Commit (Ctrl+S)
+    </button>
+  </div>
+
+  <div class="metadata-card">
+    <div class="section-title">Song Metadata</div>
+    <div class="meta-form">
+      <div class="field-group">
+        <label class="field-label">Canonical ID</label>
+        <input type="text" id="meta-id" class="field-input" readonly />
+      </div>
+      <div class="field-group">
+        <label class="field-label">Track Title</label>
+        <input type="text" id="meta-title" class="field-input" placeholder="Title" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">Artist Name</label>
+        <input type="text" id="meta-artist" class="field-input" placeholder="Artist" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">iTunes Track Override (Cyrillic/JP)</label>
+        <input type="text" id="meta-itunes-track" class="field-input" placeholder="e.g. Плак-плак" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">iTunes Artist Override</label>
+        <input type="text" id="meta-itunes-artist" class="field-input" placeholder="e.g. IC3PEAK" />
+      </div>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Has Localized Translation</span>
+        <input type="checkbox" id="meta-has-translation" class="toggle-switch" />
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Is Dialect</span>
+        <input type="checkbox" id="meta-is-dialect" class="toggle-switch" />
+      </div>
+    </div>
+  </div>
+</aside>

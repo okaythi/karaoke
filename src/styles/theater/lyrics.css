@@ -1,0 +1,279 @@
+/* Synchronized Lyrics Stage, Word Wipe, Ruby Furigana, Romaji, and Word Gloss */
+.lyrics-stage-container {
+  flex-shrink: 0;
+  height: 144px;
+  min-height: 144px;
+  max-height: 144px;
+  width: 100%;
+  max-width: min(720px, 92vw);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-lyrics);
+  color: var(--theater-text);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  text-align: center;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.lyrics-stage-container.lyrics-romaji-mode {
+  max-width: min(860px, 94vw);
+  gap: 8px;
+}
+
+.stage-middle .lyrics-stage-container.lyrics-single-line {
+  order: 1;
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 48px;
+  max-height: 96px;
+  max-width: 100%;
+  padding: 4px 12px;
+  gap: 0;
+}
+
+.lyrics-single-line .k-line {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.lyrics-single-line .word-wrapper {
+  flex-shrink: 0;
+}
+
+.lyrics-single-line .k-line-bottom,
+.lyrics-single-line .k-line-translation {
+  display: none !important;
+}
+
+.k-line {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  text-align: center;
+  row-gap: 6px;
+  line-height: 1.25;
+  padding-top: 6px;
+  padding-bottom: 2px;
+}
+
+.k-line.k-line-has-ruby {
+  padding-top: 14px;
+  row-gap: 12px;
+}
+
+.k-line-top,
+.k-line-bottom {
+  justify-content: center;
+  text-align: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.k-line-idle {
+  font-size: clamp(13px, 1.3vw, 15px);
+  font-weight: 500;
+  color: var(--theater-text-dim);
+  opacity: 0.5;
+}
+
+.k-line-active {
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 700;
+  color: #9a9183;
+  opacity: 1;
+}
+
+.k-line.k-line-dense {
+  row-gap: 3px;
+}
+
+.k-line-active.k-line-dense {
+  font-size: clamp(16px, 1.7vw, 18.5px);
+  row-gap: 3px;
+}
+
+.k-line-idle.k-line-dense {
+  font-size: clamp(12px, 1.2vw, 13.5px);
+  row-gap: 2px;
+}
+
+.k-verse-break {
+  flex-basis: 100%;
+  width: 100%;
+  height: 0;
+  margin: 0;
+  display: block;
+}
+
+.k-line-translation {
+  flex-basis: 100%;
+  width: 100%;
+  display: block;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  opacity: 0.75;
+  margin: -2px 0 0 0;
+  color: var(--theater-text-muted);
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.k-line.k-line-has-ruby .k-line-translation {
+  margin-top: -8px;
+}
+
+.hide-translations .k-line-translation {
+  display: none !important;
+}
+
+/* Continuous Syllable Wipe */
+.word-wrapper {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  margin: 0 3px;
+}
+
+.word-wrapper[data-start] {
+  cursor: pointer;
+}
+
+.word-wrapper.word-cjk {
+  margin: 0;
+}
+
+.word-base {
+  color: inherit;
+  user-select: none;
+}
+
+.word-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--lyric-highlight, var(--accent-brass));
+  pointer-events: none;
+  user-select: none;
+  clip-path: inset(-30px calc(100% - var(--wipe-progress, 0%)) -15px 0);
+  will-change: clip-path;
+}
+
+/* Yomitan Ruby Furigana */
+.yomitan-ruby {
+  position: relative;
+  display: inline-block;
+}
+
+.yomitan-ruby::before {
+  content: attr(data-furi);
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.48em;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  color: inherit;
+  opacity: 0.9;
+}
+
+.word-has-ruby .word-highlight {
+  clip-path: none;
+  will-change: auto;
+}
+
+.ruby-base {
+  display: inline-block;
+}
+
+.word-highlight .ruby-base,
+.word-highlight .yomitan-ruby::before {
+  clip-path: inset(-30px calc(100% - var(--wipe-progress, 0%)) -15px 0);
+}
+
+/* Word-aligned Romaji with Japanese Above */
+.k-line.k-line-romaji,
+.ensemble-line.k-line-romaji {
+  align-items: flex-end;
+  row-gap: 5px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.romaji-word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0 0.24em;
+  vertical-align: bottom;
+}
+
+.romaji-word[data-start] {
+  cursor: pointer;
+}
+
+.romaji-furi {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-size: 0.52em;
+  line-height: 1.15;
+  min-height: 1.15em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  margin-bottom: 2px;
+  opacity: 0.92;
+}
+
+.romaji-furi-empty {
+  pointer-events: none;
+}
+
+.romaji-furi-piece {
+  position: relative;
+  display: inline-block;
+}
+
+.romaji-base-row {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1.18;
+}
+
+.word-wrapper.word-romaji {
+  margin: 0;
+}
+
+.word-gloss-tooltip {
+  position: fixed;
+  z-index: 1100;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 5px 9px;
+  border: 1px solid var(--theater-border);
+  border-radius: 5px;
+  background: var(--theater-surface);
+  color: var(--theater-text);
+  font: italic 12px/1.35 var(--font-sans);
+  pointer-events: none;
+  white-space: normal;
+  text-align: center;
+}

@@ -1,0 +1,6 @@
+# Core notation & alignment test dependencies
+-r notation/requirements.txt
+
+# Optional offline vocal-cutoff calibration dependencies (scripts/align-vocals.py)
+# Install separately when running Demucs + Silero VAD:
+#   pip install torch torchaudio soundfile silero-vad demucs

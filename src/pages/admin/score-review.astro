@@ -59,7 +59,7 @@ import '../../notation/render/notation.css';
     </section>
     <main id="lines"></main>
     <script>
-      import { loadSongScore } from '../../notation/songs';
+      import { loadAlignmentReport, loadSongScore } from '../../catalog/scores';
       import { ScoreIndex } from '../../notation/model/query';
       import * as F from '../../notation/core/fraction';
       import { engrave } from '../../notation/layout/engrave';
@@ -67,15 +67,6 @@ import '../../notation/render/notation.css';
       import { DEFAULT_SHEET, StyleResolver } from '../../notation/style/style';
       import { validateScore } from '../../notation/model/validate';
       import { createScoreView } from '../../notation/view/theater';
-
-      interface AlignmentReport {
-        matchedAttacks: number;
-        scoreAttacks: number;
-        interpolatedAttacks: { id: string; measure: number; predictedTime: number }[];
-        performanceEnd: number;
-        trailingPerformedNotes: number;
-      }
-      const reports = import.meta.glob(['../../data/score/*/alignment-report.json', '!../../data/score/chopin-fantaisie-impromptu/alignment-report.json'], { import: 'default' });
 
       const params = new URLSearchParams(location.search);
       const songId = params.get('song') ?? 'itsumo-nando-demo';
@@ -85,11 +76,9 @@ import '../../notation/render/notation.css';
         document.body.classList.toggle('show-provenance', (event.target as HTMLInputElement).checked));
 
       async function build() {
-        const song = await loadSongScore(songId);
+        const [song, report] = await Promise.all([loadSongScore(songId), loadAlignmentReport(songId)]);
         if (!song) { lines.textContent = `No score for ${songId}`; return; }
         const { score } = song;
-        const reportLoader = reports[`../../data/score/${songId}/alignment-report.json`];
-        const report = reportLoader ? await reportLoader() as AlignmentReport : undefined;
         const unmatched = new Set(report?.interpolatedAttacks.map(note => note.id) ?? []);
         const audio = document.getElementById('review-audio') as HTMLAudioElement;
         const audioPath = params.get('audio');

@@ -1,21 +1,27 @@
 import { albumArtQuery, observeAlbumArt } from '../catalog/itunes';
 import { escapeHtml } from '../core/html';
-import type { SongCatalogItem } from '../types/karaoke';
-import { byId } from './dom';
+import type { SongCatalogItem } from '../domain/types';
+import { byId, type TheaterSidebarDom } from './dom';
 import { fuzzyFilterSongs } from './fuzzySearch';
-import { LIBRARY_MODES, groupSongsByMode, otherMode, readStoredMode, resolveInitialMode, storeMode, type LibraryMode, type SongsByMode } from './libraryMode';
+import {
+  LIBRARY_MODES,
+  groupSongsByMode,
+  otherMode,
+  readStoredMode,
+  resolveInitialMode,
+  storeMode,
+  type LibraryMode,
+  type SongsByMode
+} from './libraryMode';
 
 export interface Library {
-  /** Replaces the songs on offer, keeping the mode and the search. */
   setCatalog(songs: SongCatalogItem[], hasScore: (song: SongCatalogItem) => boolean): void;
-  /** Settles the starting mode, so that a linked song is in the list shown, and unlocks the switch. */
   open(linked?: SongCatalogItem): void;
   setActive(songId: string): void;
-  /** The songs listed now, in order. */
   visibleSongs(): SongCatalogItem[];
   focusSearch(): void;
-  /** Whether typing currently goes to the search box. A press of Escape there leaves it. */
   ownsKey(event: KeyboardEvent): boolean;
+  destroy(): void;
 }
 
 const COPY: Record<LibraryMode, { label: string; one: string; many: string; placeholder: string }> = {
@@ -23,12 +29,28 @@ const COPY: Record<LibraryMode, { label: string; one: string; many: string; plac
   piano: { label: 'Piano', one: 'piece', many: 'pieces', placeholder: 'Search pieces or composers...' }
 };
 
-/** Cover placeholders until the artwork arrives, cycled down the list. */
 const PLACEHOLDER_COLOURS = ['#c5a14c', '#4b5366', '#a66887', '#8a6448', '#547770', '#556d8a', '#7d7367', '#6e6284'];
-/** Cards are 32px wide; this covers a 3x screen. */
 const CARD_ART_SIZE = 120;
 
-function createCard(song: SongCatalogItem, colour: string): HTMLElement {
+interface CachedCard {
+  element: HTMLElement;
+  signature: string;
+}
+
+function cardSignature(song: SongCatalogItem): string {
+  return `${song.title}\0${song.artist}\0${song.hasTranslation}\0${song.isDialect}\0${song.hasRomaji ?? false}\0${song.coverUrl ?? ''}`;
+}
+
+function renderCardBadge(song: SongCatalogItem): string {
+  if (!song.hasTranslation) {
+    return song.hasRomaji ? '<span class="badge badge-romaji" title="Romaji Lyrics">ROMAJI</span>' : '';
+  }
+  return song.isDialect
+    ? '<span class="badge badge-dialect" title="Dialect Vernacular">Dialect</span>'
+    : '<span class="badge badge-trans" title="Localized Translation">SUB</span>';
+}
+
+function createCard(song: SongCatalogItem, colour: string): CachedCard {
   const card = document.createElement('div');
   card.className = 'song-card';
   card.dataset.id = song.id;
@@ -37,10 +59,6 @@ function createCard(song: SongCatalogItem, colour: string): HTMLElement {
   card.setAttribute('aria-label', `${song.title} by ${song.artist}`);
 
   const placeholder = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='${encodeURIComponent(colour)}'><rect width='44' height='44' rx='4'/></svg>`;
-  const badge = !song.hasTranslation
-    ? (song.hasRomaji ? '<span class="badge badge-romaji" title="Romaji Lyrics">ROMAJI</span>' : '')
-    : song.isDialect ? '<span class="badge badge-dialect" title="Dialect Vernacular">Dialect</span>'
-    : '<span class="badge badge-trans" title="Localized Translation">SUB</span>';
   card.innerHTML = `
     <span class="song-card-num"></span>
     <img class="song-card-art" src="${placeholder}" alt="" loading="lazy" />
@@ -48,43 +66,64 @@ function createCard(song: SongCatalogItem, colour: string): HTMLElement {
       <div class="song-card-title">${escapeHtml(song.title)}</div>
       <div class="song-card-artist">${escapeHtml(song.artist)}</div>
     </div>
-    ${badge}
+    ${renderCardBadge(song)}
   `;
   observeAlbumArt(albumArtQuery(song), card.querySelector<HTMLImageElement>('.song-card-art')!, { size: CARD_ART_SIZE });
-  return card;
+  return { element: card, signature: cardSignature(song) };
 }
 
-/** The song list with its search box and Lyrics/Piano switch. Playback carries on whatever it shows. */
-export function createLibrary(onSelect: (song: SongCatalogItem) => void): Library {
-  const list = byId('sidebar-song-list');
-  const search = byId<HTMLInputElement>('search-pill-input');
-  const clearSearch = byId<HTMLButtonElement>('search-pill-clear');
-  const status = byId('song-list-status');
-  const modeSwitch = byId('library-mode');
-  const modeInputs = { lyrics: byId<HTMLInputElement>('library-mode-lyrics'), piano: byId<HTMLInputElement>('library-mode-piano') };
-  const modeCounts = { lyrics: byId('library-mode-lyrics-count'), piano: byId('library-mode-piano-count') };
+function syncCardMetadata(cached: CachedCard, song: SongCatalogItem): void {
+  const nextSig = cardSignature(song);
+  if (cached.signature === nextSig) return;
+  cached.signature = nextSig;
+  cached.element.setAttribute('aria-label', `${song.title} by ${song.artist}`);
+  const titleEl = cached.element.querySelector('.song-card-title');
+  const artistEl = cached.element.querySelector('.song-card-artist');
+  if (titleEl) titleEl.textContent = song.title;
+  if (artistEl) artistEl.textContent = song.artist;
+  cached.element.querySelector('.badge')?.remove();
+  const badgeHtml = renderCardBadge(song);
+  if (badgeHtml) cached.element.insertAdjacentHTML('beforeend', badgeHtml);
+}
+
+/** The song list with its search box and Lyrics/Piano switch. */
+export function createLibrary(onSelect: (song: SongCatalogItem) => void, sidebarDom?: TheaterSidebarDom): Library {
+  const list = sidebarDom?.songList ?? byId('sidebar-song-list');
+  const search = sidebarDom?.searchInput ?? byId<HTMLInputElement>('search-pill-input');
+  const clearSearch = sidebarDom?.clearSearch ?? byId<HTMLButtonElement>('search-pill-clear');
+  const status = sidebarDom?.listStatus ?? byId('song-list-status');
+  const modeSwitch = sidebarDom?.modeSwitch ?? byId('library-mode');
+  const modeInputs = {
+    lyrics: sidebarDom?.modeLyrics ?? byId<HTMLInputElement>('library-mode-lyrics'),
+    piano: sidebarDom?.modePiano ?? byId<HTMLInputElement>('library-mode-piano')
+  };
+  const modeCounts = {
+    lyrics: sidebarDom?.modeLyricsCount ?? byId('library-mode-lyrics-count'),
+    piano: sidebarDom?.modePianoCount ?? byId('library-mode-piano-count')
+  };
 
   let songsByMode: SongsByMode = { lyrics: [], piano: [] };
   let mode: LibraryMode = 'lyrics';
   let visible: SongCatalogItem[] = [];
   let activeId: string | null = null;
-  // Cards outlive searches and catalog updates, so a cover is looked up once per song.
-  const cards = new Map<string, HTMLElement>();
+  const cards = new Map<string, CachedCard>();
 
   const cardFor = (song: SongCatalogItem): HTMLElement => {
-    let card = cards.get(song.id);
-    if (!card) {
-      card = createCard(song, PLACEHOLDER_COLOURS[cards.size % PLACEHOLDER_COLOURS.length]);
-      cards.set(song.id, card);
+    let cached = cards.get(song.id);
+    if (!cached) {
+      cached = createCard(song, PLACEHOLDER_COLOURS[cards.size % PLACEHOLDER_COLOURS.length]);
+      cards.set(song.id, cached);
+    } else {
+      syncCardMetadata(cached, song);
     }
-    return card;
+    return cached.element;
   };
 
-  // The list is empty: say why, and point at the other mode when the search matches there.
   const showEmpty = (query: string, matchesElsewhere: number) => {
     const other = otherMode(mode);
     const title = query ? `No ${COPY[mode].many} match “${escapeHtml(query)}”` : `No ${COPY[mode].many} yet`;
-    const hint = !query ? ''
+    const hint = !query
+      ? ''
       : matchesElsewhere > 0
         ? `<button class="empty-search-switch" type="button">${matchesElsewhere} ${matchesElsewhere === 1 ? 'match' : 'matches'} in ${COPY[other].label}</button>`
         : '<div class="empty-search-hint">Try a different title or artist</div>';
@@ -95,7 +134,6 @@ export function createLibrary(onSelect: (song: SongCatalogItem) => void): Librar
     });
   };
 
-  // Redraws the list for the current mode and search; the counts show what the search finds in each mode.
   const refresh = () => {
     const query = search.value.trim();
     clearSearch.hidden = !search.value;
@@ -111,14 +149,16 @@ export function createLibrary(onSelect: (song: SongCatalogItem) => void): Librar
       showEmpty(query, matches[otherMode(mode)].length);
       return;
     }
-    list.replaceChildren(...visible.map((song, index) => {
-      const card = cardFor(song);
-      const isActive = song.id === activeId;
-      card.classList.toggle('active', isActive);
-      card.setAttribute('aria-current', isActive ? 'true' : 'false');
-      card.querySelector('.song-card-num')!.textContent = String(index + 1).padStart(2, '0');
-      return card;
-    }));
+    list.replaceChildren(
+      ...visible.map((song, index) => {
+        const card = cardFor(song);
+        const isActive = song.id === activeId;
+        card.classList.toggle('active', isActive);
+        card.setAttribute('aria-current', isActive ? 'true' : 'false');
+        card.querySelector('.song-card-num')!.textContent = String(index + 1).padStart(2, '0');
+        return card;
+      })
+    );
   };
 
   const setMode = (next: LibraryMode, remember = true) => {
@@ -130,7 +170,10 @@ export function createLibrary(onSelect: (song: SongCatalogItem) => void): Librar
     refresh();
   };
 
-  for (const each of LIBRARY_MODES) modeInputs[each].addEventListener('change', () => setMode(each));
+  const onModeLyrics = () => setMode('lyrics');
+  const onModePiano = () => setMode('piano');
+  modeInputs.lyrics.addEventListener('change', onModeLyrics);
+  modeInputs.piano.addEventListener('change', onModePiano);
 
   const activateCard = (card: HTMLElement | null) => {
     const id = card?.dataset.id;
@@ -138,11 +181,11 @@ export function createLibrary(onSelect: (song: SongCatalogItem) => void): Librar
     if (song) onSelect(song);
   };
 
-  list.addEventListener('click', event => {
+  const onListClick = (event: MouseEvent) => {
     activateCard((event.target as Element).closest<HTMLElement>('.song-card'));
-  });
+  };
 
-  list.addEventListener('keydown', event => {
+  const onListKeyDown = (event: KeyboardEvent) => {
     const card = (event.target as Element).closest<HTMLElement>('.song-card');
     if (!card) return;
     if (event.key === 'Enter' || event.key === ' ') {
@@ -157,10 +200,9 @@ export function createLibrary(onSelect: (song: SongCatalogItem) => void): Librar
       const next = cardsInList[index + (event.key === 'ArrowDown' ? 1 : -1)];
       next?.focus();
     }
-  });
+  };
 
-  search.addEventListener('input', refresh);
-  search.addEventListener('keydown', event => {
+  const onSearchKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'ArrowDown') {
       const firstCard = list.querySelector<HTMLElement>('.song-card');
       if (firstCard) {
@@ -171,18 +213,27 @@ export function createLibrary(onSelect: (song: SongCatalogItem) => void): Librar
       event.preventDefault();
       onSelect(visible[0]);
     }
-  });
-  clearSearch.addEventListener('click', () => {
+  };
+
+  const onClearSearch = () => {
     search.value = '';
     refresh();
     search.focus();
-  });
+  };
+
+  list.addEventListener('click', onListClick);
+  list.addEventListener('keydown', onListKeyDown);
+  search.addEventListener('input', refresh);
+  search.addEventListener('keydown', onSearchKeyDown);
+  clearSearch.addEventListener('click', onClearSearch);
 
   return {
     setCatalog(songs, hasScore) {
       songsByMode = groupSongsByMode(songs, hasScore);
       const offered = new Set(songs.map(song => song.id));
-      for (const id of cards.keys()) if (!offered.has(id)) cards.delete(id);
+      for (const id of cards.keys()) {
+        if (!offered.has(id)) cards.delete(id);
+      }
       refresh();
     },
     open(linked) {
@@ -192,10 +243,10 @@ export function createLibrary(onSelect: (song: SongCatalogItem) => void): Librar
     },
     setActive(songId) {
       activeId = songId;
-      for (const [id, card] of cards) {
+      for (const [id, cached] of cards) {
         const isActive = id === songId;
-        card.classList.toggle('active', isActive);
-        card.setAttribute('aria-current', isActive ? 'true' : 'false');
+        cached.element.classList.toggle('active', isActive);
+        cached.element.setAttribute('aria-current', isActive ? 'true' : 'false');
       }
     },
     visibleSongs: () => visible,
@@ -209,6 +260,15 @@ export function createLibrary(onSelect: (song: SongCatalogItem) => void): Librar
         return true;
       }
       return document.activeElement instanceof HTMLElement && list.contains(document.activeElement);
+    },
+    destroy() {
+      modeInputs.lyrics.removeEventListener('change', onModeLyrics);
+      modeInputs.piano.removeEventListener('change', onModePiano);
+      list.removeEventListener('click', onListClick);
+      list.removeEventListener('keydown', onListKeyDown);
+      search.removeEventListener('input', refresh);
+      search.removeEventListener('keydown', onSearchKeyDown);
+      clearSearch.removeEventListener('click', onClearSearch);
     }
   };
 }

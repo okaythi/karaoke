@@ -1,0 +1,248 @@
+/* App Shell, Video Frame, Piano Score Container, Status Spinner, and Fullscreen */
+.theater-app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background: var(--theater-bg);
+  overflow: hidden;
+  color: var(--theater-text);
+  font-family: var(--font-sans);
+}
+
+.theater-stage {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 12px 24px 10px 24px;
+  gap: 9px;
+  overflow: hidden;
+}
+
+.stage-middle {
+  display: contents;
+}
+
+.video-stage-wrapper {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  container-type: size;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.video-frame-container {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 960px, calc(100cqh * var(--video-ratio, 1.7777778)));
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--theater-border);
+  background: #000;
+}
+
+#theater-video {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #000;
+  cursor: pointer;
+  display: block;
+}
+
+.center-play-overlay {
+  position: absolute;
+  z-index: 5;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(19, 18, 17, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.center-play-overlay:hover {
+  background: rgba(30, 27, 22, 0.85);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.center-play-overlay svg {
+  margin-left: 2px;
+}
+
+.center-play-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.piano-score-container {
+  box-sizing: border-box;
+  width: min(100%, 1180px);
+  height: clamp(190px, 31vh, 250px);
+  flex: 0 0 clamp(190px, 31vh, 250px);
+  margin: -5px auto -11px;
+  padding: 0 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.score-page {
+  width: 100%;
+  height: 100%;
+}
+
+.score-page svg,
+.score-half svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.score-playhead {
+  stroke: var(--accent-brass);
+  stroke-width: 0.15;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.piano-score-container .notation-system .n-glide,
+.piano-score-container .notation-system [data-state='played'] {
+  fill: var(--lyric-highlight, var(--accent-brass));
+}
+
+@media (max-width: 680px) {
+  .piano-score-container {
+    width: calc(100% - 14px);
+    padding: 0;
+  }
+}
+
+.stage-middle.score-with-lyrics {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  gap: 8px;
+}
+
+.score-with-lyrics .piano-score-container {
+  order: 0;
+  flex-shrink: 1;
+}
+
+.playback-status {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  margin: 0;
+  color: var(--theater-text-muted);
+  font-size: 13px;
+  text-align: center;
+  z-index: 6;
+}
+
+.playback-status.is-loading {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: 92px;
+  height: 92px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.playback-status.is-loading::before {
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid var(--theater-border);
+  border-top-color: var(--accent-brass);
+  animation: playback-spinner-rotate 0.85s linear infinite;
+}
+
+@keyframes playback-spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playback-status.is-loading::before {
+    animation: none;
+  }
+}
+
+/* Fullscreen Mode */
+:fullscreen .video-stage-wrapper {
+  padding: 0;
+}
+
+:fullscreen #theater-video {
+  border-radius: 0;
+}
+
+:fullscreen .lyrics-stage-container {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(860px, 94vw);
+  max-width: min(860px, 94vw);
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(19, 18, 17, 0.55) 0%, rgba(19, 18, 17, 0.82) 100%);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+:fullscreen .piano-score-container {
+  position: relative;
+  z-index: 95;
+  background: rgba(19, 18, 17, 0.88);
+  border-radius: 6px;
+}
+
+:fullscreen .theater-header,
+:fullscreen .transport-deck-theater {
+  transition: opacity 0.25s ease;
+}
+
+.theater-stage.fullscreen-idle:fullscreen {
+  cursor: none;
+}
+
+.theater-stage.fullscreen-idle:fullscreen .theater-header,
+.theater-stage.fullscreen-idle:fullscreen .transport-deck-theater {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theater-stage.fullscreen-idle:fullscreen .lyrics-stage-container {
+  bottom: 32px;
+}

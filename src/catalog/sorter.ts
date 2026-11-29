@@ -1,3 +1,5 @@
+import { stripDiacritics } from '../domain/text';
+
 /**
  * Phonetic transliteration table: Hiragana to standard Hepburn Romaji.
  */
@@ -118,15 +120,7 @@ export function kanaToRomaji(text: string): string {
  */
 export function getSortKey(item: { title: string; sortTitle?: string } | string): string {
   const raw = typeof item === 'string' ? item : (item.sortTitle || item.title || '');
-
-  let key = kanaToRomaji(raw);
-
-  // Accents are decomposed and dropped: É sorts as E, à as a.
-  key = key.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-
-  // Leading quotes and punctuation do not count towards the order.
-  key = key.replace(/^[^a-zA-Z0-9]+/, '');
-
+  const key = stripDiacritics(kanaToRomaji(raw)).replace(/^[^a-zA-Z0-9]+/, '');
   return key.toLowerCase().trim();
 }
 

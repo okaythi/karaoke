@@ -1,3 +1,5 @@
+import { isValidSongId } from '../domain/text';
+
 /** Bindings and variables from wrangler.toml and the Pages dashboard. Any may be absent in a preview. */
 export interface Env {
   DB?: D1Database;
@@ -21,8 +23,27 @@ export interface Context {
   waitUntil(promise: Promise<unknown>): void;
 }
 
+export const NO_STORE_HEADERS: Readonly<Record<string, string>> = {
+  'Cache-Control': 'no-store',
+  'X-Robots-Tag': 'noindex, nofollow'
+};
+
+export const PRIVATE_HEADERS: Readonly<Record<string, string>> = {
+  'Cache-Control': 'private, no-store, max-age=0',
+  'CDN-Cache-Control': 'no-store',
+  'Cloudflare-CDN-Cache-Control': 'no-store',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Robots-Tag': 'noindex, nofollow, noarchive',
+  'Referrer-Policy': 'no-referrer'
+};
+
 /** Responses here are per listener or change on save, so they are not cached unless a caller says otherwise. */
-export function json(data: unknown, status = 200, headers: Record<string, string> = { 'Cache-Control': 'no-store' }): Response {
+export function json(
+  data: unknown,
+  status = 200,
+  headers: Readonly<Record<string, string>> = { 'Cache-Control': 'no-store' }
+): Response {
   return Response.json(data, { status, headers });
 }
 
@@ -35,7 +56,31 @@ export function cookieValues(request: Request, name: string): string[] {
     .map(pair => pair.slice(name.length + 1));
 }
 
-/** Song IDs become R2 keys and repository paths, so they must stay a single path segment. */
-export function isSongId(id: unknown): id is string {
-  return typeof id === 'string' && id.length > 0 && id.length <= 200 && !/[\/\\]/.test(id) && !id.includes('..');
+export interface SameOriginOptions {
+  /** Require an explicit matching `Origin` header (strict CSRF check for session-minting writes). */
+  requireOrigin?: boolean;
+  /** Reject top-level document navigations (`Sec-Fetch-Mode: navigate`). */
+  rejectNavigation?: boolean;
 }
+
+/** Unified same-origin request check across admin, protected media, and mutating API routes. */
+export function isSameOriginRequest(request: Request, options: SameOriginOptions = {}): boolean {
+  const expectedOrigin = new URL(request.url).origin;
+  const fetchSite = request.headers.get('sec-fetch-site');
+  if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'none') return false;
+  if (options.rejectNavigation && fetchSite === 'none') return false;
+
+  const suppliedOrigin = request.headers.get('origin');
+  if (options.requireOrigin) {
+    if (suppliedOrigin !== expectedOrigin) return false;
+  } else if (suppliedOrigin && suppliedOrigin !== expectedOrigin) {
+    return false;
+  }
+
+  if (options.rejectNavigation && request.headers.get('sec-fetch-mode') === 'navigate') {
+    return false;
+  }
+  return true;
+}
+
+export const isSongId = isValidSongId;

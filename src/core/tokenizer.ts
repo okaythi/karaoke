@@ -1,23 +1,18 @@
-import type { Word, Verse } from '../types/karaoke';
-import { OPENING_PUNCT_REGEX, CLOSING_PUNCT_REGEX, cleanVersePunctuation } from './punctuation';
-import { hasCjk } from './script';
+import { VIDEO_EXTENSION } from '../domain/media';
+import { hasCjk, normalizeText, stripDiacritics } from '../domain/text';
+import type { Verse, Word } from '../domain/types';
+import { CLOSING_PUNCT_REGEX, OPENING_PUNCT_REGEX, cleanVersePunctuation } from './punctuation';
 
-/**
- * Standardize text using Unicode NFC normalization and trimmed whitespace.
- */
-export function normalizeText(str: string): string {
-  if (!str) return '';
-  return str.normalize('NFC').trim();
-}
+export { normalizeText };
 
 /**
  * Parses artist and title from a standard filename like "Artist - Title.mp4".
  */
 export function parseSongInfoFromFilename(fileName: string): { artist: string; title: string; ext: string } {
   const norm = normalizeText(fileName);
-  const extMatch = norm.match(/\.(mp4|webm|mkv)$/i);
+  const extMatch = norm.match(VIDEO_EXTENSION);
   const ext = extMatch ? extMatch[1].toLowerCase() : 'mp4';
-  const clean = norm.replace(/\.(mp4|webm|mkv)$/i, '');
+  const clean = norm.replace(VIDEO_EXTENSION, '');
 
   if (clean.includes(' - ')) {
     const parts = clean.split(' - ');
@@ -57,17 +52,11 @@ export function canonicalSongId(artist: string, title: string, explicitSlug?: st
     if (sanitized.length > 0) return sanitized;
   }
 
-  // Decompose accented characters (e.g. é -> e, ø -> o, ü -> u)
-  const combined = `${artist} ${title}`
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-
+  const combined = stripDiacritics(`${artist} ${title}`).toLowerCase();
   let slug = combined
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-  // If slug is empty (purely Japanese, Cyrillic, etc.)
   if (!slug) {
     const unicodeClean = normalizeText(`${artist}-${title}`)
       .toLowerCase()
@@ -78,6 +67,10 @@ export function canonicalSongId(artist: string, title: string, explicitSlug?: st
 
   return slug;
 }
+
+const CJK_SCRIPT_LINE = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf]/;
+const CJK_TOKEN_REGEX = /([\u4e00-\u9faf\u3400-\u4dbf]+)\[([\u3040-\u309f\u30a0-\u30ff]+)\]|([\u3040-\u309f\u30a0-\u30ff][ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮー]*)|([\u4e00-\u9faf\u3400-\u4dbf])|([^\s\u3000-\u303f\u3040-\u309f\u30a0-\u30ff\uff00-\uff9f\u4e00-\u9faf\u3400-\u4dbf「『“‘"'(（【〔《〈［\[」』”’"')）】〕》〉］\]、。！？!?…・―—~〜,.:;]+)|([「『“‘"'(（【〔《〈［\[」』”’"')）】〕》〉］\]、。！？!?…・―—~〜,.:;]+)|(\s+)/gu;
+const LRC_LINE_REGEX = /^\[(\d{1,2}):(\d{2}(?:\.\d{1,3})?)\](.*)$/;
 
 /**
  * Ingests raw lyrics text or LRC file content, breaking it into structured Verses and Words.
@@ -90,8 +83,6 @@ export function parseRawLyrics(rawText: string): Verse[] {
   const verses: Verse[] = [];
   let speakers: string[] = [];
 
-  const isLrcLine = /^\[(\d{1,2}):(\d{2}(?:\.\d{1,3})?)\](.*)$/;
-
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (line.startsWith('//')) continue;
@@ -100,7 +91,7 @@ export function parseRawLyrics(rawText: string): Verse[] {
       speakers = header === '-' ? [] : header.split('+').map(name => name.trim()).filter(Boolean);
       continue;
     }
-    const lrcMatch = line.match(isLrcLine);
+    const lrcMatch = line.match(LRC_LINE_REGEX);
 
     let verseStart = 0;
     let verseContent = line;
@@ -116,32 +107,19 @@ export function parseRawLyrics(rawText: string): Verse[] {
 
     const words: Word[] = [];
 
-    // Check if line contains CJK characters
-    const lineHasCjk = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf]/.test(verseContent);
-
-    if (lineHasCjk) {
-      // Regex tokenizer for Japanese lyrics:
-      // 1. Ruby annotation: 漢字[ふりがな]
-      // 2. Compound kana (拗音, 促音, 長音): standard kana followed by small kana or ー
-      // 3. Standalone Kanji
-      // 4. Latin / alphanumeric words
-      // 5. Punctuation
-      // 6. Whitespace
-      const tokenRegex = /([\u4e00-\u9faf\u3400-\u4dbf]+)\[([\u3040-\u309f\u30a0-\u30ff]+)\]|([\u3040-\u309f\u30a0-\u30ff][ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮー]*)|([\u4e00-\u9faf\u3400-\u4dbf])|([^\s\u3000-\u303f\u3040-\u309f\u30a0-\u30ff\uff00-\uff9f\u4e00-\u9faf\u3400-\u4dbf「『“‘"'(（【〔《〈［\[」』”’"')）】〕》〉］\]、。！？!?…・―—~〜,.:;]+)|([「『“‘"'(（【〔《〈［\[」』”’"')）】〕》〉］\]、。！？!?…・―—~〜,.:;]+)|(\s+)/gu;
-
+    if (CJK_SCRIPT_LINE.test(verseContent)) {
+      CJK_TOKEN_REGEX.lastIndex = 0;
       let match: RegExpExecArray | null;
       let pendingPrefix = '';
 
-      while ((match = tokenRegex.exec(verseContent)) !== null) {
+      while ((match = CJK_TOKEN_REGEX.exec(verseContent)) !== null) {
         const [, rubyKanji, rubyFuri, compoundKana, singleKanji, latinWord, punct, whitespace] = match;
 
         if (whitespace) {
           if (words.length > 0) {
             const lastWord = words[words.length - 1];
-            if (!hasCjk(lastWord.word)) {
-              if (!lastWord.word.endsWith(' ')) {
-                lastWord.word += ' ';
-              }
+            if (!hasCjk(lastWord.word) && !lastWord.word.endsWith(' ')) {
+              lastWord.word += ' ';
             }
           }
           continue;
@@ -150,12 +128,8 @@ export function parseRawLyrics(rawText: string): Verse[] {
         if (punct) {
           if (OPENING_PUNCT_REGEX.test(punct)) {
             pendingPrefix += punct;
-          } else if (CLOSING_PUNCT_REGEX.test(punct)) {
-            if (words.length > 0) {
-              words[words.length - 1].word += punct;
-            } else {
-              pendingPrefix += punct;
-            }
+          } else if (CLOSING_PUNCT_REGEX.test(punct) && words.length > 0) {
+            words[words.length - 1].word += punct;
           } else {
             pendingPrefix += punct;
           }
@@ -163,33 +137,10 @@ export function parseRawLyrics(rawText: string): Verse[] {
         }
 
         if (rubyKanji && rubyFuri) {
-          words.push({
-            word: pendingPrefix + rubyKanji,
-            furigana: rubyFuri,
-            start: 0,
-            end: 0
-          });
+          words.push({ word: pendingPrefix + rubyKanji, furigana: rubyFuri, start: 0, end: 0 });
           pendingPrefix = '';
-        } else if (compoundKana) {
-          words.push({
-            word: pendingPrefix + compoundKana,
-            start: 0,
-            end: 0
-          });
-          pendingPrefix = '';
-        } else if (singleKanji) {
-          words.push({
-            word: pendingPrefix + singleKanji,
-            start: 0,
-            end: 0
-          });
-          pendingPrefix = '';
-        } else if (latinWord) {
-          words.push({
-            word: pendingPrefix + latinWord,
-            start: 0,
-            end: 0
-          });
+        } else if (compoundKana || singleKanji || latinWord) {
+          words.push({ word: pendingPrefix + (compoundKana || singleKanji || latinWord), start: 0, end: 0 });
           pendingPrefix = '';
         }
       }

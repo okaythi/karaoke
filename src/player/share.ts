@@ -1,9 +1,10 @@
+import { MUSIC_VISITOR_HOSTNAME, PRIMARY_HOSTNAME } from '../config/site';
 import type { SongCatalogItem } from '../types/karaoke';
 import { byId } from './dom';
 
 const COPIED_LABEL_MS = 1300;
-const DEFAULT_SHARE_ORIGIN = 'https://karaoke.nixlabs.tech';
-const MUSIC_SHARE_ORIGIN = 'https://music.sudothy.me';
+const DEFAULT_SHARE_ORIGIN = `https://${PRIMARY_HOSTNAME}`;
+const MUSIC_SHARE_ORIGIN = `https://${MUSIC_VISITOR_HOSTNAME}`;
 
 export interface ShareOriginContext {
   origin?: string;
@@ -17,14 +18,16 @@ export function shareUrl(
   context?: ShareOriginContext
 ): string {
   const hostname = context?.hostname ?? (typeof location !== 'undefined' ? location.hostname : '');
-  const musicVisitor = context?.musicVisitor
-    ?? (typeof document !== 'undefined' && document.documentElement.classList.contains('music-visitor'));
+  const musicVisitor =
+    context?.musicVisitor ??
+    (typeof document !== 'undefined' && document.documentElement.classList.contains('music-visitor'));
   const origin = context?.origin ?? (typeof location !== 'undefined' ? location.origin : '');
-  const base = musicVisitor || hostname === 'music.sudothy.me'
-    ? MUSIC_SHARE_ORIGIN
-    : /^https?:\/\//i.test(origin)
-      ? origin
-      : DEFAULT_SHARE_ORIGIN;
+  const base =
+    musicVisitor || hostname === MUSIC_VISITOR_HOSTNAME
+      ? MUSIC_SHARE_ORIGIN
+      : /^https?:\/\//i.test(origin)
+        ? origin
+        : DEFAULT_SHARE_ORIGIN;
   return `${base.replace(/\/+$/, '')}/${encodeURIComponent(song.shareCode || song.id)}`;
 }
 
@@ -32,20 +35,20 @@ export function shareUrl(
  * The share button copies the playing song's short link. It is also the only
  * way anything is copied from the page: every other copy is cancelled.
  */
-export function initShareButton(playingSong: () => SongCatalogItem | null): void {
-  const button = byId<HTMLButtonElement>('track-share-btn');
+export function initShareButton(playingSong: () => SongCatalogItem | null, buttonEl?: HTMLButtonElement): () => void {
+  const button = buttonEl ?? byId<HTMLButtonElement>('track-share-btn');
   let copying = false;
   let labelTimer: ReturnType<typeof setTimeout> | undefined;
 
-  document.addEventListener('copy', event => {
+  const onCopy = (event: ClipboardEvent) => {
     if (copying) return;
     const target = event.target;
     if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-  }, true);
+  };
+  document.addEventListener('copy', onCopy, true);
 
-  // Browsers without the Clipboard API copy from a selection instead.
   const copyFromSelection = (text: string) => {
     const field = document.createElement('textarea');
     field.value = text;
@@ -53,7 +56,8 @@ export function initShareButton(playingSong: () => SongCatalogItem | null): void
     field.style.opacity = '0';
     document.body.appendChild(field);
     field.select();
-    document.execCommand('copy');
+    const legacyExec = Reflect.get(document, 'execCommand') as ((cmd: string) => boolean) | undefined;
+    legacyExec?.call(document, 'copy');
     field.remove();
   };
 
@@ -69,7 +73,7 @@ export function initShareButton(playingSong: () => SongCatalogItem | null): void
     }
   };
 
-  button.addEventListener('click', async event => {
+  const onClick = async (event: MouseEvent) => {
     event.stopPropagation();
     const song = playingSong();
     if (!song) return;
@@ -78,5 +82,12 @@ export function initShareButton(playingSong: () => SongCatalogItem | null): void
     button.classList.add('copied');
     clearTimeout(labelTimer);
     labelTimer = setTimeout(() => button.classList.remove('copied'), COPIED_LABEL_MS);
-  });
+  };
+  button.addEventListener('click', onClick);
+
+  return () => {
+    clearTimeout(labelTimer);
+    document.removeEventListener('copy', onCopy, true);
+    button.removeEventListener('click', onClick);
+  };
 }

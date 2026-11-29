@@ -1,10 +1,14 @@
-import http from 'node:http';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { SaveLyricsPayload, SongMetadata } from '../src/types/karaoke';
-import { validateSongContract } from '../src/core/contracts';
 import { sortSongs } from '../src/catalog/sorter';
+import { LOCAL_SYNC_PORT, isLocalDevHostname } from '../src/config/site';
+import { validateSongContract } from '../src/core/contracts';
+import { generateShareCode } from '../src/domain/media';
+import { mergeSongMetadata, toLyricDocument } from '../src/domain/metadata';
+import { isValidSongId } from '../src/domain/text';
+import type { SaveLyricsPayload, SongMetadata } from '../src/domain/types';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,18 +17,67 @@ const projectRoot = path.resolve(__dirname, '..');
 const lyricsDir = path.join(projectRoot, 'src', 'data', 'lyrics');
 const manifestPath = path.join(projectRoot, 'src', 'data', 'songs-manifest.json');
 
-// Ensure lyrics directory exists
+const HOST = process.env.HOST || '127.0.0.1';
+const PORT = Number(process.env.PORT) || LOCAL_SYNC_PORT;
+const MAX_BODY_BYTES = 10 * 1024 * 1024;
+
 if (!fs.existsSync(lyricsDir)) {
   fs.mkdirSync(lyricsDir, { recursive: true });
 }
 
-const PORT = Number(process.env.PORT) || 4322;
+function writeAtomicJson(targetPath: string, data: unknown): void {
+  const tempPath = `${targetPath}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tempPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+  fs.renameSync(tempPath, targetPath);
+}
+
+function allowedLocalOrigin(originHeader: string | undefined): string | null {
+  if (!originHeader) return null;
+  try {
+    const parsed = new URL(originHeader);
+    return isLocalDevHostname(parsed.hostname) ? parsed.origin : null;
+  } catch {
+    return null;
+  }
+}
+
+function readJsonBody(req: http.IncomingMessage): Promise<unknown> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let total = 0;
+    req.on('data', (chunk: Buffer) => {
+      total += chunk.length;
+      if (total > MAX_BODY_BYTES) {
+        req.destroy();
+        reject(new Error('Payload exceeds maximum size limit'));
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } catch {
+        reject(new Error('Invalid JSON payload'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
 
 const server = http.createServer(async (req, res) => {
-  // CORS Headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = allowedLocalOrigin(req.headers.origin);
+  if (origin) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  } else if (req.headers.origin) {
+    res.writeHead(403, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Origin not permitted' }));
+    return;
+  }
+
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') {
     res.writeHead(204);
@@ -34,102 +87,80 @@ const server = http.createServer(async (req, res) => {
 
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
 
-  // Health check endpoint
   if (req.method === 'GET' && url.pathname === '/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ status: 'ok', port: PORT, time: new Date().toISOString() }));
     return;
   }
 
-  // Save lyrics endpoint
   if (req.method === 'POST' && url.pathname === '/save') {
-    let body = '';
-    req.on('data', chunk => {
-      body += chunk.toString();
-    });
-
-    req.on('end', () => {
-      try {
-        const payload = JSON.parse(body) as SaveLyricsPayload;
-
-        const validation = validateSongContract(payload);
-        if (!validation.valid) {
-          res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: false, errors: validation.errors }));
-          return;
-        }
-
-        // 1. Write individual lyric JSON file
-        const songFilePath = path.join(lyricsDir, `${payload.id}.json`);
-        fs.writeFileSync(songFilePath, JSON.stringify(payload, null, 2), 'utf8');
-
-        // 2. Update songs-manifest.json atomically
-        let manifest: SongMetadata[] = [];
-        if (fs.existsSync(manifestPath)) {
-          try {
-            manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-          } catch (e) {
-            manifest = [];
-          }
-        }
-
-        const existingSong = manifest.find(m => m.id === payload.id);
-        let shareCode = payload.shareCode || existingSong?.shareCode;
-        if (!shareCode) {
-          const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-          const used = new Set(manifest.map(m => m.shareCode).filter(Boolean));
-          do {
-            shareCode = '';
-            for (let i = 0; i < 6; i++) shareCode += chars.charAt(Math.floor(Math.random() * chars.length));
-          } while (used.has(shareCode));
-        }
-
-        const meta: SongMetadata = {
-          id: payload.id,
-          videoFile: payload.videoFile,
-          title: payload.title,
-          artist: payload.artist,
-          globalOffset: payload.globalOffset || 0,
-          hasTranslation: !!payload.hasTranslation,
-          isDialect: !!payload.isDialect,
-          shareCode
-        };
-
-        if (payload.itunesArtist) meta.itunesArtist = payload.itunesArtist;
-        if (payload.itunesTrack) meta.itunesTrack = payload.itunesTrack;
-        if (payload.itunesCountry) meta.itunesCountry = payload.itunesCountry;
-        if (payload.sortTitle) meta.sortTitle = payload.sortTitle;
-        if (payload.coverUrl) meta.coverUrl = payload.coverUrl;
-        if (payload.support !== undefined) meta.support = payload.support;
-        else if (existingSong?.support !== undefined) meta.support = existingSong.support;
-        if (payload.supportItems) meta.supportItems = payload.supportItems;
-        else if (existingSong?.supportItems) meta.supportItems = existingSong.supportItems;
-
-        const existingIdx = manifest.findIndex(m => m.id === payload.id);
-        if (existingIdx >= 0) {
-          manifest[existingIdx] = meta;
-        } else {
-          manifest.push(meta);
-        }
-
-        manifest = sortSongs(manifest);
-        fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
-
-        console.log(`[Sync Server] ✅ Saved lyrics for: "${payload.title}" (${payload.id}) -> ${songFilePath}`);
-
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({
-          success: true,
-          id: payload.id,
-          filePath: `src/data/lyrics/${payload.id}.json`
-        }));
-      } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : String(err);
-        console.error('[Sync Server] ❌ Error saving lyrics:', msg);
-        res.writeHead(500, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: false, error: msg }));
+    try {
+      const raw = await readJsonBody(req);
+      const validation = validateSongContract(raw);
+      if (!validation.valid) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, errors: validation.errors }));
+        return;
       }
-    });
+
+      const payload = raw as SaveLyricsPayload;
+      if (!isValidSongId(payload.id)) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, errors: ['Invalid song ID'] }));
+        return;
+      }
+
+      const songFilePath = path.resolve(lyricsDir, `${payload.id}.json`);
+      if (path.dirname(songFilePath) !== lyricsDir) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, errors: ['Invalid song file path'] }));
+        return;
+      }
+
+      let manifest: SongMetadata[] = [];
+      if (fs.existsSync(manifestPath)) {
+        try {
+          manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as SongMetadata[];
+        } catch {
+          manifest = [];
+        }
+      }
+
+      const existingIdx = manifest.findIndex(m => m.id === payload.id);
+      const existingSong = existingIdx >= 0 ? manifest[existingIdx] : undefined;
+      const usedCodes = new Set(manifest.map(m => m.shareCode).filter((c): c is string => Boolean(c)));
+      const shareCode = payload.shareCode || existingSong?.shareCode || generateShareCode(usedCodes);
+
+      const document = toLyricDocument({ ...payload, shareCode }, existingSong);
+      const meta = mergeSongMetadata(document, existingSong);
+
+      writeAtomicJson(songFilePath, document);
+
+      if (existingIdx >= 0) {
+        manifest[existingIdx] = meta;
+      } else {
+        manifest.push(meta);
+      }
+
+      writeAtomicJson(manifestPath, sortSongs(manifest));
+
+      console.log(`[Sync Server] Saved lyrics for "${meta.title}" (${meta.id})`);
+
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          success: true,
+          id: meta.id,
+          shareCode,
+          filePath: `src/data/lyrics/${meta.id}.json`
+        })
+      );
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error('[Sync Server] Error saving lyrics:', msg);
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: msg }));
+    }
     return;
   }
 
@@ -137,8 +168,8 @@ const server = http.createServer(async (req, res) => {
   res.end(JSON.stringify({ error: 'Endpoint not found' }));
 });
 
-server.listen(PORT, () => {
-  console.log(`\n🎵 [Karaoke Sync Daemon] listening on http://localhost:${PORT}`);
-  console.log(`   Target Directory: ${lyricsDir}`);
-  console.log(`   Target Manifest:  ${manifestPath}\n`);
+server.listen(PORT, HOST, () => {
+  console.log(`\n[Karaoke Sync Daemon] listening on http://${HOST}:${PORT}`);
+  console.log(`   Lyrics Directory: ${lyricsDir}`);
+  console.log(`   Manifest File:    ${manifestPath}\n`);
 });

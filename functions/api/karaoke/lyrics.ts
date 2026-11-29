@@ -1,4 +1,5 @@
 // Reads a song's live lyric overlay from R2.
+import { LIVE_LYRICS_PREFIX } from '../../../src/config/site';
 import { isSongId, json, type Context } from '../../../src/server/http';
 
 export async function onRequestGet({ request, env }: Context): Promise<Response> {
@@ -15,18 +16,15 @@ export async function onRequestGet({ request, env }: Context): Promise<Response>
   }
 
   try {
-    // Conditional read: an unchanged overlay answers 304 without a body.
-    const object = await env.MEDIA_BUCKET.get(`_lyrics_live/${id}.json`, { onlyIf: request.headers as unknown as Headers });
+    const object = await env.MEDIA_BUCKET.get(`${LIVE_LYRICS_PREFIX}${id}.json`, { onlyIf: request.headers });
     if (!object) {
       return json({ error: 'Not found in live overlay' }, 404);
     }
 
-    // `no-cache` still revalidates every request, so saves show up at once,
-    // but an unchanged overlay is not downloaded again.
     const headers = new Headers({
       'Content-Type': 'application/json',
       'Cache-Control': 'no-cache',
-      'ETag': object.httpEtag
+      ETag: object.httpEtag
     });
     if (!('body' in object)) {
       return new Response(null, { status: 304, headers });

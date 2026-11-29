@@ -1,29 +1,4 @@
-:root {
-  --bg-main: #131211;
-  --bg-surface: #1d1b16;
-  --bg-surface-elevated: #24211b;
-  --bg-surface-hover: #2a2721;
-  --border-subtle: #26221c;
-  --border-strong: #2f2a25;
-
-  --text-main: #ece6d9;
-  --text-muted: #8c867a;
-  --text-dim: #625b4f;
-
-  --accent-primary: #deb668;
-  --accent-primary-hover: #e5c27b;
-  --accent-primary-dim: rgba(222, 182, 104, 0.15);
-  --accent-primary-glow: transparent;
-
-  --accent-green: #48a974;
-  --accent-cyan: #deb668;
-  --accent-amber: #deb668;
-  --accent-red: #c9544d;
-
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --font-lyrics: 'Plus Jakarta Sans', 'Zen Kurenaido', 'Noto Sans JP', system-ui, sans-serif;
-}
+@import './tokens.css';
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -93,4 +68,14 @@ input {
   color: inherit;
   outline: none;
   border: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

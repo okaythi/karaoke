@@ -1,0 +1,337 @@
+/* Karaoke Studio — Center Video Monitor, Live Lyric Preview & Scrubber Deck */
+.panel-center {
+  background: var(--studio-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  min-width: 0;
+  padding: 20px;
+  gap: 14px;
+}
+
+.stage-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  min-height: 32px;
+}
+
+.stage-hint {
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.video-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080807;
+  border: 1px solid #3b342c;
+  border-radius: 15px;
+  padding: 12px;
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+video#studio-video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #050505;
+  border-radius: 9px;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Synchronized Lyric Preview Shelf beneath Monitor */
+.active-hud {
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.panel-center .active-hud {
+  position: static;
+  flex: 0 0 auto;
+  min-height: 60px;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 6px 0;
+}
+
+.active-hud .k-line {
+  text-align: center;
+  line-height: 1.4;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+.active-hud .k-line-idle {
+  opacity: 0.5;
+  font-size: 14px;
+}
+
+.active-hud .word-wrapper {
+  position: relative;
+  display: inline-block;
+  margin: 0 2px;
+}
+
+.active-hud .word-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--lyric-highlight, #deb668);
+  clip-path: inset(-30px calc(100% - var(--wipe-progress, 0%)) -15px 0);
+}
+
+.active-hud .k-line-translation {
+  display: block;
+  font-size: 12px;
+}
+
+.active-hud.ensemble-lyrics {
+  display: block;
+}
+
+.active-hud .ensemble-voice {
+  font-size: 16px;
+}
+
+.active-hud .ensemble-line {
+  font-size: inherit;
+}
+
+/* Ruby Furigana (shared across Studio lyric preview & word chips) */
+.yomitan-ruby {
+  position: relative;
+  display: inline-block;
+}
+
+.yomitan-ruby::before {
+  content: attr(data-furi);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.55em;
+  line-height: 1;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  pointer-events: none;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.ruby-base {
+  display: inline-block;
+}
+
+.word-has-ruby .word-highlight {
+  clip-path: none;
+}
+
+.word-highlight .ruby-base,
+.word-highlight .yomitan-ruby::before {
+  clip-path: inset(-30px calc(100% - var(--wipe-progress, 0%)) -15px 0);
+}
+
+/* Scrubber & Transport Deck */
+.transport-deck {
+  background: #211e1b;
+  border: 1px solid #3b342c;
+  border-radius: 15px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+.timeline-scrubber-track {
+  position: relative;
+  width: 100%;
+  height: 26px;
+  background: #151310;
+  border-radius: 7px;
+  border: 1px solid var(--studio-border);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.transport-deck .timeline-scrubber-track {
+  height: calc(var(--timeline-lanes, 1) * 24px);
+  min-height: 24px;
+  max-height: 72px;
+  overflow-y: auto;
+}
+
+.timeline-lane {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  border-bottom: 1px solid var(--studio-border);
+}
+
+.timeline-lane-name {
+  position: relative;
+  z-index: 1;
+  padding: 2px 4px;
+  font-size: 10px;
+  background: #181614c9;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.timeline-verse-block {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  background: #deb66833;
+  border-left: 2px solid var(--accent-green);
+  border-right: 2px solid var(--accent-green);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.timeline-lane .timeline-verse-block {
+  top: 2px;
+  bottom: 2px;
+}
+
+.timeline-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent-cyan);
+  box-shadow: none;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Loop & Rate/Offset Controls */
+.ensemble-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.ensemble-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ensemble-controls input[type="number"] {
+  width: 100%;
+  min-width: 0;
+}
+
+.ensemble-controls label:has(input[type="number"]) {
+  width: 100px;
+}
+
+.ensemble-controls .loop-toggle {
+  flex-direction: row;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #181614;
+  border: 1px solid #3b342c;
+  border-radius: 9px;
+  padding: 3px;
+}
+
+.group-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #a99b87;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.offset-val-display {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  padding: 0 2px;
+  color: var(--text-main);
+  min-width: 38px;
+  text-align: center;
+}
+
+.transport-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.transport-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.transport-center {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-muted);
+}
+
+.transport-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.ensemble-workspace .transport-center,
+.ensemble-workspace #btn-save-deck {
+  display: none;
+}
+
+.ensemble-workspace .transport-controls {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ensemble-workspace .panel-center {
+  padding-block: 12px;
+  gap: 8px;
+}

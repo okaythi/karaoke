@@ -1,0 +1,167 @@
+/* Karaoke Studio — Adaptive Breakpoints */
+@media (max-width: 1270px) {
+  .workspace-toolbar {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .toolbar-main,
+  .toolbar-actions {
+    gap: 5px;
+  }
+
+  .selector-container {
+    gap: 5px;
+    margin-left: 2px;
+  }
+
+  .track-picker {
+    width: clamp(235px, 25vw, 315px);
+  }
+
+  .filter-btn {
+    padding-inline: 7px;
+  }
+
+  .studio-grid {
+    grid-template-columns: 250px minmax(300px, 1fr) 350px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .app-viewport {
+    grid-template-rows: 62px auto minmax(0, 1fr);
+  }
+
+  .workspace-toolbar {
+    flex-wrap: wrap;
+    padding-block: 9px;
+  }
+
+  .toolbar-main {
+    flex: 1 1 100%;
+  }
+
+  .studio-grid {
+    grid-template-columns: minmax(0, 1fr) 350px;
+    position: relative;
+  }
+
+  .panel-left {
+    display: none;
+  }
+
+  .studio-grid.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr) 350px;
+  }
+
+  .studio-grid.sidebar-collapsed .panel-left {
+    display: flex !important;
+    position: absolute;
+    z-index: 30;
+    inset: 0 auto 0 0;
+    width: min(300px, 90vw);
+    box-shadow: 14px 0 30px #0008;
+  }
+
+  .ensemble-controls {
+    gap: 6px;
+  }
+
+  .part-toolbar {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: auto !important;
+    position: static;
+  }
+
+  .app-viewport {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .top-bar {
+    padding-inline: 14px;
+  }
+
+  .brand-name,
+  .brand-divider,
+  .theater-link {
+    display: none;
+  }
+
+  .top-right {
+    gap: 4px;
+  }
+
+  .workspace-toolbar {
+    align-items: stretch;
+  }
+
+  .toolbar-main {
+    flex-wrap: wrap;
+  }
+
+  .selector-container {
+    order: 2;
+    width: 100%;
+    margin: 3px 0 0;
+  }
+
+  .track-picker {
+    flex: 1;
+    width: auto;
+  }
+
+  .toolbar-actions {
+    margin-left: auto;
+  }
+
+  .studio-grid,
+  .studio-grid.sidebar-collapsed {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .panel-center {
+    min-height: 560px;
+    padding: 14px;
+  }
+
+  .video-viewport {
+    min-height: 300px;
+  }
+
+  .panel-right {
+    min-height: 420px;
+    border-left: 0;
+    border-top: 1px solid var(--studio-border);
+  }
+
+  .verses-scroll-area {
+    overflow: visible;
+  }
+
+  .studio-grid.sidebar-collapsed .panel-left {
+    position: fixed;
+    inset: 62px auto 0 0;
+    height: calc(100vh - 62px);
+  }
+}

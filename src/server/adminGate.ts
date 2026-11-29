@@ -1,64 +1,38 @@
-// Admin access for the upload portal (/admin*) and its API (/api/admin/*).
-//
-// Only Nixlabs accounts holding the INTERNAL_SUPER_ADMIN role flag may enter.
-// Role flags live in the Accounts IdP's database, not in the session token,
-// so the visitor's `_nixlabs_session` cookie is forwarded to the IdP's
-// authoritative session endpoint, which also checks signature, expiry,
-// revocation and account standing. Any failure denies access.
+import { ACCOUNTS_ORIGIN } from '../config/site';
+import { RoleFlag, fetchNixlabsSession } from './auth';
+import { NO_STORE_HEADERS, isSameOriginRequest, json } from './http';
 
-import { cookieValues } from './http';
-
-const ACCOUNTS_ORIGIN = 'https://accounts.nixlabs.tech';
-const SESSION_COOKIE = '_nixlabs_session';
-
-/** Mirrors RoleFlag in the accounts project (src/flags.ts). */
-export const RoleFlag = Object.freeze({
-  MEMBER: 1 << 0,
-  MEMBER_PREMIUM: 1 << 1,
-  INTERNAL_TEST: 1 << 2,
-  INTERNAL_SUPER_ADMIN: 1 << 3,
-});
+export { RoleFlag };
 
 export function isAdminPath(pathname: string): boolean {
   return /^\/(api\/)?admin(\/|$)/.test(pathname);
 }
 
-/** Resolves the caller's standing with the IdP. */
+/** Resolves the caller's standing with the Nixlabs IdP. */
 export async function resolveAdminAccess(request: Request): Promise<'admin' | 'signed-out' | 'forbidden'> {
-  const [token] = cookieValues(request, SESSION_COOKIE);
-  if (!token) return 'signed-out';
-  try {
-    const res = await fetch(`${ACCOUNTS_ORIGIN}/api/session`, {
-      headers: { Accept: 'application/json', Cookie: `${SESSION_COOKIE}=${token}` },
-    });
-    if (!res.ok) return 'forbidden';
-    const session = await res.json() as { authenticated?: boolean; account?: { banned?: boolean }; user?: { role_flags?: unknown } };
-    if (!session?.authenticated) return 'signed-out';
-    if (session.account?.banned) return 'forbidden';
-    const flags = Number(session.user?.role_flags) | 0;
-    return (flags & RoleFlag.INTERNAL_SUPER_ADMIN) !== 0 ? 'admin' : 'forbidden';
-  } catch (error) {
-    console.error('[admin] session lookup failed:', error);
-    return 'forbidden';
-  }
+  const session = await fetchNixlabsSession(request);
+  if (!session) return 'signed-out';
+  if (!session.authenticated) return session.banned ? 'forbidden' : 'signed-out';
+  if (session.banned) return 'forbidden';
+  return (session.roleFlags & RoleFlag.INTERNAL_SUPER_ADMIN) !== 0 ? 'admin' : 'forbidden';
 }
 
 /** State-changing admin API calls must come from the karaoke site itself. */
 export function isSameOriginWrite(request: Request): boolean {
   if (request.method === 'GET' || request.method === 'HEAD') return true;
-  const origin = request.headers.get('Origin');
-  return !origin || origin === new URL(request.url).origin;
+  return isSameOriginRequest(request);
 }
-
-const NO_STORE = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
 /** Admin pages are not acknowledged to anyone who may not use them. */
 export function notFound(): Response {
-  return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain', ...NO_STORE } });
+  return new Response('Not found', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain', ...NO_STORE_HEADERS }
+  });
 }
 
 export function apiDenied(status: 401 | 403): Response {
-  return Response.json({ error: status === 401 ? 'Sign in required' : 'Forbidden' }, { status, headers: NO_STORE });
+  return json({ error: status === 401 ? 'Sign in required' : 'Forbidden' }, status, NO_STORE_HEADERS);
 }
 
 /**
@@ -94,5 +68,8 @@ export function signInPage(request: Request): Response {
     } catch (_) { /* the plain sign-in link above still works */ }
   })();
 </script></body></html>`;
-  return new Response(html, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', ...NO_STORE } });
+  return new Response(html, {
+    status: 401,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', ...NO_STORE_HEADERS }
+  });
 }

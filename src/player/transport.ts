@@ -1,25 +1,25 @@
-import { byId } from './dom';
+import { formatDurationClock } from '../domain/text';
+import { byId, type TheaterDeckDom, type TheaterStageDom } from './dom';
 
 export interface Transport {
   showPlaying(playing: boolean): void;
-  /** Hides the large play button while something else occupies the frame. */
   hideCenterPlay(): void;
-  /** Back to 0:00 for a newly loaded song. */
   reset(): void;
+  destroy(): void;
 }
 
-const formatClock = (seconds: number): string => {
-  if (isNaN(seconds) || seconds < 0) return '0:00';
-  return `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, '0')}`;
-};
+export interface TransportDom {
+  deck?: Pick<TheaterDeckDom, 'playButton' | 'timeCurrent' | 'timeDuration' | 'scrubber'>;
+  stage?: Pick<TheaterStageDom, 'centerPlay'>;
+}
 
 /** Play button, clock and scrubber. Deciding what a press of play does is the caller's. */
-export function createTransport(video: HTMLVideoElement, onToggle: () => void): Transport {
-  const playButton = byId<HTMLButtonElement>('deck-play-btn');
-  const centerPlay = byId<HTMLButtonElement>('center-play-btn');
-  const current = byId('deck-time-current');
-  const duration = byId('deck-time-duration');
-  const scrubber = byId<HTMLInputElement>('deck-progress-scrubber');
+export function createTransport(video: HTMLVideoElement, onToggle: () => void, dom?: TransportDom): Transport {
+  const playButton = dom?.deck?.playButton ?? byId<HTMLButtonElement>('deck-play-btn');
+  const centerPlay = dom?.stage?.centerPlay ?? byId<HTMLButtonElement>('center-play-btn');
+  const current = dom?.deck?.timeCurrent ?? byId('deck-time-current');
+  const duration = dom?.deck?.timeDuration ?? byId('deck-time-duration');
+  const scrubber = dom?.deck?.scrubber ?? byId<HTMLInputElement>('deck-progress-scrubber');
   let scrubbing = false;
 
   const showPlaying = (playing: boolean) => {
@@ -31,43 +31,50 @@ export function createTransport(video: HTMLVideoElement, onToggle: () => void): 
 
   const showTime = () => {
     if (!video.duration) return;
-    current.textContent = formatClock(video.currentTime);
-    duration.textContent = formatClock(video.duration);
+    current.textContent = formatDurationClock(video.currentTime);
+    duration.textContent = formatDurationClock(video.duration);
   };
 
-  playButton.addEventListener('click', onToggle);
-  video.addEventListener('click', onToggle);
-  centerPlay.addEventListener('click', event => {
+  const onCenterClick = (event: MouseEvent) => {
     event.stopPropagation();
     onToggle();
-  });
-
-  video.addEventListener('play', () => showPlaying(true));
-  video.addEventListener('pause', () => showPlaying(false));
-  video.addEventListener('error', () => {
+  };
+  const onPlay = () => showPlaying(true);
+  const onPause = () => showPlaying(false);
+  const onError = () => {
     console.error('Video playback error:', video.error);
     showPlaying(false);
-  });
-  video.addEventListener('loadedmetadata', showTime);
-  video.addEventListener('durationchange', showTime);
-  video.addEventListener('timeupdate', () => {
+  };
+  const onTimeUpdate = () => {
     if (!video.duration) return;
     showTime();
     const percent = (video.currentTime / video.duration) * 100;
     showProgress(percent);
-    // The thumb stays under the finger while it is being dragged.
     if (!scrubbing) scrubber.value = String(percent);
-  });
-
-  scrubber.addEventListener('input', () => {
+  };
+  const onScrubInput = () => {
     scrubbing = true;
     const percent = parseFloat(scrubber.value);
     showProgress(percent);
     if (!video.duration) return;
     video.currentTime = (percent / 100) * video.duration;
-    current.textContent = formatClock(video.currentTime);
-  });
-  scrubber.addEventListener('change', () => { scrubbing = false; });
+    current.textContent = formatDurationClock(video.currentTime);
+  };
+  const onScrubChange = () => {
+    scrubbing = false;
+  };
+
+  playButton.addEventListener('click', onToggle);
+  video.addEventListener('click', onToggle);
+  centerPlay.addEventListener('click', onCenterClick);
+  video.addEventListener('play', onPlay);
+  video.addEventListener('pause', onPause);
+  video.addEventListener('error', onError);
+  video.addEventListener('loadedmetadata', showTime);
+  video.addEventListener('durationchange', showTime);
+  video.addEventListener('timeupdate', onTimeUpdate);
+  scrubber.addEventListener('input', onScrubInput);
+  scrubber.addEventListener('change', onScrubChange);
 
   return {
     showPlaying,
@@ -77,6 +84,19 @@ export function createTransport(video: HTMLVideoElement, onToggle: () => void): 
       showProgress(0);
       current.textContent = '0:00';
       duration.textContent = '0:00';
+    },
+    destroy() {
+      playButton.removeEventListener('click', onToggle);
+      video.removeEventListener('click', onToggle);
+      centerPlay.removeEventListener('click', onCenterClick);
+      video.removeEventListener('play', onPlay);
+      video.removeEventListener('pause', onPause);
+      video.removeEventListener('error', onError);
+      video.removeEventListener('loadedmetadata', showTime);
+      video.removeEventListener('durationchange', showTime);
+      video.removeEventListener('timeupdate', onTimeUpdate);
+      scrubber.removeEventListener('input', onScrubInput);
+      scrubber.removeEventListener('change', onScrubChange);
     }
   };
 }

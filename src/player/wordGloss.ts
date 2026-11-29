@@ -3,6 +3,7 @@ import { byId } from './dom';
 export interface WordGlossController {
   setEnabled(enabled: boolean): void;
   hide(): void;
+  destroy(): void;
 }
 
 const VIEWPORT_MARGIN = 8;
@@ -17,12 +18,17 @@ interface AnchorBounds {
   hasRuby: boolean;
 }
 
+function groupScope(target: HTMLElement): Element | null {
+  return target.closest('.k-line, .ensemble-line');
+}
+
 function measureAnchor(target: HTMLElement): AnchorBounds {
   const group = target.dataset.glossGroup;
-  const line = group ? target.closest('.k-line') : null;
-  const members = line && group
-    ? Array.from(line.querySelectorAll<HTMLElement>(`[data-gloss-group="${CSS.escape(group)}"]`))
-    : [target];
+  const line = group ? groupScope(target) : null;
+  const members =
+    line && group
+      ? Array.from(line.querySelectorAll<HTMLElement>(`[data-gloss-group="${CSS.escape(group)}"]`))
+      : [target];
 
   let left = Infinity;
   let top = Infinity;
@@ -55,19 +61,21 @@ function measureAnchor(target: HTMLElement): AnchorBounds {
 }
 
 /**
- * Displays contextual per-word English glosses on hover when the toggle is
- * active, without changing word appearance or interrupting playback.
+ * Displays contextual per-word English glosses on hover across standard,
+ * ensemble, and letterbox stages without changing word appearance or touch seeks.
  */
-export function createWordGloss(): WordGlossController {
-  const container = byId('lyrics-stage-container');
-  const tooltip = byId('word-gloss-tooltip');
+export function createWordGloss(hostElement?: HTMLElement, tooltipElement?: HTMLElement): WordGlossController {
+  const host = hostElement ?? document.querySelector<HTMLElement>('.theater-stage') ?? byId('lyrics-stage-container');
+  const tooltip = tooltipElement ?? byId('word-gloss-tooltip');
 
   let enabled = false;
   let activeEl: HTMLElement | null = null;
+  let activeGroupNode: Element | null = null;
   let activeGroupKey: string | null = null;
 
   const hide = () => {
     activeEl = null;
+    activeGroupNode = null;
     activeGroupKey = null;
     tooltip.hidden = true;
   };
@@ -88,61 +96,85 @@ export function createWordGloss(): WordGlossController {
     tooltip.style.top = `${Math.round(top)}px`;
   };
 
+  const repositionActive = () => {
+    if (!activeEl || tooltip.hidden) return;
+    if (!activeEl.isConnected) {
+      hide();
+      return;
+    }
+    position(measureAnchor(activeEl));
+  };
+
   const showFor = (target: HTMLElement) => {
     const gloss = target.dataset.gloss;
     if (!gloss) {
       hide();
       return;
     }
-    const line = target.closest('.k-line');
-    const groupKey = target.dataset.glossGroup
-      ? `${line?.id ?? ''}:${target.dataset.glossGroup}`
-      : null;
+    const line = groupScope(target);
+    const groupKey = target.dataset.glossGroup ?? null;
 
-    if (activeEl === target || (groupKey && groupKey === activeGroupKey && !tooltip.hidden)) {
+    if (
+      activeEl === target ||
+      (groupKey && line === activeGroupNode && groupKey === activeGroupKey && !tooltip.hidden)
+    ) {
       activeEl = target;
       return;
     }
 
     activeEl = target;
+    activeGroupNode = line;
     activeGroupKey = groupKey;
     tooltip.textContent = gloss;
     tooltip.hidden = false;
     position(measureAnchor(target));
   };
 
-  container.addEventListener('pointerover', event => {
-    if (!enabled) return;
+  const onPointerOver = (event: PointerEvent) => {
+    if (!enabled || event.pointerType === 'touch') return;
     const hit = (event.target as Element | null)?.closest<HTMLElement>('[data-gloss]');
-    if (!hit || !container.contains(hit)) {
+    if (!hit || !host.contains(hit)) {
       if (activeEl) hide();
       return;
     }
     showFor(hit);
-  });
+  };
 
-  container.addEventListener('pointerout', event => {
+  const onPointerOut = (event: PointerEvent) => {
     if (!activeEl) return;
     const next = (event.relatedTarget as Element | null)?.closest<HTMLElement>('[data-gloss]');
-    if (next && container.contains(next)) return;
+    if (next && host.contains(next)) return;
     hide();
-  });
+  };
 
-  container.addEventListener('pointerleave', hide);
+  host.addEventListener('pointerover', onPointerOver);
+  host.addEventListener('pointerout', onPointerOut);
+  host.addEventListener('pointerleave', hide);
+  window.addEventListener('resize', repositionActive);
+  window.addEventListener('scroll', repositionActive, true);
 
-  // Clear the tooltip if a verse transitions out from under the pointer.
-  const observer = typeof MutationObserver === 'function'
-    ? new MutationObserver(() => {
-        if (activeEl && !activeEl.isConnected) hide();
-      })
-    : null;
-  observer?.observe(container, { childList: true, subtree: true });
+  const observer =
+    typeof MutationObserver === 'function'
+      ? new MutationObserver(() => {
+          if (activeEl && !activeEl.isConnected) hide();
+        })
+      : null;
+  observer?.observe(host, { childList: true, subtree: true });
 
   return {
     setEnabled(next: boolean) {
       enabled = next;
       if (!enabled) hide();
     },
-    hide
+    hide,
+    destroy() {
+      hide();
+      observer?.disconnect();
+      host.removeEventListener('pointerover', onPointerOver);
+      host.removeEventListener('pointerout', onPointerOut);
+      host.removeEventListener('pointerleave', hide);
+      window.removeEventListener('resize', repositionActive);
+      window.removeEventListener('scroll', repositionActive, true);
+    }
   };
 }

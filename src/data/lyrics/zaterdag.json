@@ -6,6 +6,8 @@
   "globalOffset": 0,
   "isDialect": false,
   "hasTranslation": true,
+  "itunesCountry": "be",
+  "shareCode": "xHULu4",
   "lyricsData": [
     {
       "verseStart": 25.216,
@@ -3474,6 +3476,5 @@
       ],
       "translation": "Want zaterdag is het krapoeltjesdag"
     }
-  ],
-  "shareCode": "xHULu4"
+  ]
 }

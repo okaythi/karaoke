@@ -1,16 +1,17 @@
-/**
- * Every element the studio's modules touch, looked up once.
- */
 export function getStudioElements() {
   return {
     studioGrid: document.getElementById('studio-grid') as HTMLElement,
     btnToggleSidebar: document.getElementById('btn-toggle-sidebar') as HTMLButtonElement,
     vid: document.getElementById('studio-video') as HTMLVideoElement,
-    trackSelector: document.getElementById('track-selector') as unknown as HTMLSelectElement,
+    trackPicker: document.getElementById('track-picker') as HTMLElement,
+    trackPickerButton: document.getElementById('track-picker-button') as HTMLButtonElement,
+    trackPickerSelection: document.getElementById('track-picker-selection') as HTMLElement,
+    trackPickerList: document.getElementById('track-picker-list') as HTMLElement,
+    trackSelector: document.getElementById('track-selector') as HTMLSelectElement,
     matrixPane: document.getElementById('matrix-pane') as HTMLElement,
     versesContainer: document.getElementById('verses-container') as HTMLElement,
-    partSelector: document.getElementById('part-selector') as unknown as HTMLSelectElement,
-    recordingPartSelector: document.getElementById('recording-part-selector') as unknown as HTMLSelectElement,
+    partSelector: document.getElementById('part-selector') as HTMLSelectElement,
+    recordingPartSelector: document.getElementById('recording-part-selector') as HTMLSelectElement,
     partColor: document.getElementById('part-color') as HTMLInputElement,
     btnAddPart: document.getElementById('btn-add-part') as HTMLButtonElement,
     loopStart: document.getElementById('loop-start') as HTMLInputElement,
@@ -67,7 +68,6 @@ export function getStudioElements() {
     toastMessage: document.getElementById('toast-message') as HTMLElement,
     toastDot: document.getElementById('toast-dot') as HTMLElement,
 
-    // Upload modal
     uploadModal: document.getElementById('upload-modal') as HTMLElement,
     btnOpenUpload: document.getElementById('btn-open-upload') as HTMLButtonElement,
     btnCloseUpload: document.getElementById('btn-close-upload') as HTMLButtonElement,
@@ -82,7 +82,6 @@ export function getStudioElements() {
     uploadStatusText: document.getElementById('upload-status-text') as HTMLElement,
     uploadPctText: document.getElementById('upload-pct-text') as HTMLElement,
 
-    // Ingest modal
     ingestModal: document.getElementById('ingest-modal') as HTMLElement,
     btnOpenIngest: document.getElementById('btn-open-ingest') as HTMLButtonElement,
     btnCloseIngest: document.getElementById('btn-close-ingest') as HTMLButtonElement,
@@ -93,16 +92,14 @@ export function getStudioElements() {
     ingestFile: document.getElementById('ingest-file') as HTMLInputElement,
     btnBrunoDraft: document.getElementById('btn-bruno-draft') as HTMLButtonElement,
 
-    // Shortcuts modal
     shortcutsModal: document.getElementById('shortcuts-modal') as HTMLElement,
     btnCloseShortcuts: document.getElementById('btn-close-shortcuts') as HTMLButtonElement,
     btnDismissShortcuts: document.getElementById('btn-dismiss-shortcuts') as HTMLButtonElement,
 
-    // Export modal
     exportModal: document.getElementById('export-modal') as HTMLElement,
     btnCloseExport: document.getElementById('btn-close-export') as HTMLButtonElement,
     btnCopyExport: document.getElementById('btn-copy-export') as HTMLButtonElement,
     btnDownloadExport: document.getElementById('btn-download-export') as HTMLButtonElement,
-    exportJsonDisplay: document.getElementById('export-json-display') as HTMLTextAreaElement,
+    exportJsonDisplay: document.getElementById('export-json-display') as HTMLTextAreaElement
   };
 }

@@ -4,8 +4,11 @@
   "title": "Nandemonaiya",
   "artist": "RADWIMPS",
   "globalOffset": 0,
-  "hasTranslation": false,
   "isDialect": false,
+  "hasTranslation": false,
+  "itunesCountry": "jp",
+  "instrumentalFile": "RADWIMPS - Nandemonaiya (Instrumental).m4a",
+  "shareCode": "7mKx8Q",
   "lyricsData": [
     {
       "verseStart": 1.08,

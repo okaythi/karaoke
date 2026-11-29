@@ -1,8 +1,12 @@
-import type { SongScore } from '../notation/songs';
+import type { SongScore } from '../catalog/scores';
+import { isLetterboxSong } from '../domain/legacyOverlays';
+import type { LyricPart, SongLayoutMode, Verse } from '../domain/types';
 import type { ScoreViewController, createScoreView } from '../notation/view/theater';
+import { createPlaybackClock, type PlaybackClock } from '../playback/clock';
 import { createRenderEngine, type RenderEngineController } from '../renderer/renderEngine';
-import type { LyricPart, Verse } from '../types/karaoke';
-import { byId } from './dom';
+import { byId, type TheaterStageDom } from './dom';
+
+export { isLetterboxSong };
 
 /** A loaded arrangement and the view that draws it; the view's code arrives with the first scored song. */
 export interface LoadedScore {
@@ -13,6 +17,7 @@ export interface LoadedScore {
 export interface StageContent {
   songId?: string;
   title?: string;
+  layoutMode?: SongLayoutMode;
   verses: Verse[];
   parts?: LyricPart[];
   globalOffset: number;
@@ -20,36 +25,29 @@ export interface StageContent {
 }
 
 export interface Stage {
-  /** Takes down the previous song's lyrics and score. */
   clear(): void;
-  /** Puts a song's lyrics and score under the video. With both, the lyrics take a single line beneath the score. */
   mount(content: StageContent): void;
-  /** Switches romaji display mode on the active lyric renderer without interrupting playback. */
   setRomajiMode(enabled: boolean): void;
-  /** A message over the video, or a spinner while `loading`; an empty message removes it. */
   showStatus(message: string, loading?: boolean): void;
-}
-
-/** Whether a song uses top/bottom video letterbox bars for its duet lanes (`小説 夏と罰`). */
-export function isLetterboxSong(songId?: string, title?: string, parts?: LyricPart[]): boolean {
-  if (parts?.some(part => /[（(][上下][）)]/.test(part.name))) return true;
-  const normalized = `${songId ?? ''} ${title ?? ''}`.normalize('NFKC').replace(/[\s\-_]+/g, '');
-  return normalized.includes('小説夏と罰');
+  destroy(): void;
 }
 
 /** What is shown with the video: synchronized lyrics, an engraved score, or both. */
-export function createStage(video: HTMLVideoElement): Stage {
-  const theaterStage = video.closest<HTMLElement>('.theater-stage');
-  const middle = byId('stage-middle');
-  const lyricsContainer = byId('lyrics-stage-container');
-  const scoreContainer = byId('piano-score-container');
-  const status = byId('playback-status');
-  const frame = video.closest<HTMLElement>('.video-frame-container');
+export function createStage(video: HTMLVideoElement, stageDom?: TheaterStageDom): Stage {
+  const theaterStage = stageDom?.root ?? video.closest<HTMLElement>('.theater-stage');
+  const middle = stageDom?.middle ?? byId('stage-middle');
+  const lyricsContainer = stageDom?.lyricsContainer ?? byId('lyrics-stage-container');
+  const topLine = stageDom?.topLine ?? byId('k-line-top');
+  const bottomLine = stageDom?.bottomLine ?? byId('k-line-bottom');
+  const scoreContainer = stageDom?.scoreContainer ?? byId('piano-score-container');
+  const status = stageDom?.status ?? byId('playback-status');
+  const frame = stageDom?.videoFrame ?? video.closest<HTMLElement>('.video-frame-container');
+
+  let clock: PlaybackClock | null = null;
   let lyrics: RenderEngineController | null = null;
   let score: ScoreViewController | null = null;
   let romajiMode = false;
 
-  // The frame takes the shape of the video once its dimensions are known.
   const fitFrame = () => {
     if (!frame || !video.videoWidth || !video.videoHeight) return;
     frame.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
@@ -61,45 +59,55 @@ export function createStage(video: HTMLVideoElement): Stage {
   const clear = () => {
     lyrics?.destroy();
     score?.destroy();
-    lyrics = score = null;
+    clock?.destroy();
+    lyrics = null;
+    score = null;
+    clock = null;
     scoreContainer.hidden = true;
     scoreContainer.replaceChildren();
     lyricsContainer.hidden = true;
     middle.classList.remove('score-with-lyrics');
     theaterStage?.classList.remove('stage-letterbox');
+    if (frame) {
+      frame.style.removeProperty('aspect-ratio');
+      frame.style.removeProperty('--video-ratio');
+    }
   };
 
   return {
     clear,
-    mount({ songId, title, verses, parts, globalOffset, score: loaded }) {
+    mount({ songId, title, layoutMode, verses, parts, globalOffset, score: loaded }) {
       clear();
-      const letterbox = loaded === null && isLetterboxSong(songId, title, parts);
+      const letterbox = loaded === null && isLetterboxSong(songId, title, parts, layoutMode);
       const withScore = loaded !== null && verses.length > 0;
       const host = letterbox && frame ? frame : lyricsContainer;
       lyricsContainer.hidden = letterbox || verses.length === 0;
       middle.classList.toggle('score-with-lyrics', withScore);
       theaterStage?.classList.toggle('stage-letterbox', letterbox);
+
+      clock = createPlaybackClock(video, globalOffset);
       lyrics = createRenderEngine({
         videoElement: video,
         containerElement: host,
-        topLineElement: byId('k-line-top'),
-        bottomLineElement: byId('k-line-bottom'),
+        topLineElement: topLine,
+        bottomLineElement: bottomLine,
         lyricsData: verses,
         parts,
         globalOffset,
+        clock,
         lineMode: withScore ? 'single' : 'dual',
         letterboxBars: letterbox,
         romajiMode
       });
       if (loaded) {
-        // The view measures its container, which must be laid out first.
         scoreContainer.hidden = false;
-        score = loaded.createView(video, scoreContainer, loaded.bundle);
+        score = loaded.createView(video, scoreContainer, loaded.bundle, { globalOffset, clock });
       }
+      fitFrame();
     },
     setRomajiMode(enabled) {
       romajiMode = enabled;
-      lyrics?.setRomajiMode?.(enabled);
+      lyrics?.setRomajiMode(enabled);
     },
     showStatus(message, loading = false) {
       status.replaceChildren();
@@ -113,6 +121,11 @@ export function createStage(video: HTMLVideoElement): Stage {
         status.textContent = message;
       }
       status.hidden = !message;
+    },
+    destroy() {
+      clear();
+      video.removeEventListener('loadedmetadata', fitFrame);
+      video.removeEventListener('durationchange', fitFrame);
     }
   };
 }

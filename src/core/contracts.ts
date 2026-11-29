@@ -1,12 +1,67 @@
+import { VIDEO_EXTENSION } from '../domain/media';
+import { isValidSongId } from '../domain/text';
+import type { RomajiWordGroup, SaveLyricsPayload, SupportItem, Verse, Word } from '../domain/types';
 import { isTimed, partIds, partKey } from './parts';
-import type { SaveLyricsPayload, Verse } from '../types/karaoke';
+
+function isValidSupportItem(item: unknown): item is SupportItem {
+  if (!item || typeof item !== 'object') return false;
+  const candidate = item as Partial<SupportItem>;
+  return (
+    typeof candidate.itemName === 'string' &&
+    candidate.itemName.trim().length > 0 &&
+    typeof candidate.itemLink === 'string' &&
+    /^https?:\/\//i.test(candidate.itemLink)
+  );
+}
+
+function validateRomajiGroups(groups: unknown, wordCount: number, vIdx: number, errors: string[]): void {
+  if (!Array.isArray(groups)) {
+    errors.push(`Verse #${vIdx + 1} romaji must be an array.`);
+    return;
+  }
+  groups.forEach((group: Partial<RomajiWordGroup> | null, gIdx) => {
+    if (!group || typeof group !== 'object' || !Array.isArray(group.pieces) || group.pieces.length === 0) {
+      errors.push(`Verse #${vIdx + 1}, romaji group #${gIdx + 1} must have a non-empty pieces array.`);
+      return;
+    }
+    if (group.gloss !== undefined && typeof group.gloss !== 'string') {
+      errors.push(`Verse #${vIdx + 1}, romaji group #${gIdx + 1} gloss must be a string.`);
+    }
+    for (const piece of group.pieces) {
+      if (!piece || typeof piece !== 'object') {
+        errors.push(`Verse #${vIdx + 1}, romaji group #${gIdx + 1} contains an invalid piece.`);
+        continue;
+      }
+      if (!Number.isInteger(piece.wordIndex) || piece.wordIndex < 0 || piece.wordIndex >= wordCount) {
+        errors.push(`Verse #${vIdx + 1}, romaji group #${gIdx + 1} wordIndex ${piece.wordIndex} is out of bounds.`);
+      }
+      if (typeof piece.romaji !== 'string') {
+        errors.push(`Verse #${vIdx + 1}, romaji group #${gIdx + 1} piece romaji must be a string.`);
+      }
+      if (piece.japanese !== undefined && typeof piece.japanese !== 'string') {
+        errors.push(`Verse #${vIdx + 1}, romaji group #${gIdx + 1} piece japanese must be a string.`);
+      }
+      if (piece.slice !== undefined) {
+        if (
+          !Array.isArray(piece.slice) ||
+          piece.slice.length !== 2 ||
+          typeof piece.slice[0] !== 'number' ||
+          typeof piece.slice[1] !== 'number' ||
+          !Number.isFinite(piece.slice[0]) ||
+          !Number.isFinite(piece.slice[1]) ||
+          piece.slice[0] < 0 ||
+          piece.slice[1] > 1 ||
+          piece.slice[0] >= piece.slice[1]
+        ) {
+          errors.push(`Verse #${vIdx + 1}, romaji group #${gIdx + 1} piece has invalid slice ratios.`);
+        }
+      }
+    }
+  });
+}
 
 /**
- * Validates a SaveLyricsPayload against strict mathematical rules:
- * - Timestamps must be non-negative numbers.
- * - verseEnd >= verseStart.
- * - For each word: end >= start.
- * - Identifiers and filenames must not be empty.
+ * Validates a SaveLyricsPayload against strict structural and timing invariants.
  */
 export function validateSongContract(payload: unknown): { valid: boolean; errors: string[] } {
   const errors: string[] = [];
@@ -17,11 +72,11 @@ export function validateSongContract(payload: unknown): { valid: boolean; errors
 
   const p = payload as Partial<SaveLyricsPayload>;
 
-  if (!p.id || typeof p.id !== 'string' || !/^[a-z0-9\u0080-\uffff_-]+$/i.test(p.id)) {
+  if (!isValidSongId(p.id)) {
     errors.push(`Invalid song ID: "${p.id}". Must be non-empty and URL-safe.`);
   }
 
-  if (!p.videoFile || typeof p.videoFile !== 'string' || !/\.(mp4|webm|mkv)$/i.test(p.videoFile)) {
+  if (!p.videoFile || typeof p.videoFile !== 'string' || !VIDEO_EXTENSION.test(p.videoFile)) {
     errors.push(`Invalid videoFile: "${p.videoFile}". Must end with .mp4, .webm, or .mkv.`);
   }
 
@@ -37,17 +92,35 @@ export function validateSongContract(payload: unknown): { valid: boolean; errors
     errors.push('globalOffset must be a valid number.');
   }
 
+  if (Array.isArray(p.support) && !p.support.every(isValidSupportItem)) {
+    errors.push('support array entries must each have itemName and an http(s) itemLink.');
+  }
+  if (p.supportItems !== undefined && (!Array.isArray(p.supportItems) || !p.supportItems.every(isValidSupportItem))) {
+    errors.push('supportItems must be an array of valid { itemName, itemLink } objects.');
+  }
+
   const knownParts = new Set<string>();
   if (p.parts !== undefined) {
-    if (!Array.isArray(p.parts)) errors.push('parts must be an array.');
-    else for (const part of p.parts) {
-      if (!part || typeof part.id !== 'string' || !part.id.trim() || typeof part.name !== 'string' || !part.name.trim() || typeof part.color !== 'string' || !/^#[0-9a-f]{6}$/i.test(part.color)) {
-        errors.push('Each part needs an id, name and #RRGGBB colour.');
-        continue;
+    if (!Array.isArray(p.parts)) {
+      errors.push('parts must be an array.');
+    } else {
+      for (const part of p.parts) {
+        if (
+          !part ||
+          typeof part.id !== 'string' ||
+          !part.id.trim() ||
+          typeof part.name !== 'string' ||
+          !part.name.trim() ||
+          typeof part.color !== 'string' ||
+          !/^#[0-9a-f]{6}$/i.test(part.color)
+        ) {
+          errors.push('Each part needs an id, name and #RRGGBB colour.');
+          continue;
+        }
+        const key = partKey(part.id);
+        if (knownParts.has(key)) errors.push(`Duplicate part: ${part.id}`);
+        knownParts.add(key);
       }
-      const key = partKey(part.id);
-      if (knownParts.has(key)) errors.push(`Duplicate part: ${part.id}`);
-      knownParts.add(key);
     }
   }
 
@@ -55,12 +128,24 @@ export function validateSongContract(payload: unknown): { valid: boolean; errors
     errors.push('lyricsData must be an array of verses.');
   } else {
     p.lyricsData.forEach((verse, vIdx) => {
-      if (!verse || typeof verse !== 'object') { errors.push(`Verse #${vIdx + 1} must be an object.`); return; }
-      if (verse.speaker !== undefined && typeof verse.speaker !== 'string') errors.push(`Verse #${vIdx + 1} has an invalid speaker.`);
-      const validSpeakers = verse.speakers === undefined || (Array.isArray(verse.speakers) && verse.speakers.every(id => typeof id === 'string' && id.trim()));
+      if (!verse || typeof verse !== 'object') {
+        errors.push(`Verse #${vIdx + 1} must be an object.`);
+        return;
+      }
+      if (verse.speaker !== undefined && typeof verse.speaker !== 'string') {
+        errors.push(`Verse #${vIdx + 1} has an invalid speaker.`);
+      }
+      if (verse.translation !== undefined && typeof verse.translation !== 'string') {
+        errors.push(`Verse #${vIdx + 1} translation must be a string.`);
+      }
+      const validSpeakers =
+        verse.speakers === undefined ||
+        (Array.isArray(verse.speakers) && verse.speakers.every(id => typeof id === 'string' && id.trim()));
       if (!validSpeakers) errors.push(`Verse #${vIdx + 1} has invalid shared parts.`);
       if (Array.isArray(p.parts) && validSpeakers && (verse.speaker === undefined || typeof verse.speaker === 'string')) {
-        for (const id of partIds(verse)) if (!knownParts.has(id)) errors.push(`Verse #${vIdx + 1} references unknown part: ${id}`);
+        for (const id of partIds(verse)) {
+          if (!knownParts.has(id)) errors.push(`Verse #${vIdx + 1} references unknown part: ${id}`);
+        }
       }
       if (typeof verse.verseStart !== 'number' || !Number.isFinite(verse.verseStart) || verse.verseStart < 0) {
         errors.push(`Verse #${vIdx + 1} has invalid verseStart: ${verse.verseStart}`);
@@ -72,9 +157,13 @@ export function validateSongContract(payload: unknown): { valid: boolean; errors
         errors.push(`Verse #${vIdx + 1} words must be an array.`);
       } else {
         verse.words.forEach((w, wIdx) => {
-          if (!w || typeof w !== 'object') { errors.push(`Verse #${vIdx + 1} contains an invalid word.`); return; }
+          if (!w || typeof w !== 'object') {
+            errors.push(`Verse #${vIdx + 1} contains an invalid word.`);
+            return;
+          }
           if (w.timed !== undefined && typeof w.timed !== 'boolean') errors.push('timed must be a boolean.');
           if (w.endLocked !== undefined && typeof w.endLocked !== 'boolean') errors.push('endLocked must be a boolean.');
+          if (w.furigana !== undefined && typeof w.furigana !== 'string') errors.push('furigana must be a string.');
           if (typeof w.word !== 'string') {
             errors.push(`Verse #${vIdx + 1}, Word #${wIdx + 1} word must be a string.`);
           }
@@ -85,18 +174,18 @@ export function validateSongContract(payload: unknown): { valid: boolean; errors
             errors.push(`Verse #${vIdx + 1}, Word "${w.word}" has invalid end time: ${w.end} (start: ${w.start})`);
           }
         });
+        if (verse.romaji !== undefined) {
+          validateRomajiGroups(verse.romaji, verse.words.length, vIdx, errors);
+        }
       }
     });
   }
 
-  return {
-    valid: errors.length === 0,
-    errors
-  };
+  return { valid: errors.length === 0, errors };
 }
 
 /**
- * Auto-heals unclosed word endpoints and verse boundaries before contract validation.
+ * In-place timing healer for workstation buffers and contract normalization.
  */
 export function autoHealTimings(verses: Verse[]): Verse[] {
   verses.forEach((verse, vIdx) => {
@@ -104,14 +193,16 @@ export function autoHealTimings(verses: Verse[]): Verse[] {
     let innerCount = 0;
     for (let j = 0; j < verse.words.length - 1; j++) {
       const d = verse.words[j].end - verse.words[j].start;
-      if (d > 0.05 && d < 4.0) { innerDurSum += d; innerCount++; }
+      if (d > 0.05 && d < 4.0) {
+        innerDurSum += d;
+        innerCount++;
+      }
     }
-    const avgDur = innerCount > 0 ? (innerDurSum / innerCount) : 0.4;
+    const avgDur = innerCount > 0 ? innerDurSum / innerCount : 0.4;
 
     const currentParts = partIds(verse);
     const isEnsemble = currentParts.length > 0;
 
-    // Look ahead to the start of the next timed verse to prevent overhang into subsequent lines
     let nextVerseStart = 0;
     for (let k = vIdx + 1; k < verses.length; k++) {
       if (isEnsemble) {
@@ -144,7 +235,6 @@ export function autoHealTimings(verses: Verse[]): Verse[] {
             w.end = parseFloat((w.start + naturalHold).toFixed(3));
           }
         } else if (!w.endLocked && nextVerseStart > w.start && w.end > nextVerseStart) {
-          // Clamp unlocked overhang when the next line begins sooner
           w.end = nextVerseStart;
         }
 
@@ -162,4 +252,16 @@ export function autoHealTimings(verses: Verse[]): Verse[] {
   });
 
   return verses;
+}
+
+/**
+ * Pure, non-mutating variant of `autoHealTimings` used by read-only playback
+ * renderers so caller-owned `lyricsData` arrays are never mutated in place.
+ */
+export function healTimings(verses: readonly Verse[]): Verse[] {
+  const cloned: Verse[] = verses.map(verse => ({
+    ...verse,
+    words: verse.words.map((word): Word => ({ ...word }))
+  }));
+  return autoHealTimings(cloned);
 }

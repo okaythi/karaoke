@@ -4,8 +4,9 @@
   "title": "もんだいガール",
   "artist": "きゃりーぱみゅぱみゅ",
   "globalOffset": 0,
-  "hasTranslation": false,
   "isDialect": false,
+  "hasTranslation": false,
+  "shareCode": "wC4YMJ",
   "lyricsData": [
     {
       "verseStart": 12.846,
@@ -2125,6 +2126,5 @@
         }
       ]
     }
-  ],
-  "shareCode": "wC4YMJ"
+  ]
 }

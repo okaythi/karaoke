@@ -3,11 +3,13 @@
   "videoFile": "INORI.mp4",
   "title": "INORI",
   "artist": "Creepy Corpse Corp",
-  "itunesArtist": "Creepy Corpse Corp",
-  "itunesTrack": "INORI",
   "globalOffset": 0,
   "isDialect": false,
   "hasTranslation": false,
+  "language": "ja",
+  "itunesArtist": "Creepy Corpse Corp",
+  "itunesTrack": "INORI",
+  "shareCode": "zyah72",
   "lyricsData": [
     {
       "verseStart": 1.921,
@@ -2557,6 +2559,5 @@
         }
       ]
     }
-  ],
-  "shareCode": "zyah72"
+  ]
 }

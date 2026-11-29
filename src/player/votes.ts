@@ -1,17 +1,22 @@
 import { fetchVotes, sendVote, type VoteAction, type VoteState } from './api';
-import { byId } from './dom';
+import { byId, type TheaterDeckDom } from './dom';
 import type { Identity } from './identity';
+import { detectMusicVisitor, type TheaterStore } from './store';
 
 export interface Votes {
-  /** Shows the totals, and this listener's own vote, for a song. */
+  /** Resets immediately and loads the totals + listener vote for `videoKey`. */
   show(videoKey: string): void;
+  destroy(): void;
 }
 
-export function createVotes(identity: Identity): Votes {
-  const likeButton = byId<HTMLButtonElement>('deck-like-btn');
-  const dislikeButton = byId<HTMLButtonElement>('deck-dislike-btn');
-  const likeCount = byId('deck-like-count');
-  const dislikeCount = byId('deck-dislike-count');
+export function createVotes(
+  identity: Identity,
+  options?: { store?: TheaterStore; deck?: Pick<TheaterDeckDom, 'likeButton' | 'dislikeButton' | 'likeCount' | 'dislikeCount'> }
+): Votes {
+  const likeButton = options?.deck?.likeButton ?? byId<HTMLButtonElement>('deck-like-btn');
+  const dislikeButton = options?.deck?.dislikeButton ?? byId<HTMLButtonElement>('deck-dislike-btn');
+  const likeCount = options?.deck?.likeCount ?? byId('deck-like-count');
+  const dislikeCount = options?.deck?.dislikeCount ?? byId('deck-dislike-count');
 
   let videoKey: string | null = null;
   let vote: VoteAction | null = null;
@@ -29,25 +34,30 @@ export function createVotes(identity: Identity): Votes {
     showVote();
   };
 
-  // Answers for a song the listener has already skipped past must not overwrite the current one.
   const refresh = async (key: string, krId: string | null) => {
     const state = await fetchVotes(key, krId);
     if (state && videoKey === key) apply(state);
   };
 
   const show = (key: string) => {
-    videoKey = key;
+    if (videoKey !== key) {
+      videoKey = key;
+      apply({ liked: false, disliked: false, totalLikes: 0, totalDislikes: 0 });
+    }
     const krId = identity.known();
     void refresh(key, krId);
-    // The totals do not wait for the listener's ID; their own vote follows once it is known.
-    if (!krId) void identity.eventually().then(id => { if (id && videoKey === key) void refresh(key, id); });
+    if (!krId) {
+      void identity.eventually().then(id => {
+        if (id && videoKey === key) void refresh(key, id);
+      });
+    }
   };
 
   const cast = async (action: VoteAction) => {
-    if (document.documentElement.classList.contains('music-visitor') || !videoKey || sending) return;
+    const isMusicVisitor = options?.store ? options.store.getState().isMusicVisitor : detectMusicVisitor();
+    if (isMusicVisitor || !videoKey || sending) return;
     const key = videoKey;
     const previous = vote;
-    // Shown at once, and put back if the server does not accept it.
     vote = vote === action ? null : action;
     showVote();
     sending = true;
@@ -64,8 +74,16 @@ export function createVotes(identity: Identity): Votes {
     }
   };
 
-  likeButton.addEventListener('click', () => void cast('like'));
-  dislikeButton.addEventListener('click', () => void cast('dislike'));
+  const onLike = () => void cast('like');
+  const onDislike = () => void cast('dislike');
+  likeButton.addEventListener('click', onLike);
+  dislikeButton.addEventListener('click', onDislike);
 
-  return { show };
+  return {
+    show,
+    destroy() {
+      likeButton.removeEventListener('click', onLike);
+      dislikeButton.removeEventListener('click', onDislike);
+    }
+  };
 }

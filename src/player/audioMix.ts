@@ -1,10 +1,12 @@
-import { byId } from './dom';
+import { followPlayback } from '../playback/frames';
+import { byId, type TheaterDeckDom } from './dom';
 
 export interface AudioMix {
   /** The instrumental stem for the new song, or none. Vocals come back on. */
   setStem(url: string | null): void;
   toggleMute(): void;
   toggleVocals(): void;
+  destroy(): void;
 }
 
 export type StemSyncAction =
@@ -12,13 +14,11 @@ export type StemSyncAction =
   | { readonly kind: 'nudge'; readonly rate: number }
   | { readonly kind: 'seek'; readonly time: number; readonly rate: number };
 
-/** Below this drift, in seconds, the stem plays at the video's exact rate. */
 const SOFT_DRIFT_MIN = 0.015;
-/** Above this drift, in seconds, the stem seeks directly rather than nudging rate. */
 const HARD_DRIFT_MAX = 0.16;
-/** Maximum proportional rate adjustment applied during a soft nudge. */
 const MAX_RATE_NUDGE = 0.025;
 const PILL_FADE_MS = 150;
+const SYNC_INTERVAL_MS = 120;
 
 /**
  * Pure drift resolver: small phase errors nudge playbackRate smoothly so the
@@ -38,21 +38,38 @@ export function resolveStemSync(videoTime: number, stemTime: number, baseRate = 
   return { kind: 'nudge', rate: Number((safeRate * (1 + factor)).toFixed(4)) };
 }
 
+export interface AudioMixDom {
+  deck?: Pick<TheaterDeckDom, 'volumeSlider' | 'muteButton' | 'voiceButton'>;
+  voicePill?: HTMLElement;
+}
+
 /**
  * Volume, mute and the vocal toggle. With vocals removed the video is muted
- * and an instrumental stem plays in step with it; whichever of the two is
- * audible follows the volume slider and the mute button.
+ * and an instrumental stem plays in step with it.
  */
-export function createAudioMix(video: HTMLVideoElement): AudioMix {
-  const slider = byId<HTMLInputElement>('deck-volume-slider');
-  const muteButton = byId<HTMLButtonElement>('deck-vol-btn');
-  const voiceButton = byId<HTMLButtonElement>('deck-voice-btn');
-  const pill = byId('voice-pointer-pill');
+export function createAudioMix(video: HTMLVideoElement, dom?: AudioMixDom): AudioMix {
+  const slider = dom?.deck?.volumeSlider ?? byId<HTMLInputElement>('deck-volume-slider');
+  const muteButton = dom?.deck?.muteButton ?? byId<HTMLButtonElement>('deck-vol-btn');
+  const voiceButton = dom?.deck?.voiceButton ?? byId<HTMLButtonElement>('deck-voice-btn');
+  const pill = dom?.voicePill ?? byId('voice-pointer-pill');
 
   let volume = parseFloat(slider.value);
   let silent = false;
   let stem: HTMLAudioElement | null = null;
+  let stemStartPending = false;
   let vocalsRemoved = false;
+  let pillHideTimer: ReturnType<typeof setTimeout> | undefined;
+  let pillShowFrame = 0;
+  let lastSyncCheck = 0;
+
+  const disposeStem = () => {
+    if (!stem) return;
+    stem.pause();
+    stem.removeAttribute('src');
+    stem.load();
+    stem = null;
+    stemStartPending = false;
+  };
 
   const apply = () => {
     if (!silent) {
@@ -73,25 +90,51 @@ export function createAudioMix(video: HTMLVideoElement): AudioMix {
     voiceButton.setAttribute('aria-pressed', String(vocalsRemoved));
     pill.textContent = pillText();
     if (!stem) {
+      clearTimeout(pillHideTimer);
+      cancelAnimationFrame(pillShowFrame);
       pill.classList.remove('visible');
       pill.hidden = true;
     }
   };
 
-  const playStem = () => {
-    if (!stem) return;
+  const syncAndPlayStem = () => {
+    if (!stem || !vocalsRemoved || video.paused) return;
     if (stem.preload !== 'auto') stem.preload = 'auto';
-    stem.playbackRate = video.playbackRate || 1;
-    stem.currentTime = video.currentTime;
-    stem.play().catch(error => console.warn('Stem playback was prevented:', error));
+
+    const startAligned = () => {
+      if (!stem || !vocalsRemoved || video.paused) return;
+      stemStartPending = false;
+      stem.playbackRate = video.playbackRate || 1;
+      stem.currentTime = video.currentTime;
+      if (stem.paused) {
+        stem.play().catch(error => console.warn('Stem playback was prevented:', error));
+      }
+    };
+
+    if (stem.readyState >= 2) {
+      startAligned();
+      return;
+    }
+    if (stemStartPending) return;
+    stemStartPending = true;
+    const activeStem = stem;
+    activeStem.addEventListener(
+      'loadeddata',
+      () => {
+        if (stem === activeStem) startAligned();
+      },
+      { once: true }
+    );
+    activeStem.load();
   };
 
-  slider.addEventListener('input', () => {
+  const onSliderInput = () => {
     const level = parseFloat(slider.value);
     silent = level === 0;
     if (!silent) volume = level;
     apply();
-  });
+  };
+  slider.addEventListener('input', onSliderInput);
 
   const toggleMute = () => {
     silent = !silent;
@@ -104,10 +147,11 @@ export function createAudioMix(video: HTMLVideoElement): AudioMix {
     vocalsRemoved = !vocalsRemoved;
     apply();
     if (!vocalsRemoved) {
+      stemStartPending = false;
       stem.pause();
       stem.playbackRate = video.playbackRate || 1;
     } else if (!video.paused) {
-      playStem();
+      syncAndPlayStem();
     } else if (stem.preload !== 'auto') {
       stem.preload = 'auto';
     }
@@ -115,45 +159,60 @@ export function createAudioMix(video: HTMLVideoElement): AudioMix {
   };
   voiceButton.addEventListener('click', toggleVocals);
 
-  // The tip follows the pointer rather than sitting on the button.
   const movePill = (event: MouseEvent) => {
     pill.style.left = `${event.clientX}px`;
     pill.style.top = `${event.clientY}px`;
   };
-  voiceButton.addEventListener('mouseenter', event => {
+  const onVoiceEnter = (event: MouseEvent) => {
+    clearTimeout(pillHideTimer);
+    cancelAnimationFrame(pillShowFrame);
     pill.textContent = pillText();
     pill.hidden = false;
     movePill(event);
-    requestAnimationFrame(() => pill.classList.add('visible'));
-  });
-  voiceButton.addEventListener('mousemove', movePill);
-  voiceButton.addEventListener('mouseleave', () => {
+    pillShowFrame = requestAnimationFrame(() => pill.classList.add('visible'));
+  };
+  const onVoiceLeave = () => {
+    cancelAnimationFrame(pillShowFrame);
     pill.classList.remove('visible');
-    setTimeout(() => {
+    clearTimeout(pillHideTimer);
+    pillHideTimer = setTimeout(() => {
       if (!pill.classList.contains('visible')) pill.hidden = true;
     }, PILL_FADE_MS);
-  });
+  };
 
-  video.addEventListener('play', () => {
-    if (vocalsRemoved) playStem();
-  });
-  video.addEventListener('playing', () => {
-    if (vocalsRemoved) playStem();
-  });
-  for (const type of ['pause', 'waiting', 'stalled', 'ended', 'error'] as const) {
-    video.addEventListener(type, () => stem?.pause());
-  }
-  video.addEventListener('ratechange', () => {
+  voiceButton.addEventListener('mouseenter', onVoiceEnter);
+  voiceButton.addEventListener('mousemove', movePill);
+  voiceButton.addEventListener('mouseleave', onVoiceLeave);
+
+  const onVideoPlaying = () => {
+    if (vocalsRemoved) syncAndPlayStem();
+  };
+  const onVideoStop = () => {
+    stemStartPending = false;
+    stem?.pause();
+  };
+  const onRateChange = () => {
     if (stem) stem.playbackRate = video.playbackRate || 1;
-  });
-  video.addEventListener('seeking', () => {
-    if (vocalsRemoved && stem) {
+  };
+  const onSeeking = () => {
+    if (vocalsRemoved && stem && stem.readyState >= 1) {
       stem.playbackRate = video.playbackRate || 1;
       stem.currentTime = video.currentTime;
     }
-  });
-  video.addEventListener('timeupdate', () => {
-    if (!vocalsRemoved || !stem || video.paused || !video.duration) return;
+  };
+
+  video.addEventListener('playing', onVideoPlaying);
+  for (const type of ['pause', 'waiting', 'stalled', 'ended', 'error'] as const) {
+    video.addEventListener(type, onVideoStop);
+  }
+  video.addEventListener('ratechange', onRateChange);
+  video.addEventListener('seeking', onSeeking);
+
+  const syncFrames = followPlayback(video, () => {
+    if (!vocalsRemoved || !stem || stemStartPending || video.paused || !video.duration || stem.readyState < 2) return;
+    const now = performance.now();
+    if (now - lastSyncCheck < SYNC_INTERVAL_MS) return;
+    lastSyncCheck = now;
     const action = resolveStemSync(video.currentTime, stem.currentTime, video.playbackRate || 1);
     if (action.kind === 'seek') stem.currentTime = action.time;
     if (stem.playbackRate !== action.rate) stem.playbackRate = action.rate;
@@ -165,18 +224,32 @@ export function createAudioMix(video: HTMLVideoElement): AudioMix {
 
   return {
     setStem(url) {
-      if (stem) {
-        stem.pause();
-        stem.src = '';
-      }
+      disposeStem();
       stem = url ? new Audio(url) : null;
-      // Only fetch header metadata up front; full audio buffers when vocals are toggled off.
       if (stem) stem.preload = 'metadata';
       vocalsRemoved = false;
       apply();
       showVoiceButton();
     },
     toggleMute,
-    toggleVocals
+    toggleVocals,
+    destroy() {
+      syncFrames.stop();
+      clearTimeout(pillHideTimer);
+      cancelAnimationFrame(pillShowFrame);
+      disposeStem();
+      slider.removeEventListener('input', onSliderInput);
+      muteButton.removeEventListener('click', toggleMute);
+      voiceButton.removeEventListener('click', toggleVocals);
+      voiceButton.removeEventListener('mouseenter', onVoiceEnter);
+      voiceButton.removeEventListener('mousemove', movePill);
+      voiceButton.removeEventListener('mouseleave', onVoiceLeave);
+      video.removeEventListener('playing', onVideoPlaying);
+      for (const type of ['pause', 'waiting', 'stalled', 'ended', 'error'] as const) {
+        video.removeEventListener(type, onVideoStop);
+      }
+      video.removeEventListener('ratechange', onRateChange);
+      video.removeEventListener('seeking', onSeeking);
+    }
   };
 }

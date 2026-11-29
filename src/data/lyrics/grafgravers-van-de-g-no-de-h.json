@@ -6,6 +6,14 @@
   "globalOffset": 0,
   "isDialect": false,
   "hasTranslation": false,
+  "support": true,
+  "supportItems": [
+    {
+      "itemName": "Phatmark Collective",
+      "itemLink": "https://phatmarkcollective.bandcamp.com/"
+    }
+  ],
+  "shareCode": "VOGuGF",
   "lyricsData": [
     {
       "verseStart": 11.573,
@@ -2905,14 +2913,6 @@
           "end": 167.185
         }
       ]
-    }
-  ],
-  "shareCode": "VOGuGF",
-  "support": true,
-  "supportItems": [
-    {
-      "itemName": "Phatmark Collective",
-      "itemLink": "https://phatmarkcollective.bandcamp.com/"
     }
   ]
 }

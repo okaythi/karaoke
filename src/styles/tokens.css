@@ -1,0 +1,41 @@
+:root {
+  --bg-main: #131211;
+  --bg-surface: #1d1b16;
+  --bg-surface-elevated: #24211b;
+  --bg-surface-hover: #2a2721;
+  --border-subtle: #26221c;
+  --border-strong: #2f2a25;
+
+  --text-main: #ece6d9;
+  --text-muted: #8c867a;
+  --text-dim: #625b4f;
+
+  --theater-bg: #131211;
+  --theater-sidebar-bg: #1d1b16;
+  --theater-surface: #24211b;
+  --theater-surface-hover: #2a2721;
+  --theater-border: #2f2a25;
+  --theater-border-hover: #3d362f;
+
+  --theater-text: #ece6d9;
+  --theater-text-muted: #8c867a;
+  --theater-text-dim: #625b4f;
+
+  --accent-brass: #deb668;
+  --accent-brass-hover: #e5c27b;
+  --accent-brass-dim: rgba(222, 182, 104, 0.12);
+
+  --accent-primary: #deb668;
+  --accent-primary-hover: #e5c27b;
+  --accent-primary-dim: rgba(222, 182, 104, 0.15);
+  --accent-primary-glow: transparent;
+
+  --accent-green: #48a974;
+  --accent-cyan: #deb668;
+  --accent-amber: #deb668;
+  --accent-red: #c9544d;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-lyrics: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
+}

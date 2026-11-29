@@ -23,7 +23,7 @@ function collectNavigator(): string {
     n.deviceMemory ?? '',
     n.maxTouchPoints,
     n.languages?.join(',') ?? '',
-    n.platform,
+    String(Reflect.get(n, 'platform') ?? ''),
     n.cookieEnabled,
     n.pdfViewerEnabled ?? '',
     String(!!n.webdriver),

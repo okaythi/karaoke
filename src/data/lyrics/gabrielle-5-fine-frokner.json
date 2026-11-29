@@ -6,6 +6,8 @@
   "globalOffset": 0,
   "isDialect": false,
   "hasTranslation": false,
+  "itunesCountry": "no",
+  "shareCode": "tw0aCO",
   "lyricsData": [
     {
       "verseStart": 11.663,
@@ -2350,6 +2352,5 @@
         }
       ]
     }
-  ],
-  "shareCode": "tw0aCO"
+  ]
 }

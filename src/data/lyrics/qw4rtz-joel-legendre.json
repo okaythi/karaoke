@@ -3,11 +3,12 @@
   "videoFile": "Joël Legendre à Soirée Canadienne.mp4",
   "title": "M'en Revenant de Sainte-Hélène",
   "artist": "QW4RTZ - Joël Legendre",
-  "itunesArtist": "QW4RTZ",
-  "itunesTrack": "M'en Revenant de Sainte-Hélène",
   "globalOffset": 0,
   "isDialect": false,
   "hasTranslation": false,
+  "itunesArtist": "QW4RTZ",
+  "itunesTrack": "M'en Revenant de Sainte-Hélène",
+  "shareCode": "UMy8UY",
   "lyricsData": [
     {
       "verseStart": 0.106,
@@ -119,7 +120,7 @@
           "end": 5.411
         }
       ],
-      "speaker": "<i>Louis:</i>"
+      "speaker": "Louis"
     },
     {
       "verseStart": 5.411,
@@ -131,7 +132,7 @@
           "end": 6.146
         }
       ],
-      "speaker": "<i>Joël:</i>"
+      "speaker": "Joël"
     },
     {
       "verseStart": 6.146,
@@ -308,7 +309,7 @@
           "end": 16.325
         }
       ],
-      "speaker": "<i>Louis:</i>"
+      "speaker": "Louis"
     },
     {
       "verseStart": 16.325,
@@ -340,7 +341,7 @@
           "end": 17.118
         }
       ],
-      "speaker": "<i>Joël:</i>"
+      "speaker": "Joël"
     },
     {
       "verseStart": 17.021,
@@ -437,7 +438,7 @@
           "end": 22.538
         }
       ],
-      "speaker": "<i>Louis:</i>"
+      "speaker": "Louis"
     },
     {
       "verseStart": 22.538,
@@ -2457,6 +2458,5 @@
         }
       ]
     }
-  ],
-  "shareCode": "UMy8UY"
+  ]
 }
