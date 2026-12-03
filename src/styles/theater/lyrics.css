@@ -1,11 +1,11 @@
 /* Synchronized Lyrics Stage, Word Wipe, Ruby Furigana, Romaji, and Word Gloss */
 .lyrics-stage-container {
   flex-shrink: 0;
-  height: 144px;
-  min-height: 144px;
-  max-height: 144px;
+  height: 154px;
+  min-height: 154px;
+  max-height: 154px;
   width: 100%;
-  max-width: min(720px, 92vw);
+  max-width: min(880px, 94vw);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -24,29 +24,29 @@
 }
 
 .lyrics-stage-container.lyrics-japanese:not(.ensemble-lyrics) {
-  max-width: min(820px, 94vw);
-  height: 156px;
-  min-height: 156px;
-  max-height: 156px;
+  max-width: min(960px, 95vw);
+  height: 168px;
+  min-height: 168px;
+  max-height: 168px;
 }
 
 .lyrics-stage-container.lyrics-romaji-mode {
-  max-width: min(860px, 94vw);
+  max-width: min(960px, 95vw);
   gap: 8px;
 }
 
 .lyrics-stage-container.lyrics-gloss-mode {
-  max-width: min(920px, 95vw);
-  height: 164px;
-  min-height: 164px;
-  max-height: 164px;
+  max-width: min(980px, 96vw);
+  height: 174px;
+  min-height: 174px;
+  max-height: 174px;
   gap: 8px;
 }
 
 .lyrics-stage-container.lyrics-japanese.lyrics-gloss-mode:not(.ensemble-lyrics) {
-  height: 174px;
-  min-height: 174px;
-  max-height: 174px;
+  height: 184px;
+  min-height: 184px;
+  max-height: 184px;
 }
 
 .stage-middle .lyrics-stage-container.lyrics-single-line {
@@ -88,8 +88,8 @@
 }
 
 .k-line.k-line-has-ruby {
-  padding-top: 14px;
-  row-gap: 12px;
+  padding-top: 0.72em;
+  row-gap: 0.65em;
 }
 
 .k-line-top,
@@ -101,14 +101,14 @@
 }
 
 .k-line-idle {
-  font-size: clamp(13px, 1.3vw, 15px);
+  font-size: clamp(15px, 1.5vw, 17.5px);
   font-weight: 500;
   color: var(--theater-text-dim);
   opacity: 0.5;
 }
 
 .k-line-active {
-  font-size: clamp(18px, 2vw, 22px);
+  font-size: clamp(21px, 2.3vw, 26px);
   font-weight: 700;
   color: #9a9183;
   opacity: 1;
@@ -119,40 +119,40 @@
 }
 
 .k-line-active.k-line-dense {
-  font-size: clamp(16px, 1.7vw, 18.5px);
+  font-size: clamp(18px, 1.9vw, 21.5px);
   row-gap: 3px;
 }
 
 .k-line-idle.k-line-dense {
-  font-size: clamp(12px, 1.2vw, 13.5px);
+  font-size: clamp(13.5px, 1.35vw, 15.5px);
   row-gap: 2px;
 }
 
 /* DAM/JOYSOUND Peripheral Look-Ahead Legibility for Japanese Kanji & Furigana */
 .lyrics-japanese .k-line-active {
-  font-size: clamp(19px, 2.05vw, 22.5px);
+  font-size: clamp(23px, 2.5vw, 28px);
   color: #bcb3a3;
   opacity: 1;
 }
 
 .lyrics-japanese .k-line-idle {
-  font-size: clamp(16px, 1.65vw, 18.5px);
+  font-size: clamp(19px, 2vw, 22.5px);
   font-weight: 600;
   color: #9e9586;
   opacity: 0.92;
 }
 
 .lyrics-japanese .k-line-active.k-line-dense {
-  font-size: clamp(16.5px, 1.75vw, 19px);
+  font-size: clamp(19.5px, 2.1vw, 23.5px);
 }
 
 .lyrics-japanese .k-line-idle.k-line-dense {
-  font-size: clamp(14.5px, 1.45vw, 16.5px);
+  font-size: clamp(16.5px, 1.75vw, 19.5px);
   row-gap: 4px;
 }
 
 .lyrics-japanese .k-line-idle.k-line-has-ruby {
-  row-gap: 13px;
+  row-gap: 0.68em;
 }
 
 .k-verse-break {
@@ -351,8 +351,8 @@
 
 .k-line.k-line-gloss.k-line-has-ruby,
 .ensemble-line.k-line-gloss.k-line-has-ruby {
-  padding-top: 14px;
-  row-gap: 12px;
+  padding-top: 0.72em;
+  row-gap: 0.65em;
 }
 
 .gloss-word {

@@ -44,25 +44,25 @@
   .lyrics-stage-container,
   .lyrics-stage-container.lyrics-japanese:not(.ensemble-lyrics) {
     height: auto;
-    min-height: 88px;
-    max-height: 146px;
+    min-height: 92px;
+    max-height: 158px;
     padding: 4px 8px;
   }
 
   .k-line-active {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .k-line-idle {
-    font-size: 13px;
+    font-size: 14.5px;
   }
 
   .lyrics-japanese .k-line-active {
-    font-size: 19px;
+    font-size: 21px;
   }
 
   .lyrics-japanese .k-line-idle {
-    font-size: 15.5px;
+    font-size: 17px;
   }
 
   .transport-deck-theater {
