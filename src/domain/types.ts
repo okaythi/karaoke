@@ -7,6 +7,8 @@ export interface Word {
   /** The editor must preserve an explicitly recorded end when estimating timings. */
   endLocked?: boolean;
   furigana?: string;
+  /** Explicit phrase-break space rendered after this token without widening its wipe or shifting furigana. */
+  spaceAfter?: boolean;
 }
 
 export interface RomajiPiece {

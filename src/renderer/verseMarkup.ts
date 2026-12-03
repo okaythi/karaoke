@@ -169,7 +169,9 @@ export function buildVerseHtml(verse: Verse, { singleLine, romajiMode, glossMode
   const renderWordSpan = (wordIndex: number) => {
     const word = verse.words[wordIndex];
     const hasBreak = !singleLine && /\r?\n/.test(word.word);
-    const text = lyricHtml(word.word.replace(/\r?\n/g, singleLine ? ' ' : ''));
+    const hasSpace = !hasBreak && Boolean(word.spaceAfter) && wordIndex < verse.words.length - 1;
+    const rawText = hasSpace ? word.word.replace(/ +$/, '') : word.word;
+    const text = lyricHtml(rawText.replace(/\r?\n/g, singleLine ? ' ' : ''));
     const display = word.furigana
       ? `<span class="yomitan-ruby" data-furi="${escapeHtml(word.furigana)}"><span class="ruby-base">${text}</span></span>`
       : text;
@@ -180,14 +182,16 @@ export function buildVerseHtml(verse: Verse, { singleLine, romajiMode, glossMode
       ? ` data-gloss="${escapeHtml(glossInfo.gloss)}" data-gloss-group="${glossInfo.group}"`
       : '';
     const span = `<span class="${classes}"${startAttr}${glossAttrs}><span class="word-base">${display}</span><span class="word-highlight" aria-hidden="true">${display}</span></span>`;
-    return { span, hasBreak };
+    return { span, hasBreak, hasSpace };
   };
 
   if (!showGloss) {
     const words = verse.words
       .map((_, wordIndex) => {
-        const { span, hasBreak } = renderWordSpan(wordIndex);
-        return hasBreak ? `${span}<span class="k-verse-break" aria-hidden="true"></span>` : span;
+        const { span, hasBreak, hasSpace } = renderWordSpan(wordIndex);
+        if (hasBreak) return `${span}<span class="k-verse-break" aria-hidden="true"></span>`;
+        if (hasSpace) return `${span}<span class="k-word-space"> </span>`;
+        return span;
       })
       .join('');
     return verse.translation ? `${words}<span class="k-line-translation">${lyricHtml(verse.translation)}</span>` : words;
@@ -200,29 +204,39 @@ export function buildVerseHtml(verse: Verse, { singleLine, romajiMode, glossMode
     const cluster = clusters.get(i);
     const spans: string[] = [];
     let endedWithBreak = false;
+    let endedWithSpace = false;
     if (cluster) {
       while (i < verse.words.length && clusters.get(i)?.id === cluster.id) {
-        const { span, hasBreak } = renderWordSpan(i);
+        const { span, hasBreak, hasSpace } = renderWordSpan(i);
         spans.push(span);
         i++;
         if (hasBreak) {
           endedWithBreak = true;
           break;
         }
+        if (hasSpace) {
+          if (i < verse.words.length && clusters.get(i)?.id === cluster.id) {
+            spans.push('<span class="k-word-space"> </span>');
+          } else {
+            endedWithSpace = true;
+          }
+        }
       }
       parts.push(
         `<span class="gloss-word has-gloss"><span class="gloss-base-row">${spans.join('')}</span><span class="word-gloss">${escapeHtml(cluster.gloss)}</span></span>`
       );
     } else {
-      const { span, hasBreak } = renderWordSpan(i);
+      const { span, hasBreak, hasSpace } = renderWordSpan(i);
       spans.push(span);
       i++;
       endedWithBreak = hasBreak;
+      endedWithSpace = hasSpace;
       parts.push(
         `<span class="gloss-word"><span class="gloss-base-row">${spans.join('')}</span><span class="word-gloss word-gloss-empty" aria-hidden="true"></span></span>`
       );
     }
     if (endedWithBreak) parts.push('<span class="k-verse-break" aria-hidden="true"></span>');
+    else if (endedWithSpace) parts.push('<span class="k-word-space"> </span>');
   }
 
   const words = parts.join('');
@@ -266,7 +280,10 @@ export function populateVerseElement(
 
   const wrappers = Array.from(element.querySelectorAll<HTMLElement>('.word-wrapper'));
   if (applyDensity) {
-    const chars = verse.words.reduce((sum, word) => sum + word.word.length, 0);
+    const chars = verse.words.reduce(
+      (sum, word, idx) => sum + word.word.length + (word.spaceAfter && idx < verse.words.length - 1 ? 1 : 0),
+      0
+    );
     element.classList.toggle('k-line-dense', chars > DENSE_VERSE_CHARS);
   }
   element.classList.remove('k-line-romaji');

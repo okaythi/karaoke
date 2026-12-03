@@ -78,6 +78,9 @@ export function initPlayer(els: StudioElements) {
       bottomLineElement: els.activeHudTranslation,
       lyricsData: state.localLyrics,
       parts: state.parts.length ? state.parts : undefined,
+      language:
+        state.activeSong?.language ??
+        (state.activeSong?.itunesCountry?.toLowerCase() === 'jp' ? 'ja' : undefined),
       globalOffset: state.globalOffset,
       clock
     });

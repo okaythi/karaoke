@@ -10,6 +10,7 @@ export interface RenderEngineOptions {
   bottomLineElement: HTMLElement;
   lyricsData?: Verse[];
   parts?: LyricPart[];
+  language?: string;
   globalOffset?: number;
   /** Optional shared playback clock; when omitted, the renderer manages its own frame loop. */
   clock?: PlaybackClock;

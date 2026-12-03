@@ -29,41 +29,57 @@ export function applyLegacyOverlaySpeakers(file: SongLyricFile, songId: string):
  * any live word timestamps.
  */
 export function mergeBundledRomaji(live: SongLyricFile, bundled: SongLyricFile | null): SongLyricFile {
-  if (!bundled?.lyricsData?.some(verse => verse.romaji?.length)) return live;
+  const hasBundledAnnotations = Boolean(
+    bundled?.lyricsData?.some(verse => verse.romaji?.length || verse.words.some(w => Boolean(w.spaceAfter)))
+  );
+  if (!bundled || !hasBundledAnnotations) return live;
   let anyRomaji = Boolean(live.hasRomaji);
   let anyGloss = Boolean(live.hasGloss);
+  let anySpaceMerged = false;
   const lyricsData = live.lyricsData.map((verse, index) => {
     const match = bundled.lyricsData[index];
-    const wordsMatch = Boolean(
-      match?.romaji?.length &&
+    const sameWords = Boolean(
+      match &&
       match.words.length === verse.words.length &&
       match.words.every((w, wIdx) => w.word === verse.words[wIdx].word)
     );
+    const mergedWords =
+      sameWords && match.words.some((w, wIdx) => w.spaceAfter && verse.words[wIdx].spaceAfter === undefined)
+        ? verse.words.map((w, wIdx) => {
+            if (match.words[wIdx].spaceAfter && w.spaceAfter === undefined) {
+              anySpaceMerged = true;
+              return { ...w, spaceAfter: true };
+            }
+            return w;
+          })
+        : verse.words;
+    const wordsMatch = Boolean(sameWords && match?.romaji?.length);
     if (verse.romaji?.length) {
       anyRomaji = true;
       if (verse.romaji.some(g => Boolean(g.gloss))) {
         anyGloss = true;
-        return verse;
+        return mergedWords === verse.words ? verse : { ...verse, words: mergedWords };
       }
       if (wordsMatch && match.romaji!.length === verse.romaji.length && match.romaji!.some(g => Boolean(g.gloss))) {
         anyGloss = true;
         return {
           ...verse,
+          words: mergedWords,
           romaji: verse.romaji.map((group, gIdx) =>
             match.romaji![gIdx]?.gloss ? { ...group, gloss: match.romaji![gIdx].gloss } : group
           )
         };
       }
-      return verse;
+      return mergedWords === verse.words ? verse : { ...verse, words: mergedWords };
     }
     if (wordsMatch) {
       anyRomaji = true;
       if (match.romaji!.some(g => Boolean(g.gloss))) anyGloss = true;
-      return { ...verse, romaji: match.romaji };
+      return { ...verse, words: mergedWords, romaji: match.romaji };
     }
-    return verse;
+    return mergedWords === verse.words ? verse : { ...verse, words: mergedWords };
   });
-  if (!anyRomaji && !anyGloss) return live;
+  if (!anyRomaji && !anyGloss && !anySpaceMerged) return live;
   return {
     ...live,
     ...(anyRomaji ? { hasRomaji: true } : {}),

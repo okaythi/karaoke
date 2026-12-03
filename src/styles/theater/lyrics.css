@@ -23,6 +23,13 @@
   overflow: hidden;
 }
 
+.lyrics-stage-container.lyrics-japanese:not(.ensemble-lyrics) {
+  max-width: min(820px, 94vw);
+  height: 156px;
+  min-height: 156px;
+  max-height: 156px;
+}
+
 .lyrics-stage-container.lyrics-romaji-mode {
   max-width: min(860px, 94vw);
   gap: 8px;
@@ -34,6 +41,12 @@
   min-height: 164px;
   max-height: 164px;
   gap: 8px;
+}
+
+.lyrics-stage-container.lyrics-japanese.lyrics-gloss-mode:not(.ensemble-lyrics) {
+  height: 174px;
+  min-height: 174px;
+  max-height: 174px;
 }
 
 .stage-middle .lyrics-stage-container.lyrics-single-line {
@@ -115,6 +128,33 @@
   row-gap: 2px;
 }
 
+/* DAM/JOYSOUND Peripheral Look-Ahead Legibility for Japanese Kanji & Furigana */
+.lyrics-japanese .k-line-active {
+  font-size: clamp(19px, 2.05vw, 22.5px);
+  color: #bcb3a3;
+  opacity: 1;
+}
+
+.lyrics-japanese .k-line-idle {
+  font-size: clamp(16px, 1.65vw, 18.5px);
+  font-weight: 600;
+  color: #9e9586;
+  opacity: 0.92;
+}
+
+.lyrics-japanese .k-line-active.k-line-dense {
+  font-size: clamp(16.5px, 1.75vw, 19px);
+}
+
+.lyrics-japanese .k-line-idle.k-line-dense {
+  font-size: clamp(14.5px, 1.45vw, 16.5px);
+  row-gap: 4px;
+}
+
+.lyrics-japanese .k-line-idle.k-line-has-ruby {
+  row-gap: 13px;
+}
+
 .k-verse-break {
   flex-basis: 100%;
   width: 100%;
@@ -161,6 +201,23 @@
   margin: 0;
 }
 
+.k-word-space {
+  display: inline-block;
+  width: 0.34em;
+  flex-shrink: 0;
+  white-space: pre;
+  user-select: none;
+  pointer-events: none;
+}
+
+.k-word-space + .word-wrapper {
+  margin-left: 0;
+}
+
+.word-wrapper:has(+ .k-word-space) {
+  margin-right: 0;
+}
+
 .word-base {
   color: inherit;
   user-select: none;
@@ -199,6 +256,16 @@
   user-select: none;
   color: inherit;
   opacity: 0.9;
+}
+
+.lyrics-japanese .yomitan-ruby::before {
+  font-size: 0.52em;
+  opacity: 0.96;
+}
+
+.lyrics-japanese .k-line-idle .yomitan-ruby::before {
+  font-size: 0.54em;
+  opacity: 1;
 }
 
 .word-has-ruby .word-highlight {
@@ -251,6 +318,10 @@
   opacity: 0.92;
 }
 
+.lyrics-japanese .k-line-idle .romaji-furi {
+  opacity: 0.98;
+}
+
 .romaji-furi-empty {
   pointer-events: none;
 }
@@ -297,6 +368,10 @@
   margin: 0 0.24em;
 }
 
+.k-line-gloss .gloss-word.has-gloss + .k-word-space:has(+ .gloss-word.has-gloss) {
+  display: none;
+}
+
 .k-line-gloss .romaji-word.has-gloss {
   margin: 0 0.28em;
 }
@@ -327,6 +402,10 @@
 
 .k-line-idle .word-gloss {
   opacity: 0.65;
+}
+
+.lyrics-japanese .k-line-idle .word-gloss {
+  opacity: 0.85;
 }
 
 .word-gloss-empty {

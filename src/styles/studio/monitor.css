@@ -87,10 +87,31 @@ video#studio-video {
   font-size: 14px;
 }
 
+.active-hud.lyrics-japanese .k-line-active {
+  color: #bcb3a3;
+}
+
+.active-hud.lyrics-japanese .k-line-idle {
+  color: #9e9586;
+  opacity: 0.9;
+  font-size: 16px;
+  font-weight: 600;
+}
+
 .active-hud .word-wrapper {
   position: relative;
   display: inline-block;
   margin: 0 2px;
+}
+
+.active-hud .word-wrapper.word-cjk {
+  margin: 0;
+}
+
+.active-hud .k-word-space {
+  display: inline-block;
+  width: 0.34em;
+  white-space: pre;
 }
 
 .active-hud .word-highlight {

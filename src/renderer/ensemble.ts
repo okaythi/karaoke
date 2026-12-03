@@ -1,5 +1,6 @@
 import { healTimings } from '../core/contracts';
 import { collectParts } from '../core/parts';
+import { isJapaneseLyrics } from '../domain/text';
 import type { Verse } from '../domain/types';
 import { followPlayback } from '../playback/frames';
 import {
@@ -41,6 +42,7 @@ function normalizeEnsembleVerses(source?: Verse[]): Verse[] {
 export function createEnsembleEngine(options: RenderEngineOptions): RenderEngineController {
   const { videoElement: video, containerElement: container, letterboxBars = false } = options;
   let verses = normalizeEnsembleVerses(options.lyricsData);
+  let japanese = isJapaneseLyrics(verses, options.language);
   let parts = collectParts(verses, options.parts ?? []);
   let sections = buildEnsembleSections(verses);
   let voiceOrder = ensembleVoiceOrder(verses);
@@ -233,6 +235,8 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
   };
 
   const syncModeClasses = () => {
+    stage.classList.toggle('lyrics-japanese', japanese);
+    container.classList.toggle('lyrics-japanese', japanese);
     container.classList.toggle('lyrics-romaji-mode', romajiMode && verses.some(v => Boolean(v.romaji?.length)));
     container.classList.toggle(
       'lyrics-gloss-mode',
@@ -271,6 +275,7 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
   return {
     refreshTimings() {
       verses = normalizeEnsembleVerses(options.lyricsData);
+      japanese = isJapaneseLyrics(verses, options.language);
       parts = collectParts(verses, options.parts ?? []);
       sections = buildEnsembleSections(verses);
       voiceOrder = ensembleVoiceOrder(verses);
@@ -309,7 +314,7 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
       stage.remove();
       probe.remove();
       document.fonts?.removeEventListener('loadingdone', fontsLoaded);
-      container.classList.remove('lyrics-single-line', 'lyrics-romaji-mode', 'lyrics-gloss-mode');
+      container.classList.remove('lyrics-single-line', 'lyrics-romaji-mode', 'lyrics-gloss-mode', 'lyrics-japanese');
       if (!letterboxBars) {
         container.classList.remove('ensemble-lyrics');
         container.style.opacity = '';

@@ -17,6 +17,7 @@ export interface LoadedScore {
 export interface StageContent {
   songId?: string;
   title?: string;
+  language?: string;
   layoutMode?: SongLayoutMode;
   verses: Verse[];
   parts?: LyricPart[];
@@ -80,7 +81,7 @@ export function createStage(video: HTMLVideoElement, stageDom?: TheaterStageDom)
 
   return {
     clear,
-    mount({ songId, title, layoutMode, verses, parts, globalOffset, score: loaded }) {
+    mount({ songId, title, language, layoutMode, verses, parts, globalOffset, score: loaded }) {
       clear();
       const letterbox = loaded === null && isLetterboxSong(songId, title, parts, layoutMode);
       const withScore = loaded !== null && verses.length > 0;
@@ -97,6 +98,7 @@ export function createStage(video: HTMLVideoElement, stageDom?: TheaterStageDom)
         bottomLineElement: bottomLine,
         lyricsData: verses,
         parts,
+        language,
         globalOffset,
         clock,
         lineMode: withScore ? 'single' : 'dual',

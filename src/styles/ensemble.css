@@ -33,6 +33,8 @@
   padding-bottom: 4px;
 }
 .ensemble-line .word-base { opacity: .48; }
+.lyrics-japanese .ensemble-line .word-base,
+.ensemble-stage.lyrics-japanese .ensemble-line .word-base { opacity: .68; }
 .ensemble-line .word-wrapper {
   position: relative;
   display: inline-block;
@@ -41,6 +43,11 @@
   max-width: 100%;
 }
 .ensemble-line .word-cjk { margin: 0; }
+.ensemble-line .k-word-space {
+  display: inline-block;
+  width: 0.34em;
+  white-space: pre;
+}
 .ensemble-line .word-highlight {
   position: absolute;
   top: 0;

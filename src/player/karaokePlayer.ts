@@ -190,6 +190,10 @@ export function initKaraokeTheater({ showLibrary, dom: providedDom }: TheaterOpt
     stage.mount({
       songId: song.id,
       title: song.title,
+      language:
+        lyricFile?.language ??
+        song.language ??
+        ((lyricFile?.itunesCountry ?? song.itunesCountry)?.toLowerCase() === 'jp' ? 'ja' : undefined),
       layoutMode: lyricFile?.layoutMode ?? song.layoutMode,
       verses: lyricFile?.lyricsData ?? [],
       parts: lyricFile?.parts,

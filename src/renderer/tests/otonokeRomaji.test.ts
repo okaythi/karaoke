@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
+import atarashiiData from '../../data/lyrics/atarashii-gakko.json';
 import otonokeData from '../../data/lyrics/creepy-nuts-otonoke.json';
-import { mergeBundledRomaji, resolveLyricSource } from '../../core/script';
+import inoriData from '../../data/lyrics/inori.json';
+import jessiData from '../../data/lyrics/jessi-nunu-nana.json';
+import luckhaosData from '../../data/lyrics/luckhaos-e-a-uniao-flasco.json';
+import nandemonaiyaData from '../../data/lyrics/radwimps-nandemonaiya.json';
+import roiData from '../../data/lyrics/videoclub-roi.json';
+import { isJapaneseLyrics, mergeBundledRomaji, resolveLyricSource } from '../../core/script';
 import { validateSongContract } from '../../core/contracts';
 import { createRenderEngine, pieceTiming, wordProgress } from '../renderEngine';
-import type { SongLyricFile } from '../../types/karaoke';
+import { buildVerseHtml } from '../verseMarkup';
+import type { SongLyricFile, Verse } from '../../types/karaoke';
 
 const otonoke = otonokeData as SongLyricFile;
 
@@ -275,12 +283,129 @@ test('resolveLyricSource prefers newer bundled timingRevision over stale live ov
       words: v.words.map(w => ({ ...w, start: w.start + 0.25, end: w.end + 0.25 }))
     }))
   };
-  const newerBundled: SongLyricFile = { ...otonoke, timingRevision: 1 };
+  const newerBundled: SongLyricFile = { ...otonoke, timingRevision: 2 };
 
   const pickedBundled = resolveLyricSource(staleLive, newerBundled)!;
   assert.equal(pickedBundled.lyricsData[0].words[0].start, newerBundled.lyricsData[0].words[0].start);
 
-  const newerLiveSave: SongLyricFile = { ...staleLive, timingRevision: 2 };
+  const newerLiveSave: SongLyricFile = { ...staleLive, timingRevision: 3 };
   const pickedLive = resolveLyricSource(newerLiveSave, newerBundled)!;
   assert.equal(pickedLive.lyricsData[0].words[0].start, newerLiveSave.lyricsData[0].words[0].start);
+});
+
+function renderedBaseText(verse: Verse, glossMode = false): string {
+  const html = buildVerseHtml(verse, { singleLine: false, romajiMode: false, glossMode });
+  const withoutHighlights = html
+    .replace(/<span class="word-highlight"[^>]*>[\s\S]*?<\/span>/g, '')
+    .replace(/<span class="word-gloss[^"]*"[^>]*>[\s\S]*?<\/span>/g, '');
+  return withoutHighlights.replace(/<[^>]+>/g, '');
+}
+
+test('Otonoke Kanji+Kana mode joins grammatical chunks, spaces only natural pauses/ad-libs, and preserves exact wipe timings', () => {
+  // Grammatical chunks stay joined (no wakachigaki)
+  assert.equal(renderedBaseText(otonoke.lyricsData[4]), '諦めの悪い輩');
+  assert.equal(renderedBaseText(otonoke.lyricsData[16]), '痛みが重なったら');
+  assert.equal(renderedBaseText(otonoke.lyricsData[23]), '懐かしい暖かさ');
+  assert.equal(renderedBaseText(otonoke.lyricsData[27]), '何度だって生きる');
+
+  // Natural rhythmic pauses, chants, breath breaks, and English ad-libs have single spaces
+  assert.equal(renderedBaseText(otonoke.lyricsData[0]), 'ダンダダン ダンダダン ダンダダン ダンダダン ダンダダン');
+  assert.equal(renderedBaseText(otonoke.lyricsData[7]), 'Hey くたばらん 黙らん 下がらん 押し通す我儘');
+  assert.equal(renderedBaseText(otonoke.lyricsData[17]), 'ココロ カラダ アタマ');
+  assert.equal(renderedBaseText(otonoke.lyricsData[20]), '暗闇から 御然らば ayy');
+  assert.equal(renderedBaseText(otonoke.lyricsData[21]), '飛び立って行く 彼方 ayy');
+  assert.equal(renderedBaseText(otonoke.lyricsData[26]), '飛び立って行く 彼方 hoo');
+  assert.equal(renderedBaseText(otonoke.lyricsData[30]), '胸の奥に居着いてる メロディー リズムに');
+  assert.equal(renderedBaseText(otonoke.lyricsData[53], true), '暗闇から 御然らば ayy');
+  assert.equal(renderedBaseText(otonoke.lyricsData[54], true), '飛び立って行く 彼方 ayy');
+
+  // Verify spaces sit outside .word-wrapper so ruby centering and syllable wipe timings are bit-identical
+  const v20 = otonoke.lyricsData[20];
+  const v20WithoutSpaces: Verse = {
+    ...v20,
+    words: v20.words.map(({ spaceAfter: _s, ...rest }) => rest)
+  };
+  const htmlSpaced = buildVerseHtml(v20, { singleLine: false, romajiMode: false });
+  const htmlPlain = buildVerseHtml(v20WithoutSpaces, { singleLine: false, romajiMode: false });
+  const wrappersSpaced = [...htmlSpaced.matchAll(/<span class="word-wrapper[^"]*"[^>]*>[\s\S]*?<\/span><\/span>/g)].map(m => m[0]);
+  const wrappersPlain = [...htmlPlain.matchAll(/<span class="word-wrapper[^"]*"[^>]*>[\s\S]*?<\/span><\/span>/g)].map(m => m[0]);
+  assert.equal(wrappersSpaced.length, v20.words.length);
+  assert.deepEqual(wrappersSpaced, wrappersPlain);
+});
+
+test('all Japanese songs enable high-contrast look-ahead mode and pre-beat line promotion without affecting non-Japanese songs', () => {
+  assert.equal(isJapaneseLyrics((otonokeData as SongLyricFile).lyricsData, 'ja'), true);
+  assert.equal(isJapaneseLyrics((nandemonaiyaData as SongLyricFile).lyricsData), true);
+  assert.equal(isJapaneseLyrics((atarashiiData as SongLyricFile).lyricsData), true);
+  assert.equal(isJapaneseLyrics((inoriData as SongLyricFile).lyricsData), true);
+
+  assert.equal(isJapaneseLyrics((roiData as SongLyricFile).lyricsData), false);
+  assert.equal(isJapaneseLyrics((jessiData as SongLyricFile).lyricsData), false);
+  assert.equal(isJapaneseLyrics((luckhaosData as SongLyricFile).lyricsData), false);
+
+  const lyricsCss = fs.readFileSync(new URL('../../styles/theater/lyrics.css', import.meta.url), 'utf8');
+  assert.match(lyricsCss, /\.lyrics-japanese\s+\.k-line-idle\s*\{[\s\S]*?opacity:\s*0\.92;/);
+  assert.match(lyricsCss, /\.lyrics-japanese\s+\.k-line-idle\s+\.yomitan-ruby::before\s*\{[\s\S]*?opacity:\s*1;/);
+
+  globalThis.cancelAnimationFrame ??= () => {};
+  const makeLine = () => {
+    const classes = new Set<string>();
+    return {
+      innerHTML: '',
+      hidden: false,
+      clientWidth: 800,
+      scrollWidth: 400,
+      clientHeight: 156,
+      scrollHeight: 90,
+      style: { fontSize: '', opacity: '', visibility: '', setProperty() {} },
+      classList: {
+        add: (...n: string[]) => n.forEach(c => classes.add(c)),
+        remove: (...n: string[]) => n.forEach(c => classes.delete(c)),
+        toggle: (n: string, f?: boolean) => {
+          const on = f === undefined ? !classes.has(n) : f;
+          if (on) classes.add(n);
+          else classes.delete(n);
+          return on;
+        },
+        contains: (n: string) => classes.has(n)
+      },
+      addEventListener() {},
+      removeEventListener() {},
+      contains: () => true,
+      querySelectorAll: () => []
+    };
+  };
+
+  const container = makeLine();
+  const top = makeLine();
+  const bottom = makeLine();
+  // Verse 3 ends at 10.78s, Verse 4 starts at 11.19s (0.41s gap = ~1 beat).
+  // At 10.95s (0.24s before Verse 4 starts), look-ahead hands off early so Verse 0/1 slot cues next line & mounts preview.
+  const v0 = otonoke.lyricsData[3];
+  const v1 = otonoke.lyricsData[4];
+  const v2 = otonoke.lyricsData[5];
+  const video = {
+    currentTime: 10.95,
+    paused: true,
+    addEventListener() {},
+    removeEventListener() {}
+  } as unknown as HTMLVideoElement;
+
+  const engine = createRenderEngine({
+    videoElement: video,
+    containerElement: container as unknown as HTMLElement,
+    topLineElement: top as unknown as HTMLElement,
+    bottomLineElement: bottom as unknown as HTMLElement,
+    lyricsData: [v0, v1, v2]
+  });
+
+  assert.equal(container.classList.contains('lyrics-japanese'), true);
+  // v1 (index 1 -> bottom slot) is already promoted to active cue before 11.19s, while v2 (index 2 -> top slot) is mounted for look-ahead!
+  assert.equal(bottom.classList.contains('k-line-active'), true);
+  assert.ok(bottom.innerHTML.includes('諦'));
+  assert.equal(top.classList.contains('k-line-idle'), true);
+  assert.ok(top.innerHTML.includes('束'));
+
+  engine.destroy();
+  assert.equal(container.classList.contains('lyrics-japanese'), false);
 });

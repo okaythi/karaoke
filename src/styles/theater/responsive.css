@@ -41,10 +41,11 @@
     flex-basis: clamp(145px, 26vh, 190px);
   }
 
-  .lyrics-stage-container {
+  .lyrics-stage-container,
+  .lyrics-stage-container.lyrics-japanese:not(.ensemble-lyrics) {
     height: auto;
     min-height: 88px;
-    max-height: 132px;
+    max-height: 146px;
     padding: 4px 8px;
   }
 
@@ -54,6 +55,14 @@
 
   .k-line-idle {
     font-size: 13px;
+  }
+
+  .lyrics-japanese .k-line-active {
+    font-size: 19px;
+  }
+
+  .lyrics-japanese .k-line-idle {
+    font-size: 15.5px;
   }
 
   .transport-deck-theater {
@@ -192,7 +201,8 @@
     padding-top: 4px;
   }
 
-  .stage-middle .lyrics-stage-container {
+  .stage-middle .lyrics-stage-container,
+  .stage-middle .lyrics-stage-container.lyrics-japanese:not(.ensemble-lyrics) {
     flex: 1 1 0;
     height: auto;
     min-height: 0;
@@ -201,7 +211,8 @@
     padding: 4px 0;
   }
 
-  .k-line-active {
+  .k-line-active,
+  .lyrics-japanese .k-line-active {
     font-size: clamp(22px, 7vw, 30px);
   }
 
@@ -209,12 +220,21 @@
     font-size: clamp(16px, 4.8vw, 21px);
   }
 
-  .k-line-active.k-line-dense {
+  .lyrics-japanese .k-line-idle {
+    font-size: clamp(18px, 5.4vw, 23px);
+  }
+
+  .k-line-active.k-line-dense,
+  .lyrics-japanese .k-line-active.k-line-dense {
     font-size: clamp(19px, 5.8vw, 25px);
   }
 
   .k-line-idle.k-line-dense {
     font-size: clamp(14px, 4.1vw, 18px);
+  }
+
+  .lyrics-japanese .k-line-idle.k-line-dense {
+    font-size: clamp(15.5px, 4.6vw, 19.5px);
   }
 
   .k-line.k-line-has-ruby {

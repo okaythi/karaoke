@@ -1,7 +1,11 @@
+import type { Verse } from './types';
+
 /** Kana, kanji and CJK punctuation, including full-width forms. */
 const CJK_PATTERN = /[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]/;
 /** Kana and kanji only: the characters that mark a title or name as Japanese. */
 const JAPANESE_LETTERS_PATTERN = /[\u3040-\u30ff\u3400-\u9fff]/u;
+/** Hiragana and katakana: scripts unique to Japanese lyric text. */
+const KANA_PATTERN = /[\u3040-\u30ff]/u;
 /** Unicode combining diacritical marks stripped during Latin slugification and search folding. */
 const COMBINING_MARKS_PATTERN = /[\u0300-\u036f]/g;
 /** Valid song ID: single path-safe segment of letters, numbers, combining marks, underscores, or hyphens. */
@@ -21,6 +25,23 @@ export function hasCjk(text: string): boolean {
 
 export function hasJapaneseLetters(text: string): boolean {
   return JAPANESE_LETTERS_PATTERN.test(text);
+}
+
+/**
+ * Identifies Japanese lyric sets via explicit `ja` metadata or kana/furigana/romaji
+ * presence across verses (ignoring isolated non-Japanese intro samples).
+ */
+export function isJapaneseLyrics(verses: readonly Pick<Verse, 'words' | 'romaji'>[], language?: string): boolean {
+  if (language?.toLowerCase() === 'ja') return true;
+  if (!verses.length) return false;
+  let japaneseVerses = 0;
+  for (const verse of verses) {
+    const hasJp =
+      Boolean(verse.romaji?.length) ||
+      verse.words.some(word => Boolean(word.furigana) || KANA_PATTERN.test(word.word));
+    if (hasJp) japaneseVerses++;
+  }
+  return japaneseVerses / verses.length >= 0.2;
 }
 
 export function isValidSongId(id: unknown): id is string {

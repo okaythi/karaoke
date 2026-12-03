@@ -163,6 +163,7 @@ export function validateSongContract(payload: unknown): { valid: boolean; errors
           }
           if (w.timed !== undefined && typeof w.timed !== 'boolean') errors.push('timed must be a boolean.');
           if (w.endLocked !== undefined && typeof w.endLocked !== 'boolean') errors.push('endLocked must be a boolean.');
+          if (w.spaceAfter !== undefined && typeof w.spaceAfter !== 'boolean') errors.push('spaceAfter must be a boolean.');
           if (w.furigana !== undefined && typeof w.furigana !== 'string') errors.push('furigana must be a string.');
           if (typeof w.word !== 'string') {
             errors.push(`Verse #${vIdx + 1}, Word #${wIdx + 1} word must be a string.`);

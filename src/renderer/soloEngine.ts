@@ -1,4 +1,5 @@
 import { healTimings } from '../core/contracts';
+import { isJapaneseLyrics } from '../domain/text';
 import type { Verse } from '../domain/types';
 import { followPlayback } from '../playback/frames';
 import type { LineMode, RenderEngineController, RenderEngineOptions, WipeTarget } from './types';
@@ -6,7 +7,11 @@ import { populateVerseElement } from './verseMarkup';
 import { applyWipeTargets } from './wipe';
 
 const LEAD_IN_SECONDS = 4.0;
+const JAPANESE_LEAD_IN_SECONDS = 5.0;
 const FADE_OUT_GRACE = 0.6;
+/** Pre-beat look-ahead window (~2 beats) where Japanese lines hand off early to cue the singer and mount line N+2. */
+const JAPANESE_NEXT_CUE_SECONDS = 0.85;
+const JAPANESE_POST_RELEASE_HOLD = 0.12;
 const UNMOUNTED = -2;
 
 interface LyricLine {
@@ -28,6 +33,7 @@ function normalizeLyrics(source?: Verse[]): Verse[] {
 export function createSoloEngine(options: RenderEngineOptions): RenderEngineController {
   const { videoElement, containerElement } = options;
   let lyrics = normalizeLyrics(options.lyricsData);
+  let japanese = isJapaneseLyrics(lyrics, options.language);
   const globalOffset = options.globalOffset || 0;
   const top: LyricLine = { element: options.topLineElement, verseIndex: UNMOUNTED, targets: [], written: [], emphasized: false };
   const bottom: LyricLine = { element: options.bottomLineElement, verseIndex: UNMOUNTED, targets: [], written: [], emphasized: false };
@@ -53,12 +59,13 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
     return true;
   };
 
-  const wipe = (line: LyricLine, time: number, active: number, recent: number): boolean => {
+  const wipe = (line: LyricLine, time: number, active: number, recent: number, focus: number, upcoming: number): boolean => {
     const verse = lyrics[line.verseIndex];
     if (!verse) return false;
     const isActive = line.verseIndex === active;
-    const isRecent = line.verseIndex === recent;
-    const nowEmphasized = isActive || isRecent;
+    const isRecent = line.verseIndex === recent && focus === recent;
+    const isLookaheadCue = japanese && active === -1 && focus === upcoming && line.verseIndex === focus;
+    const nowEmphasized = isActive || isRecent || isLookaheadCue;
     const emphasisChanged = line.emphasized !== nowEmphasized;
     line.emphasized = nowEmphasized;
     const isPast =
@@ -122,10 +129,22 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
       if (time < verse.verseStart && upcoming === -1) upcoming = index;
     });
 
+    const leadIn = japanese ? JAPANESE_LEAD_IN_SECONDS : LEAD_IN_SECONDS;
     let focus = -1;
-    if (active !== -1) focus = active;
-    else if (recent !== -1) focus = recent;
-    else if (upcoming !== -1 && time >= lyrics[upcoming].verseStart - LEAD_IN_SECONDS) focus = upcoming;
+    if (active !== -1) {
+      focus = active;
+    } else if (
+      japanese &&
+      upcoming !== -1 &&
+      time >= lyrics[upcoming].verseStart - JAPANESE_NEXT_CUE_SECONDS &&
+      (recent === -1 || time >= lyrics[recent].verseEnd + JAPANESE_POST_RELEASE_HOLD)
+    ) {
+      focus = upcoming;
+    } else if (recent !== -1) {
+      focus = recent;
+    } else if (upcoming !== -1 && time >= lyrics[upcoming].verseStart - leadIn) {
+      focus = upcoming;
+    }
 
     let topTarget = -1;
     let bottomTarget = -1;
@@ -142,8 +161,8 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
     containerElement.style.opacity = focus === -1 ? '0' : '1';
     let emphasisChanged = false;
     if (focus !== -1) {
-      emphasisChanged = wipe(top, time, active, recent) || emphasisChanged;
-      emphasisChanged = wipe(bottom, time, active, recent) || emphasisChanged;
+      emphasisChanged = wipe(top, time, active, recent, focus, upcoming) || emphasisChanged;
+      emphasisChanged = wipe(bottom, time, active, recent, focus, upcoming) || emphasisChanged;
     }
     if (topChanged || bottomChanged || emphasisChanged) fitLines();
   };
@@ -160,6 +179,7 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
   };
 
   const syncModeClasses = () => {
+    containerElement.classList.toggle('lyrics-japanese', japanese);
     containerElement.classList.toggle('lyrics-romaji-mode', romajiMode && lyrics.some(v => Boolean(v.romaji?.length)));
     containerElement.classList.toggle(
       'lyrics-gloss-mode',
@@ -220,7 +240,7 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
       clearLine(top);
       clearLine(bottom);
       containerElement.style.opacity = '';
-      containerElement.classList.remove('lyrics-single-line', 'lyrics-romaji-mode', 'lyrics-gloss-mode');
+      containerElement.classList.remove('lyrics-single-line', 'lyrics-romaji-mode', 'lyrics-gloss-mode', 'lyrics-japanese');
       bottom.element.hidden = false;
     },
     setLineMode,
@@ -229,6 +249,7 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
     setActiveVoice: () => {},
     refreshTimings: () => {
       lyrics = normalizeLyrics(options.lyricsData);
+      japanese = isJapaneseLyrics(lyrics, options.language);
       top.verseIndex = bottom.verseIndex = UNMOUNTED;
       syncModeClasses();
       redraw();
