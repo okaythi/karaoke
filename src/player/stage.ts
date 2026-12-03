@@ -29,6 +29,7 @@ export interface Stage {
   mount(content: StageContent): void;
   setRomajiMode(enabled: boolean): void;
   setGlossMode(enabled: boolean): void;
+  setActiveVoice(partId: string | null): void;
   showStatus(message: string, loading?: boolean): void;
   destroy(): void;
 }
@@ -49,6 +50,7 @@ export function createStage(video: HTMLVideoElement, stageDom?: TheaterStageDom)
   let score: ScoreViewController | null = null;
   let romajiMode = false;
   let glossMode = false;
+  let activeVoice: string | null = null;
 
   const fitFrame = () => {
     if (!frame || !video.videoWidth || !video.videoHeight) return;
@@ -100,7 +102,8 @@ export function createStage(video: HTMLVideoElement, stageDom?: TheaterStageDom)
         lineMode: withScore ? 'single' : 'dual',
         letterboxBars: letterbox,
         romajiMode,
-        glossMode
+        glossMode,
+        activeVoice
       });
       if (loaded) {
         scoreContainer.hidden = false;
@@ -115,6 +118,10 @@ export function createStage(video: HTMLVideoElement, stageDom?: TheaterStageDom)
     setGlossMode(enabled) {
       glossMode = enabled;
       lyrics?.setGlossMode(enabled);
+    },
+    setActiveVoice(partId) {
+      activeVoice = partId;
+      lyrics?.setActiveVoice(partId);
     },
     showStatus(message, loading = false) {
       status.replaceChildren();

@@ -226,6 +226,7 @@ export function createSoloEngine(options: RenderEngineOptions): RenderEngineCont
     setLineMode,
     setRomajiMode,
     setGlossMode,
+    setActiveVoice: () => {},
     refreshTimings: () => {
       lyrics = normalizeLyrics(options.lyricsData);
       top.verseIndex = bottom.verseIndex = UNMOUNTED;

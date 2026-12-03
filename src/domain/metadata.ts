@@ -42,6 +42,7 @@ export function mergeSongMetadata(
     'hasGloss',
     'timingRevision',
     'instrumentalFile',
+    'voiceTracks',
     'support',
     'supportItems',
     'shareCode'

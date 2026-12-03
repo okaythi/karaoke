@@ -255,3 +255,16 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+@media (max-width: 400px) {
+  .deck-controls-left,
+  .deck-controls-right {
+    gap: 8px;
+  }
+
+  .deck-voice-select-btn {
+    padding: 0 6px;
+    gap: 4px;
+    font-size: 9.5px;
+  }
+}

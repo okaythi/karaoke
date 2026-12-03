@@ -21,6 +21,8 @@ export interface RenderEngineOptions {
   romajiMode?: boolean;
   /** Displays concise interlinear word glosses directly underneath each word or word group. */
   glossMode?: boolean;
+  /** Isolates visual emphasis to one singer part id when an individual voice track is active. */
+  activeVoice?: string | null;
 }
 
 export interface RenderEngineController {
@@ -28,6 +30,7 @@ export interface RenderEngineController {
   setLineMode: (mode: LineMode) => void;
   setRomajiMode: (enabled: boolean) => void;
   setGlossMode: (enabled: boolean) => void;
+  setActiveVoice: (partId: string | null) => void;
   /** Redraw changed timestamps without remounting the lyric renderer. */
   refreshTimings: () => void;
 }

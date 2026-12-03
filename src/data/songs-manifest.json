@@ -241,5 +241,33 @@
     "hasRomaji": true,
     "hasGloss": true,
     "timingRevision": 1
+  },
+  {
+    "id": "傘村トータ-小説-夏と罰",
+    "videoFile": "傘村トータ - 小説 夏と罰.mp4",
+    "title": "小説 夏と罰",
+    "artist": "傘村トータ",
+    "language": "ja",
+    "itunesCountry": "jp",
+    "layoutMode": "letterbox",
+    "globalOffset": 0,
+    "isDialect": false,
+    "hasTranslation": false,
+    "voiceTracks": [
+      {
+        "id": "lucia",
+        "label": "Lucia（上）",
+        "shortLabel": "LUCIA 上",
+        "file": "傘村トータ - 小説 夏と罰 (Lucia).m4a",
+        "color": "#edd18e"
+      },
+      {
+        "id": "lukia",
+        "label": "Lukia（下）",
+        "shortLabel": "LUKIA 下",
+        "file": "傘村トータ - 小説 夏と罰 (Lukia).m4a",
+        "color": "#8fd5f4"
+      }
+    ]
   }
 ]

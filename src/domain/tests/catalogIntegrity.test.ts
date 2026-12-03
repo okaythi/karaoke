@@ -70,6 +70,7 @@ test('every bundled lyric file passes contract validation and matches manifest m
       'hasRomaji',
       'hasGloss',
       'instrumentalFile',
+      'voiceTracks',
       'shareCode'
     ];
     for (const key of syncedFields) {
@@ -87,6 +88,9 @@ test('mergeSongMetadata and toLyricDocument preserve all optional fields across 
     id: 'radwimps-nandemonaiya',
     videoFile: 'RADWIMPS - Nandemonaiya.mp4',
     instrumentalFile: 'RADWIMPS - Nandemonaiya (Instrumental).m4a',
+    voiceTracks: [
+      { id: 'lucia', label: 'Lucia（上）', shortLabel: 'LUCIA 上', file: 'Track (Lucia).m4a', color: '#edd18e' }
+    ],
     title: 'Nandemonaiya',
     artist: 'RADWIMPS',
     language: 'ja',
@@ -121,6 +125,7 @@ test('mergeSongMetadata and toLyricDocument preserve all optional fields across 
   assert.equal(saved.title, 'なんでもないや');
   assert.equal(saved.globalOffset, 0.15);
   assert.equal(saved.instrumentalFile, existing.instrumentalFile);
+  assert.deepEqual(saved.voiceTracks, existing.voiceTracks);
   assert.equal(saved.language, 'ja');
   assert.equal(saved.itunesCountry, 'jp');
   assert.equal(saved.shareCode, '7mKx8Q');
@@ -130,6 +135,7 @@ test('mergeSongMetadata and toLyricDocument preserve all optional fields across 
 
   const nextManifestEntry = mergeSongMetadata(saved, existing);
   assert.equal(nextManifestEntry.instrumentalFile, existing.instrumentalFile);
+  assert.deepEqual(nextManifestEntry.voiceTracks, existing.voiceTracks);
   assert.equal(nextManifestEntry.hasRomaji, true);
   assert.equal(nextManifestEntry.hasGloss, true);
 });

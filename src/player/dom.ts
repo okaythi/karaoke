@@ -32,6 +32,9 @@ export interface TheaterDeckDom {
   dislikeCount: HTMLElement;
   glossButton: HTMLButtonElement;
   romajiButton: HTMLButtonElement;
+  voiceSelectButton: HTMLButtonElement;
+  voiceSelectDot: HTMLElement;
+  voiceSelectLabel: HTMLElement;
   muteButton: HTMLButtonElement;
   volumeSlider: HTMLInputElement;
   voiceButton: HTMLButtonElement;
@@ -120,6 +123,9 @@ export function resolveTheaterDom(): TheaterDom {
       dislikeCount: byId('deck-dislike-count'),
       glossButton: byId<HTMLButtonElement>('deck-gloss-btn'),
       romajiButton: byId<HTMLButtonElement>('deck-romaji-btn'),
+      voiceSelectButton: byId<HTMLButtonElement>('deck-voice-select-btn'),
+      voiceSelectDot: byId('deck-voice-select-dot'),
+      voiceSelectLabel: byId('deck-voice-select-label'),
       muteButton: byId<HTMLButtonElement>('deck-vol-btn'),
       volumeSlider: byId<HTMLInputElement>('deck-volume-slider'),
       voiceButton: byId<HTMLButtonElement>('deck-voice-btn'),

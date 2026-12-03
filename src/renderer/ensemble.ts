@@ -47,6 +47,7 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
   let singleLine = options.lineMode === 'single';
   let romajiMode = Boolean(options.romajiMode);
   let glossMode = Boolean(options.glossMode);
+  let activeVoice: string | null = options.activeVoice ?? null;
 
   const stage = document.createElement('div');
   stage.className = `ensemble-stage${letterboxBars ? ' ensemble-letterbox' : ''}`;
@@ -139,6 +140,12 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
     reserveLaneHeights();
   };
 
+  const syncLaneVoiceMute = (lane: VoiceLane, displayedParts?: readonly string[]) => {
+    const ids = displayedParts?.length ? displayedParts : lane.plan.partIds;
+    const muted = Boolean(activeVoice && ids.length > 0 && !ids.includes(activeVoice));
+    lane.element.classList.toggle('ensemble-voice-muted', muted);
+  };
+
   const mountSection = (section: EnsembleSection | undefined) => {
     current = section;
     const keep = new Set<string>();
@@ -159,6 +166,7 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
         'aria-label',
         plan.partIds.map(id => parts.find(part => part.id === id)?.name ?? id).join(' + ') || 'Unassigned'
       );
+      syncLaneVoiceMute(lane);
       parent.appendChild(lane.element);
       return lane;
     };
@@ -194,7 +202,10 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
         lane.colorKey = '';
       }
       const line = lane.phrase;
-      if (!line || !displayed) continue;
+      if (!line || !displayed) {
+        syncLaneVoiceMute(lane);
+        continue;
+      }
       const colorKey = JSON.stringify(displayed.partIds);
       if (colorKey !== lane.colorKey) {
         lane.colorKey = colorKey;
@@ -214,6 +225,7 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
           'aria-label',
           displayed.partIds.map(id => parts.find(part => part.id === id)?.name ?? id).join(' + ') || 'Unassigned'
         );
+        syncLaneVoiceMute(lane, displayed.partIds);
       }
       const verse = verses[target];
       applyWipeTargets(verse, line.targets, line.written, time, { isActive: true, isPast: false });
@@ -280,6 +292,14 @@ export function createEnsembleEngine(options: RenderEngineOptions): RenderEngine
       if (glossMode === enabled) return;
       glossMode = enabled;
       remountPhrases();
+    },
+    setActiveVoice(partId: string | null) {
+      if (activeVoice === partId) return;
+      activeVoice = partId;
+      for (const lane of lanes.values()) {
+        const currentParts = lane.colorKey ? (JSON.parse(lane.colorKey) as string[]) : lane.plan.partIds;
+        syncLaneVoiceMute(lane, currentParts);
+      }
     },
     destroy() {
       ownFrames?.stop();

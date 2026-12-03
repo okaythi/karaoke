@@ -7,6 +7,10 @@
   min-width: 0;
   min-height: calc(1.4em + 4px);
   font-size: clamp(16px, 1.5vw, 23px);
+  transition: opacity 0.25s ease;
+}
+.ensemble-voice.ensemble-voice-muted {
+  opacity: 0.22;
 }
 .ensemble-measure { position: fixed; left: -10000px; top: 0; visibility: hidden; pointer-events: none; }
 .ensemble-grid {

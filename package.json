@@ -21,6 +21,7 @@
     "deploy": "npm run verify && wrangler pages deploy dist --project-name karaoke --branch main",
     "sync:server": "tsx scripts/sync-server.ts",
     "sync:links": "tsx scripts/generate-share-links.ts",
+    "sync:voices": "python3 scripts/sync-voice-stems.py",
     "fonts:notation": "python3 scripts/notation/build-fonts.py",
     "import:score": "tsx scripts/notation/import-song.ts",
     "deploy:origin-guard": "wrangler deploy --config workers/fantaisie-origin-guard/wrangler.toml"

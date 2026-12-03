@@ -1,7 +1,7 @@
 import { canonicalSongId, parseSongInfoFromFilename } from '../core/tokenizer';
 import manifestData from '../data/songs-manifest.json';
 import { applyLegacyOverlaySpeakers, resolveLyricSource } from '../domain/legacyOverlays';
-import { mediaUrl } from '../domain/media';
+import { mediaUrl, resolveVoiceTracks } from '../domain/media';
 import type { R2VideoItem, SongCatalogItem, SongLyricFile, SongMetadata } from '../domain/types';
 import { PROTECTED_MEDIA_PATH, PROTECTED_SONG_ID, isProtectedSong } from '../security/protectedMedia';
 import { sortSongs } from './sorter';
@@ -55,6 +55,8 @@ function resolveInstrumentalKey(videoFile: string, explicitFile: string | undefi
   return null;
 }
 
+export { resolveVoiceTracks };
+
 function applyDevPreview(catalog: SongCatalogItem[]): SongCatalogItem[] {
   if (
     !import.meta.env.DEV ||
@@ -82,6 +84,7 @@ export function buildCatalog(listing: MediaListing | null): SongCatalogItem[] {
   const catalog: SongCatalogItem[] = manifest.map(song => {
     const isProtected = song.access === 'protected' || isProtectedSong(song.id);
     const stem = isProtected ? null : resolveInstrumentalKey(song.videoFile, song.instrumentalFile, stemKeys);
+    const voiceTracks = isProtected ? [] : resolveVoiceTracks(song.videoFile, song.voiceTracks, stemKeys);
     const hasLive = listing?.liveLyrics.has(song.id);
     return {
       ...song,
@@ -89,7 +92,8 @@ export function buildCatalog(listing: MediaListing | null): SongCatalogItem[] {
       hasLyrics: Boolean(hasLive || (!song.scoreOnly && hasBundledLyrics(song.id))),
       hasLiveLyrics: hasLive,
       videoUrl: isProtected ? PROTECTED_MEDIA_PATH : mediaUrl(song.videoFile),
-      instrumentalUrl: stem ? mediaUrl(stem) : null
+      instrumentalUrl: stem ? mediaUrl(stem) : null,
+      voiceTracks
     };
   });
 
@@ -101,6 +105,7 @@ export function buildCatalog(listing: MediaListing | null): SongCatalogItem[] {
     const id = canonicalSongId(artist, title);
     const hasLyrics = Boolean(listing?.liveLyrics.has(id) || hasBundledLyrics(id));
     const stem = resolveInstrumentalKey(videoKey, undefined, stemKeys);
+    const voiceTracks = resolveVoiceTracks(videoKey, undefined, stemKeys);
     catalog.push({
       id,
       videoFile: videoKey,
@@ -113,7 +118,8 @@ export function buildCatalog(listing: MediaListing | null): SongCatalogItem[] {
       hasLyrics,
       hasLiveLyrics: listing?.liveLyrics.has(id),
       videoUrl: mediaUrl(videoKey),
-      instrumentalUrl: stem ? mediaUrl(stem) : null
+      instrumentalUrl: stem ? mediaUrl(stem) : null,
+      voiceTracks
     });
   }
 

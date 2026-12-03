@@ -11,5 +11,7 @@ export type {
   SongMetadata,
   SupportItem,
   Verse,
+  VoiceTrack,
+  VoiceTrackSpec,
   Word
 } from '../domain/types';

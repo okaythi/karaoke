@@ -48,6 +48,24 @@ export interface SupportItem {
   itemLink: string;
 }
 
+export interface VoiceTrackSpec {
+  id: string;
+  label: string;
+  /** Compact uppercase label rendered on the transport button (defaults to label). */
+  shortLabel?: string;
+  /** R2 object key or root-relative/absolute URL for the isolated voice audio track. */
+  file: string;
+  /** Optional accent color matching the singer's lyric part. */
+  color?: string;
+  /** Optional playback offset in seconds relative to video.currentTime (default 0). */
+  offset?: number;
+}
+
+export interface VoiceTrack extends VoiceTrackSpec {
+  shortLabel: string;
+  url: string;
+}
+
 export type SongLayoutMode = 'standard' | 'letterbox';
 export type SongAccessMode = 'public' | 'protected';
 
@@ -76,6 +94,7 @@ export interface SongMetadata {
   /** Monotonic revision so newer bundled timings supersede older R2 live overlays, while subsequent Studio saves supersede bundled. */
   timingRevision?: number;
   instrumentalFile?: string;
+  voiceTracks?: VoiceTrackSpec[];
   support?: boolean | SupportItem[];
   supportItems?: SupportItem[];
   shareCode?: string;
@@ -93,6 +112,7 @@ export interface SongCatalogItem extends SongMetadata {
   hasLiveLyrics?: boolean;
   videoUrl: string;
   instrumentalUrl?: string | null;
+  voiceTracks?: VoiceTrack[];
 }
 
 export type SaveLyricsPayload = Omit<SongMetadata, 'hasTranslation' | 'isDialect'> & {

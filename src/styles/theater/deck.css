@@ -214,6 +214,44 @@
   color: var(--accent-brass);
 }
 
+.deck-voice-select-btn {
+  height: 22px;
+  padding: 0 7px;
+  gap: 5px;
+  border-radius: 4px;
+  border: 1px solid var(--theater-border);
+  background: var(--theater-surface);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--theater-text-muted);
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.deck-voice-select-btn:hover {
+  background: var(--theater-surface-hover);
+  border-color: var(--voice-accent, var(--accent-brass));
+  color: var(--theater-text);
+}
+
+.deck-voice-select-btn.active {
+  background: color-mix(in srgb, var(--voice-accent, var(--accent-brass)) 14%, transparent);
+  border-color: var(--voice-accent, var(--accent-brass));
+  color: var(--voice-accent, var(--accent-brass));
+}
+
+.voice-select-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--voice-dot-bg, var(--accent-brass));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
 .deck-voice-btn {
   position: relative;
   transition: color 0.18s ease, transform 0.15s ease;

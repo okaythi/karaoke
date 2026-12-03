@@ -49,7 +49,11 @@ export function initKaraokeTheater({ showLibrary, dom: providedDom }: TheaterOpt
   const store = createTheaterStore();
   const identity = createIdentity();
   const stage = createStage(video, dom.stage);
-  const audioMix = createAudioMix(video, { deck: dom.deck, voicePill: dom.voicePill });
+  const audioMix = createAudioMix(video, {
+    deck: dom.deck,
+    voicePill: dom.voicePill,
+    onVoiceChange: voiceId => stage.setActiveVoice(voiceId)
+  });
   const nowPlaying = createNowPlaying({
     store,
     header: dom.header,
@@ -133,7 +137,9 @@ export function initKaraokeTheater({ showLibrary, dom: providedDom }: TheaterOpt
     votes.show(song.videoFile);
     views.watch(song.videoFile);
     stage.clear();
+    stage.setActiveVoice(null);
     audioMix.setStem(song.instrumentalUrl ?? null);
+    audioMix.setVoiceTracks(song.voiceTracks ?? []);
 
     const isProtected = song.access === 'protected' || isProtectedSong(song.id);
     stage.showStatus(isProtected ? 'Preparing playback' : '', isProtected);
@@ -296,6 +302,9 @@ export function initKaraokeTheater({ showLibrary, dom: providedDom }: TheaterOpt
     }
     if ((current.instrumentalUrl ?? null) !== (activeSong.instrumentalUrl ?? null)) {
       audioMix.setStem(current.instrumentalUrl ?? null);
+    }
+    if (JSON.stringify(current.voiceTracks ?? []) !== JSON.stringify(activeSong.voiceTracks ?? [])) {
+      audioMix.setVoiceTracks(current.voiceTracks ?? []);
     }
     store.update({ activeSong: current });
   };
