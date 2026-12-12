@@ -102,6 +102,7 @@
   position: absolute;
   inset: 0;
   z-index: 4;
+  container-type: size;
   pointer-events: none;
   transition: opacity 0.25s ease;
 }
@@ -140,9 +141,21 @@
 }
 
 .ensemble-stage.ensemble-letterbox .ensemble-line.k-line-has-ruby {
-  padding-top: 0.45em;
+  padding-top: 0.52em;
 }
 
 .ensemble-stage.ensemble-letterbox .word-wrapper[data-start] {
   pointer-events: auto;
+}
+
+/* Fullscreen letterbox (小説夏と罰): fill the stage and scale both singing parties larger. */
+.theater-stage.stage-letterbox:fullscreen .video-frame-container {
+  width: min(100%, calc(100cqh * var(--video-ratio, 1.7777778)));
+  border: 0;
+  border-radius: 0;
+}
+
+.theater-stage.stage-letterbox:fullscreen .ensemble-stage.ensemble-letterbox .ensemble-voice {
+  padding: 0 32px;
+  font-size: clamp(16px, min(3.4cqw, 5.2cqh), 64px);
 }

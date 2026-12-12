@@ -1,0 +1,6341 @@
+{
+  "id": "傘村トータ-小説-夏と罰",
+  "videoFile": "傘村トータ - 小説 夏と罰.mp4",
+  "title": "小説 夏と罰",
+  "artist": "傘村トータ",
+  "language": "ja",
+  "itunesCountry": "jp",
+  "layoutMode": "letterbox",
+  "globalOffset": 0,
+  "isDialect": false,
+  "hasTranslation": false,
+  "timingRevision": 1,
+  "voiceTracks": [
+    {
+      "id": "lucia",
+      "label": "Lucia（上）",
+      "shortLabel": "LUCIA 上",
+      "file": "傘村トータ - 小説 夏と罰 (Lucia).m4a",
+      "color": "#edd18e"
+    },
+    {
+      "id": "lukia",
+      "label": "Lukia（下）",
+      "shortLabel": "LUKIA 下",
+      "file": "傘村トータ - 小説 夏と罰 (Lukia).m4a",
+      "color": "#8fd5f4"
+    }
+  ],
+  "parts": [
+    {
+      "id": "lucia",
+      "name": "Lucia（上）",
+      "color": "#edd18e"
+    },
+    {
+      "id": "lukia",
+      "name": "Lukia（下）",
+      "color": "#8fd5f4"
+    }
+  ],
+  "lyricsData": [
+    {
+      "verseStart": 0.875,
+      "verseEnd": 6.3,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "そ",
+          "start": 0.875,
+          "end": 1.01,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 1.048,
+          "end": 1.469,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "日",
+          "start": 1.469,
+          "end": 1.635,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ひ"
+        },
+        {
+          "word": "は、",
+          "start": 1.635,
+          "end": 2.58,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "夏",
+          "start": 2.723,
+          "end": 3.07,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "なつ"
+        },
+        {
+          "word": "を",
+          "start": 3.07,
+          "end": 3.53,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "嫌",
+          "start": 4.257,
+          "end": 4.818,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "けん"
+        },
+        {
+          "word": "悪",
+          "start": 4.818,
+          "end": 5.367,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "お"
+        },
+        {
+          "word": "す",
+          "start": 5.367,
+          "end": 5.588,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "る",
+          "start": 5.588,
+          "end": 5.6,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "に",
+          "start": 5.805,
+          "end": 6,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "は",
+          "start": 6.003,
+          "end": 6.3,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 1.421,
+      "verseEnd": 3.96,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "う",
+          "start": 1.421,
+          "end": 2.04,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "だ",
+          "start": 2.04,
+          "end": 2.16,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "る",
+          "start": 2.16,
+          "end": 2.34,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "よ",
+          "start": 2.34,
+          "end": 2.48,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "う",
+          "start": 2.48,
+          "end": 2.62,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 2.62,
+          "end": 3.14,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "夏",
+          "start": 3.14,
+          "end": 3.66,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "なつ"
+        },
+        {
+          "word": "が",
+          "start": 3.66,
+          "end": 3.96,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 3.96,
+      "verseEnd": 7.1,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "身体",
+          "start": 3.96,
+          "end": 4.48,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "からだ"
+        },
+        {
+          "word": "を",
+          "start": 4.48,
+          "end": 5.14,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "侵",
+          "start": 5.14,
+          "end": 5.46,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "しん"
+        },
+        {
+          "word": "食",
+          "start": 5.46,
+          "end": 5.82,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "しょく"
+        },
+        {
+          "word": "し",
+          "start": 5.82,
+          "end": 6.15,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 6.15,
+          "end": 6.48,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "い",
+          "start": 6.48,
+          "end": 6.94,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "く",
+          "start": 6.94,
+          "end": 7.1,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 7.45,
+      "verseEnd": 12.78,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "十",
+          "start": 7.45,
+          "end": 7.762,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "じゅう"
+        },
+        {
+          "word": "分",
+          "start": 7.762,
+          "end": 8.392,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ぶん"
+        },
+        {
+          "word": "す",
+          "start": 8.392,
+          "end": 9.166,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ぎ",
+          "start": 9.166,
+          "end": 9.693,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "る",
+          "start": 9.693,
+          "end": 10.682,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "空",
+          "start": 10.682,
+          "end": 11.511,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "そら"
+        },
+        {
+          "word": "だ",
+          "start": 11.511,
+          "end": 12.003,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "っ",
+          "start": 12.003,
+          "end": 12.16,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "た",
+          "start": 12.16,
+          "end": 12.78,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 7.1,
+      "verseEnd": 13.1,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "君",
+          "start": 7.1,
+          "end": 7.52,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きみ"
+        },
+        {
+          "word": "を",
+          "start": 7.52,
+          "end": 7.94,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "攫",
+          "start": 7.94,
+          "end": 8.3,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "さら"
+        },
+        {
+          "word": "っ",
+          "start": 8.3,
+          "end": 8.5,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 8.5,
+          "end": 8.7,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "季",
+          "start": 8.7,
+          "end": 9.36,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "き"
+        },
+        {
+          "word": "節",
+          "start": 9.36,
+          "end": 9.78,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "せつ"
+        },
+        {
+          "word": "が",
+          "start": 9.78,
+          "end": 10.2,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "舞",
+          "start": 10.2,
+          "end": 10.72,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ま"
+        },
+        {
+          "word": "い",
+          "start": 10.72,
+          "end": 10.94,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "戻",
+          "start": 10.94,
+          "end": 11.32,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "もど"
+        },
+        {
+          "word": "っ",
+          "start": 11.32,
+          "end": 11.7,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 11.7,
+          "end": 12.08,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "く",
+          "start": 12.08,
+          "end": 12.42,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "る",
+          "start": 12.42,
+          "end": 13.1,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 13.73,
+      "verseEnd": 19.32,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "汚",
+          "start": 13.73,
+          "end": 14.08,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "けが"
+        },
+        {
+          "word": "れ",
+          "start": 14.08,
+          "end": 14.25,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "の",
+          "start": 14.25,
+          "end": 14.579,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "な",
+          "start": 14.579,
+          "end": 14.751,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "い",
+          "start": 14.751,
+          "end": 15.192,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "青",
+          "start": 15.192,
+          "end": 15.599,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "あお"
+        },
+        {
+          "word": "が",
+          "start": 15.599,
+          "end": 15.819,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ど",
+          "start": 15.819,
+          "end": 16.011,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "れ",
+          "start": 16.011,
+          "end": 16.226,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ほ",
+          "start": 16.226,
+          "end": 16.407,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ど",
+          "start": 16.407,
+          "end": 16.876,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "憎",
+          "start": 16.876,
+          "end": 17.241,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "にく"
+        },
+        {
+          "word": "ら",
+          "start": 17.241,
+          "end": 17.44,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "し",
+          "start": 17.44,
+          "end": 17.874,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "か",
+          "start": 17.874,
+          "end": 18.31,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "っ",
+          "start": 18.31,
+          "end": 18.46,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "た",
+          "start": 18.46,
+          "end": 18.612,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "か",
+          "start": 18.612,
+          "end": 19.32,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 14.2,
+      "verseEnd": 16.7,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "空",
+          "start": 14.2,
+          "end": 14.96,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "そら"
+        },
+        {
+          "word": "は",
+          "start": 14.96,
+          "end": 15.48,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "彩",
+          "start": 15.48,
+          "end": 15.96,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "いろ"
+        },
+        {
+          "word": "濃",
+          "start": 15.96,
+          "end": 16.42,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "こ"
+        },
+        {
+          "word": "く",
+          "start": 16.42,
+          "end": 16.7,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 20.227,
+      "verseEnd": 25.26,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "理",
+          "start": 20.227,
+          "end": 20.435,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "り"
+        },
+        {
+          "word": "解",
+          "start": 20.435,
+          "end": 20.866,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "かい"
+        },
+        {
+          "word": "な",
+          "start": 20.866,
+          "end": 21.258,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ど",
+          "start": 21.258,
+          "end": 21.622,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "求",
+          "start": 21.622,
+          "end": 21.936,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "もと"
+        },
+        {
+          "word": "め",
+          "start": 21.936,
+          "end": 22.153,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "て",
+          "start": 22.153,
+          "end": 22.315,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "も",
+          "start": 22.315,
+          "end": 22.682,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "無",
+          "start": 22.682,
+          "end": 23.106,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "む"
+        },
+        {
+          "word": "駄",
+          "start": 23.106,
+          "end": 23.373,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "だ"
+        },
+        {
+          "word": "で",
+          "start": 23.373,
+          "end": 23.719,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "あ",
+          "start": 23.719,
+          "end": 24.3,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ろ",
+          "start": 24.3,
+          "end": 24.759,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "う",
+          "start": 24.759,
+          "end": 25.26,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 16.7,
+      "verseEnd": 19.76,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "置",
+          "start": 16.7,
+          "end": 16.98,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "お"
+        },
+        {
+          "word": "き",
+          "start": 16.98,
+          "end": 17.18,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "去",
+          "start": 17.18,
+          "end": 17.32,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ざ"
+        },
+        {
+          "word": "り",
+          "start": 17.32,
+          "end": 17.52,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "に",
+          "start": 17.52,
+          "end": 17.72,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "さ",
+          "start": 17.72,
+          "end": 17.94,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "れ",
+          "start": 17.94,
+          "end": 18.13,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 18.13,
+          "end": 18.32,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "僕",
+          "start": 18.32,
+          "end": 18.84,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぼく"
+        },
+        {
+          "word": "だ",
+          "start": 18.84,
+          "end": 19.13,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "け",
+          "start": 19.13,
+          "end": 19.42,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "が",
+          "start": 19.42,
+          "end": 19.76,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 19.76,
+      "verseEnd": 24.66,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "こ",
+          "start": 19.76,
+          "end": 20.02,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 20.02,
+          "end": 20.28,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "世",
+          "start": 20.28,
+          "end": 20.53,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "せ"
+        },
+        {
+          "word": "界",
+          "start": 20.53,
+          "end": 20.78,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "かい"
+        },
+        {
+          "word": "で",
+          "start": 20.78,
+          "end": 21.38,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "風",
+          "start": 21.38,
+          "end": 21.78,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "かぜ"
+        },
+        {
+          "word": "に",
+          "start": 21.78,
+          "end": 22.12,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "揺",
+          "start": 22.12,
+          "end": 22.5,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ゆ"
+        },
+        {
+          "word": "れ",
+          "start": 22.5,
+          "end": 22.68,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 22.68,
+          "end": 22.86,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "そ",
+          "start": 22.86,
+          "end": 23.26,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "こ",
+          "start": 23.26,
+          "end": 23.48,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "に",
+          "start": 23.48,
+          "end": 23.76,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "在",
+          "start": 23.76,
+          "end": 23.98,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "あ"
+        },
+        {
+          "word": "っ",
+          "start": 23.98,
+          "end": 24.32,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 24.32,
+          "end": 24.66,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 26.081,
+      "verseEnd": 33.32,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "自",
+          "start": 26.081,
+          "end": 26.313,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "じ"
+        },
+        {
+          "word": "分",
+          "start": 26.313,
+          "end": 26.574,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ぶん"
+        },
+        {
+          "word": "の",
+          "start": 26.574,
+          "end": 26.786,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "存",
+          "start": 26.786,
+          "end": 27.749,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "そん"
+        },
+        {
+          "word": "在",
+          "start": 27.749,
+          "end": 28.299,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ざい"
+        },
+        {
+          "word": "は",
+          "start": 28.299,
+          "end": 28.778,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "こ",
+          "start": 28.778,
+          "end": 29.088,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "の",
+          "start": 29.088,
+          "end": 29.298,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "世",
+          "start": 29.298,
+          "end": 29.476,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "せ"
+        },
+        {
+          "word": "界",
+          "start": 29.476,
+          "end": 29.692,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "かい"
+        },
+        {
+          "word": "に",
+          "start": 29.692,
+          "end": 29.891,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "1",
+          "start": 29.891,
+          "end": 30.293,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ミ",
+          "start": 30.293,
+          "end": 30.473,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "リ",
+          "start": 30.473,
+          "end": 30.662,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "た",
+          "start": 30.662,
+          "end": 30.862,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "り",
+          "start": 30.862,
+          "end": 31.049,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "と",
+          "start": 31.049,
+          "end": 31.244,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "も",
+          "start": 31.244,
+          "end": 31.572,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "傷",
+          "start": 31.572,
+          "end": 31.829,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "きず"
+        },
+        {
+          "word": "を",
+          "start": 31.829,
+          "end": 32.128,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "残",
+          "start": 32.128,
+          "end": 32.487,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "のこ"
+        },
+        {
+          "word": "せ",
+          "start": 32.487,
+          "end": 32.805,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ず",
+          "start": 32.805,
+          "end": 33.32,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 26.712,
+      "verseEnd": 31.7,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "君",
+          "start": 26.712,
+          "end": 27.3,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きみ"
+        },
+        {
+          "word": "の",
+          "start": 27.3,
+          "end": 27.62,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "飲",
+          "start": 27.62,
+          "end": 27.86,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "の"
+        },
+        {
+          "word": "み",
+          "start": 27.86,
+          "end": 28.02,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "残",
+          "start": 28.02,
+          "end": 28.36,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "のこ"
+        },
+        {
+          "word": "し",
+          "start": 28.36,
+          "end": 28.66,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 28.66,
+          "end": 28.98,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "よ",
+          "start": 28.98,
+          "end": 29.15,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "う",
+          "start": 29.15,
+          "end": 29.32,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 29.32,
+          "end": 29.86,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "人",
+          "start": 29.86,
+          "end": 30.32,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "じん"
+        },
+        {
+          "word": "生",
+          "start": 30.32,
+          "end": 31.04,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "せい"
+        },
+        {
+          "word": "を",
+          "start": 31.04,
+          "end": 31.7,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 32.082,
+      "verseEnd": 37.9,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "背",
+          "start": 32.082,
+          "end": 32.74,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "せ"
+        },
+        {
+          "word": "負",
+          "start": 32.74,
+          "end": 32.96,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "お"
+        },
+        {
+          "word": "っ",
+          "start": 32.96,
+          "end": 33.23,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 33.23,
+          "end": 33.5,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "生",
+          "start": 33.5,
+          "end": 33.94,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "い"
+        },
+        {
+          "word": "き",
+          "start": 33.94,
+          "end": 34.16,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "続",
+          "start": 34.16,
+          "end": 34.68,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "つづ"
+        },
+        {
+          "word": "け",
+          "start": 34.68,
+          "end": 35.02,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "る",
+          "start": 35.02,
+          "end": 35.36,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "僕",
+          "start": 35.36,
+          "end": 36.06,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぼく"
+        },
+        {
+          "word": "の",
+          "start": 36.06,
+          "end": 36.34,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "身",
+          "start": 36.34,
+          "end": 36.6,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "み"
+        },
+        {
+          "word": "に",
+          "start": 36.6,
+          "end": 36.86,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "も",
+          "start": 36.86,
+          "end": 37.22,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 37.22,
+          "end": 37.54,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "れ",
+          "start": 37.54,
+          "end": 37.9,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 33.456,
+      "verseEnd": 38.66,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "生",
+          "start": 33.456,
+          "end": 33.956,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "せい"
+        },
+        {
+          "word": "を",
+          "start": 33.956,
+          "end": 34.541,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "受",
+          "start": 34.541,
+          "end": 34.974,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "う"
+        },
+        {
+          "word": "け",
+          "start": 34.974,
+          "end": 35.17,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "た",
+          "start": 35.17,
+          "end": 35.341,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "の",
+          "start": 35.341,
+          "end": 35.809,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "も",
+          "start": 35.809,
+          "end": 36.504,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "神",
+          "start": 36.504,
+          "end": 36.897,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "かみ"
+        },
+        {
+          "word": "の",
+          "start": 36.897,
+          "end": 37.53,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "気",
+          "start": 37.53,
+          "end": 37.769,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "き"
+        },
+        {
+          "word": "ま",
+          "start": 37.769,
+          "end": 38.11,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ぐ",
+          "start": 38.11,
+          "end": 38.301,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "れ",
+          "start": 38.301,
+          "end": 38.66,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 38.973,
+      "verseEnd": 43.22,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "君",
+          "start": 38.973,
+          "end": 39.14,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きみ"
+        },
+        {
+          "word": "が",
+          "start": 39.14,
+          "end": 39.54,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "諦",
+          "start": 39.54,
+          "end": 40.18,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "あきら"
+        },
+        {
+          "word": "め",
+          "start": 40.18,
+          "end": 40.47,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 40.47,
+          "end": 40.76,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "し",
+          "start": 40.76,
+          "end": 40.96,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ま",
+          "start": 40.96,
+          "end": 41.16,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "っ",
+          "start": 41.16,
+          "end": 41.51,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 41.51,
+          "end": 41.86,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "世",
+          "start": 41.86,
+          "end": 42.16,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "せ"
+        },
+        {
+          "word": "界",
+          "start": 42.16,
+          "end": 42.46,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "かい"
+        },
+        {
+          "word": "で",
+          "start": 42.46,
+          "end": 43.22,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 38.914,
+      "verseEnd": 44.74,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "対",
+          "start": 38.914,
+          "end": 39.167,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "たい"
+        },
+        {
+          "word": "し",
+          "start": 39.167,
+          "end": 39.329,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "て、",
+          "start": 39.329,
+          "end": 39.82,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "全",
+          "start": 39.82,
+          "end": 40.183,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "すべ"
+        },
+        {
+          "word": "て",
+          "start": 40.183,
+          "end": 40.384,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "か",
+          "start": 40.384,
+          "end": 40.704,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ら",
+          "start": 40.704,
+          "end": 41.119,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "祝",
+          "start": 41.119,
+          "end": 41.531,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "しゅく"
+        },
+        {
+          "word": "福",
+          "start": 41.531,
+          "end": 41.858,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ふく"
+        },
+        {
+          "word": "さ",
+          "start": 41.858,
+          "end": 42.16,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "れ",
+          "start": 42.16,
+          "end": 42.31,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "て",
+          "start": 42.31,
+          "end": 42.727,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "い",
+          "start": 42.727,
+          "end": 43.05,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "る",
+          "start": 43.05,
+          "end": 43.458,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "君",
+          "start": 43.458,
+          "end": 43.977,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "きみ"
+        },
+        {
+          "word": "は",
+          "start": 43.977,
+          "end": 44.74,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 43.22,
+      "verseEnd": 50.6,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "一",
+          "start": 43.22,
+          "end": 43.92,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "いち"
+        },
+        {
+          "word": "文",
+          "start": 43.92,
+          "end": 44.28,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "もん"
+        },
+        {
+          "word": "に",
+          "start": 44.28,
+          "end": 44.78,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "も",
+          "start": 44.78,
+          "end": 45.06,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 45.06,
+          "end": 45.3,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ら",
+          "start": 45.3,
+          "end": 45.54,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 45.54,
+          "end": 45.98,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "い",
+          "start": 45.98,
+          "end": 46.42,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "懺",
+          "start": 46.42,
+          "end": 47.2,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ざん"
+        },
+        {
+          "word": "悔",
+          "start": 47.2,
+          "end": 47.98,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "げ"
+        },
+        {
+          "word": "を",
+          "start": 47.98,
+          "end": 48.44,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "続",
+          "start": 48.44,
+          "end": 49.08,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "つづ"
+        },
+        {
+          "word": "け",
+          "start": 49.08,
+          "end": 49.48,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 49.48,
+          "end": 49.88,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "い",
+          "start": 49.88,
+          "end": 50.24,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "る",
+          "start": 50.24,
+          "end": 50.6,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 45.108,
+      "verseEnd": 46.51,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "煌",
+          "start": 45.108,
+          "end": 45.409,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "きら"
+        },
+        {
+          "word": "煌",
+          "start": 45.409,
+          "end": 45.71,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "きら"
+        },
+        {
+          "word": "と",
+          "start": 45.71,
+          "end": 46.51,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 47.326,
+      "verseEnd": 51.463,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "『",
+          "start": 47.326,
+          "end": 47.327,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "夏",
+          "start": 47.327,
+          "end": 47.846,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "なつ"
+        },
+        {
+          "word": "、",
+          "start": 47.846,
+          "end": 47.847,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "終",
+          "start": 47.847,
+          "end": 48.259,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "お"
+        },
+        {
+          "word": "わ",
+          "start": 48.259,
+          "end": 48.778,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "る",
+          "start": 48.778,
+          "end": 49.02,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "の",
+          "start": 49.02,
+          "end": 49.368,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "寂",
+          "start": 49.368,
+          "end": 50.147,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "さび"
+        },
+        {
+          "word": "し",
+          "start": 50.147,
+          "end": 50.536,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "い",
+          "start": 50.536,
+          "end": 50.922,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "よ",
+          "start": 50.922,
+          "end": 51.251,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "な』",
+          "start": 51.251,
+          "end": 51.463,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 51.463,
+      "verseEnd": 58.56,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "君",
+          "start": 51.463,
+          "end": 51.98,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "きみ"
+        },
+        {
+          "word": "の",
+          "start": 51.98,
+          "end": 52.745,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "屈",
+          "start": 52.745,
+          "end": 53.432,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "くっ"
+        },
+        {
+          "word": "託",
+          "start": 53.432,
+          "end": 53.861,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "たく"
+        },
+        {
+          "word": "の",
+          "start": 53.861,
+          "end": 54.316,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "な",
+          "start": 54.316,
+          "end": 54.661,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "い",
+          "start": 54.661,
+          "end": 55.013,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "笑",
+          "start": 55.013,
+          "end": 55.439,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "え"
+        },
+        {
+          "word": "顔",
+          "start": 55.439,
+          "end": 55.764,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "がお"
+        },
+        {
+          "word": "が",
+          "start": 55.764,
+          "end": 56.002,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "私",
+          "start": 56.002,
+          "end": 56.287,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "わたし"
+        },
+        {
+          "word": "の",
+          "start": 56.287,
+          "end": 56.694,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "喉",
+          "start": 56.694,
+          "end": 56.984,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "のど"
+        },
+        {
+          "word": "を",
+          "start": 56.984,
+          "end": 57.22,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "一",
+          "start": 57.22,
+          "end": 57.53,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ひと"
+        },
+        {
+          "word": "掴",
+          "start": 57.53,
+          "end": 57.807,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "つか"
+        },
+        {
+          "word": "み",
+          "start": 57.807,
+          "end": 58.56,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 50.6,
+      "verseEnd": 57.04,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "僕",
+          "start": 50.6,
+          "end": 51.5,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぼく"
+        },
+        {
+          "word": "が",
+          "start": 51.5,
+          "end": 51.96,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "手",
+          "start": 51.96,
+          "end": 52.36,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "て"
+        },
+        {
+          "word": "を",
+          "start": 52.36,
+          "end": 52.74,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "離",
+          "start": 52.74,
+          "end": 53.04,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "はな"
+        },
+        {
+          "word": "し",
+          "start": 53.04,
+          "end": 53.43,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 53.43,
+          "end": 53.82,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "あ",
+          "start": 53.82,
+          "end": 54.22,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 54.22,
+          "end": 54.62,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "一",
+          "start": 54.62,
+          "end": 55.24,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "いっ"
+        },
+        {
+          "word": "瞬",
+          "start": 55.24,
+          "end": 55.78,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "しゅん"
+        },
+        {
+          "word": "を",
+          "start": 55.78,
+          "end": 56.12,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "君",
+          "start": 56.12,
+          "end": 56.36,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きみ"
+        },
+        {
+          "word": "は",
+          "start": 56.36,
+          "end": 57.04,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 58.867,
+      "verseEnd": 63.88,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "絞",
+          "start": 58.867,
+          "end": 59.275,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "し"
+        },
+        {
+          "word": "め",
+          "start": 59.275,
+          "end": 59.668,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "る",
+          "start": 59.668,
+          "end": 59.856,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "で",
+          "start": 59.856,
+          "end": 60.687,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "も",
+          "start": 60.687,
+          "end": 60.989,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "な",
+          "start": 60.989,
+          "end": 61.606,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "く、",
+          "start": 61.606,
+          "end": 61.921,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "た",
+          "start": 61.921,
+          "end": 62.107,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "だ",
+          "start": 62.107,
+          "end": 62.282,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "た",
+          "start": 62.282,
+          "end": 62.457,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "だ",
+          "start": 62.457,
+          "end": 62.738,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "罪",
+          "start": 62.738,
+          "end": 63.068,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ざい"
+        },
+        {
+          "word": "悪",
+          "start": 63.068,
+          "end": 63.246,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "あく"
+        },
+        {
+          "word": "感",
+          "start": 63.246,
+          "end": 63.572,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "かん"
+        },
+        {
+          "word": "を",
+          "start": 63.572,
+          "end": 63.88,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 57.04,
+      "verseEnd": 63.06,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "僕",
+          "start": 57.04,
+          "end": 57.74,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぼく"
+        },
+        {
+          "word": "に",
+          "start": 57.74,
+          "end": 58.34,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "一",
+          "start": 58.34,
+          "end": 59.0,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "いっ"
+        },
+        {
+          "word": "生",
+          "start": 59.0,
+          "end": 59.36,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "しょう"
+        },
+        {
+          "word": "後",
+          "start": 59.36,
+          "end": 59.88,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "こう"
+        },
+        {
+          "word": "悔",
+          "start": 59.88,
+          "end": 60.7,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "かい"
+        },
+        {
+          "word": "さ",
+          "start": 60.7,
+          "end": 61.04,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "せ",
+          "start": 61.04,
+          "end": 61.4,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "る",
+          "start": 61.4,
+          "end": 61.78,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "気",
+          "start": 61.78,
+          "end": 62.14,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "き"
+        },
+        {
+          "word": "な",
+          "start": 62.14,
+          "end": 62.247,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん",
+          "start": 62.247,
+          "end": 62.353,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "だ",
+          "start": 62.353,
+          "end": 62.46,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ね",
+          "start": 62.46,
+          "end": 63.06,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 63.397,
+      "verseEnd": 69.66,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "思",
+          "start": 63.397,
+          "end": 64.2,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "おも"
+        },
+        {
+          "word": "い",
+          "start": 64.2,
+          "end": 64.58,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "出",
+          "start": 64.58,
+          "end": 65.0,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "で"
+        },
+        {
+          "word": "な",
+          "start": 65.0,
+          "end": 65.32,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ど",
+          "start": 65.32,
+          "end": 65.5,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "何",
+          "start": 65.5,
+          "end": 66.0,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "なん"
+        },
+        {
+          "word": "の",
+          "start": 66.0,
+          "end": 66.6,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "意",
+          "start": 66.6,
+          "end": 67.36,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "い"
+        },
+        {
+          "word": "味",
+          "start": 67.36,
+          "end": 67.74,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "み"
+        },
+        {
+          "word": "も",
+          "start": 67.74,
+          "end": 68.24,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 68.24,
+          "end": 68.64,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "さ",
+          "start": 68.64,
+          "end": 68.98,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 68.98,
+          "end": 69.32,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "い",
+          "start": 69.32,
+          "end": 69.66,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 64.047,
+      "verseEnd": 65.266,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "植",
+          "start": 64.047,
+          "end": 64.413,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "う"
+        },
+        {
+          "word": "え",
+          "start": 64.413,
+          "end": 64.62,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "付",
+          "start": 64.62,
+          "end": 64.784,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "つ"
+        },
+        {
+          "word": "け",
+          "start": 64.784,
+          "end": 64.994,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "る",
+          "start": 64.994,
+          "end": 65.266,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 65.266,
+      "verseEnd": 70.4,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "信",
+          "start": 65.266,
+          "end": 65.649,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "しん"
+        },
+        {
+          "word": "頼",
+          "start": 65.649,
+          "end": 65.897,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "らい"
+        },
+        {
+          "word": "も",
+          "start": 65.897,
+          "end": 66.073,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "友",
+          "start": 66.073,
+          "end": 66.282,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ゆう"
+        },
+        {
+          "word": "情",
+          "start": 66.282,
+          "end": 66.482,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "じょう"
+        },
+        {
+          "word": "も",
+          "start": 66.482,
+          "end": 66.72,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "塗",
+          "start": 66.72,
+          "end": 67.028,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ぬ"
+        },
+        {
+          "word": "り",
+          "start": 67.028,
+          "end": 67.377,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "潰",
+          "start": 67.377,
+          "end": 67.563,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "つぶ"
+        },
+        {
+          "word": "し",
+          "start": 67.563,
+          "end": 67.758,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "う",
+          "start": 67.758,
+          "end": 67.955,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "る",
+          "start": 67.955,
+          "end": 68.446,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "劣",
+          "start": 68.446,
+          "end": 68.964,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "れっ"
+        },
+        {
+          "word": "等",
+          "start": 68.964,
+          "end": 69.386,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "とう"
+        },
+        {
+          "word": "感",
+          "start": 69.386,
+          "end": 69.812,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "かん"
+        },
+        {
+          "word": "と",
+          "start": 69.812,
+          "end": 70.4,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 69.66,
+      "verseEnd": 75.9,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "君",
+          "start": 69.66,
+          "end": 70.32,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きみ"
+        },
+        {
+          "word": "の",
+          "start": 70.32,
+          "end": 70.96,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "呪",
+          "start": 70.96,
+          "end": 71.58,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "のろ"
+        },
+        {
+          "word": "い",
+          "start": 71.58,
+          "end": 71.9,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 71.9,
+          "end": 72.1,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "よ",
+          "start": 72.1,
+          "end": 72.31,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "う",
+          "start": 72.31,
+          "end": 72.52,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 72.52,
+          "end": 73.52,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "寝",
+          "start": 73.52,
+          "end": 74.06,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ね"
+        },
+        {
+          "word": "顔",
+          "start": 74.06,
+          "end": 74.52,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "がお"
+        },
+        {
+          "word": "の",
+          "start": 74.52,
+          "end": 74.78,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "前",
+          "start": 74.78,
+          "end": 75.16,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "まえ"
+        },
+        {
+          "word": "で",
+          "start": 75.16,
+          "end": 75.53,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "は",
+          "start": 75.53,
+          "end": 75.9,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 70.94,
+      "verseEnd": 75.98,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "私",
+          "start": 70.94,
+          "end": 72.288,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "わたし"
+        },
+        {
+          "word": "は",
+          "start": 72.288,
+          "end": 73.476,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "共",
+          "start": 73.476,
+          "end": 73.755,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "きょう"
+        },
+        {
+          "word": "生",
+          "start": 73.755,
+          "end": 74.092,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "せい"
+        },
+        {
+          "word": "し",
+          "start": 74.092,
+          "end": 74.487,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "続",
+          "start": 74.487,
+          "end": 74.667,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "つづ"
+        },
+        {
+          "word": "け",
+          "start": 74.667,
+          "end": 74.836,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "る",
+          "start": 74.836,
+          "end": 75.025,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 75.025,
+          "end": 75.552,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "か",
+          "start": 75.552,
+          "end": 75.98,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 102.241,
+      "verseEnd": 107.54,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "君",
+          "start": 102.241,
+          "end": 102.542,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きみ"
+        },
+        {
+          "word": "を",
+          "start": 102.542,
+          "end": 103.516,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "壊",
+          "start": 103.516,
+          "end": 103.974,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "こわ"
+        },
+        {
+          "word": "し",
+          "start": 103.974,
+          "end": 104.204,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 104.204,
+          "end": 105.1,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "や",
+          "start": 105.315,
+          "end": 105.551,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "り",
+          "start": 105.551,
+          "end": 105.768,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "た",
+          "start": 105.768,
+          "end": 105.88,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "い",
+          "start": 105.982,
+          "end": 106.2,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "と",
+          "start": 106.35,
+          "end": 106.66,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "思",
+          "start": 106.74,
+          "end": 106.915,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "おも"
+        },
+        {
+          "word": "っ",
+          "start": 106.915,
+          "end": 107.083,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 107.083,
+          "end": 107.54,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 102.36,
+      "verseEnd": 106.16,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "神",
+          "start": 102.36,
+          "end": 103.12,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "かみ"
+        },
+        {
+          "word": "も",
+          "start": 103.12,
+          "end": 103.4,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "仏",
+          "start": 103.4,
+          "end": 103.78,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ほとけ"
+        },
+        {
+          "word": "も",
+          "start": 103.78,
+          "end": 104.14,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "救",
+          "start": 104.14,
+          "end": 104.5,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "すく"
+        },
+        {
+          "word": "い",
+          "start": 104.5,
+          "end": 104.78,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "は",
+          "start": 104.78,
+          "end": 105.02,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "も",
+          "start": 105.02,
+          "end": 105.38,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 105.38,
+          "end": 105.58,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ら",
+          "start": 105.58,
+          "end": 105.76,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "さ",
+          "start": 105.76,
+          "end": 105.96,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ず",
+          "start": 105.96,
+          "end": 106.16,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 108.382,
+      "verseEnd": 113.98,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "そ",
+          "start": 108.382,
+          "end": 108.558,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ん",
+          "start": 108.558,
+          "end": 108.795,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "な",
+          "start": 108.795,
+          "end": 110.068,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "自",
+          "start": 110.068,
+          "end": 110.234,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "じ"
+        },
+        {
+          "word": "分",
+          "start": 110.234,
+          "end": 110.529,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ぶん"
+        },
+        {
+          "word": "を",
+          "start": 110.529,
+          "end": 111.696,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "恥",
+          "start": 111.696,
+          "end": 111.927,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "は"
+        },
+        {
+          "word": "じ",
+          "start": 111.927,
+          "end": 112.156,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "て",
+          "start": 112.156,
+          "end": 112.664,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "も",
+          "start": 112.664,
+          "end": 112.839,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "い",
+          "start": 112.839,
+          "end": 113.043,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "た",
+          "start": 113.043,
+          "end": 113.21,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "が",
+          "start": 113.21,
+          "end": 113.98,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 106.16,
+      "verseEnd": 109.2,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "永",
+          "start": 106.16,
+          "end": 106.5,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "えい"
+        },
+        {
+          "word": "遠",
+          "start": 106.5,
+          "end": 106.9,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "えん"
+        },
+        {
+          "word": "に",
+          "start": 106.9,
+          "end": 107.22,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "裁",
+          "start": 107.22,
+          "end": 107.54,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "さば"
+        },
+        {
+          "word": "か",
+          "start": 107.54,
+          "end": 107.74,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "れ",
+          "start": 107.74,
+          "end": 107.927,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 107.927,
+          "end": 108.113,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "い",
+          "start": 108.113,
+          "end": 108.3,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "僕",
+          "start": 108.3,
+          "end": 108.84,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぼく"
+        },
+        {
+          "word": "は",
+          "start": 108.84,
+          "end": 109.2,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 109.2,
+      "verseEnd": 114.02,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "瞼",
+          "start": 109.2,
+          "end": 110.32,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "まぶた"
+        },
+        {
+          "word": "す",
+          "start": 110.32,
+          "end": 110.86,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ら",
+          "start": 110.86,
+          "end": 111.36,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "閉",
+          "start": 111.36,
+          "end": 112.04,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "と"
+        },
+        {
+          "word": "じ",
+          "start": 112.04,
+          "end": 112.36,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ら",
+          "start": 112.36,
+          "end": 112.94,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "れ",
+          "start": 112.94,
+          "end": 113.3,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ぬ",
+          "start": 113.3,
+          "end": 114.02,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 114.653,
+      "verseEnd": 118.024,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "一",
+          "start": 114.653,
+          "end": 115.074,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "いち"
+        },
+        {
+          "word": "度",
+          "start": 115.074,
+          "end": 115.272,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ど"
+        },
+        {
+          "word": "で",
+          "start": 115.272,
+          "end": 115.635,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "い",
+          "start": 115.635,
+          "end": 115.824,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "い、",
+          "start": 115.824,
+          "end": 116.246,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "聖",
+          "start": 116.246,
+          "end": 116.613,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "せい"
+        },
+        {
+          "word": "人",
+          "start": 116.613,
+          "end": 117.006,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "じん"
+        },
+        {
+          "word": "の",
+          "start": 117.006,
+          "end": 117.26,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "よ",
+          "start": 117.26,
+          "end": 117.414,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "う",
+          "start": 117.414,
+          "end": 117.784,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "な",
+          "start": 117.784,
+          "end": 118.024,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 115.14,
+      "verseEnd": 120.86,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "何",
+          "start": 115.14,
+          "end": 115.9,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "なに"
+        },
+        {
+          "word": "も",
+          "start": 115.9,
+          "end": 116.3,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "感",
+          "start": 116.3,
+          "end": 116.71,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "かん"
+        },
+        {
+          "word": "じ",
+          "start": 116.71,
+          "end": 117.12,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 117.12,
+          "end": 117.37,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "い",
+          "start": 117.37,
+          "end": 117.62,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "心",
+          "start": 117.62,
+          "end": 118.5,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "こころ"
+        },
+        {
+          "word": "で",
+          "start": 118.5,
+          "end": 119.26,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "あ",
+          "start": 119.26,
+          "end": 119.71,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "る",
+          "start": 119.71,
+          "end": 120.16,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 120.16,
+          "end": 120.62,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "に",
+          "start": 120.62,
+          "end": 120.86,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 118.024,
+      "verseEnd": 121.444,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "思",
+          "start": 118.024,
+          "end": 118.816,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "し"
+        },
+        {
+          "word": "考",
+          "start": 118.816,
+          "end": 119.314,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "こう"
+        },
+        {
+          "word": "を",
+          "start": 119.314,
+          "end": 119.71,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "歪",
+          "start": 119.71,
+          "end": 120.268,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ゆが"
+        },
+        {
+          "word": "め",
+          "start": 120.268,
+          "end": 120.641,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "て、",
+          "start": 120.641,
+          "end": 121.444,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 120.86,
+      "verseEnd": 126.42,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "焼",
+          "start": 120.86,
+          "end": 121.22,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "や"
+        },
+        {
+          "word": "け",
+          "start": 121.22,
+          "end": 121.36,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "付",
+          "start": 121.36,
+          "end": 121.54,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "つ"
+        },
+        {
+          "word": "く",
+          "start": 121.54,
+          "end": 122.02,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "よ",
+          "start": 122.02,
+          "end": 122.13,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "う",
+          "start": 122.13,
+          "end": 122.24,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 122.24,
+          "end": 122.78,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "痛",
+          "start": 122.78,
+          "end": 123.02,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "いた"
+        },
+        {
+          "word": "み",
+          "start": 123.02,
+          "end": 123.36,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "だ",
+          "start": 123.36,
+          "end": 123.64,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "け",
+          "start": 123.64,
+          "end": 123.92,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "残",
+          "start": 123.92,
+          "end": 124.52,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "のこ"
+        },
+        {
+          "word": "る",
+          "start": 124.52,
+          "end": 124.74,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 124.74,
+          "end": 125.18,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "は",
+          "start": 125.18,
+          "end": 125.62,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "何",
+          "start": 125.62,
+          "end": 126.02,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "な"
+        },
+        {
+          "word": "故",
+          "start": 126.02,
+          "end": 126.42,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぜ"
+        }
+      ]
+    },
+    {
+      "verseStart": 121.444,
+      "verseEnd": 126.807,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "醜",
+          "start": 121.444,
+          "end": 121.831,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "みにく"
+        },
+        {
+          "word": "い",
+          "start": 121.831,
+          "end": 122.679,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "内",
+          "start": 122.679,
+          "end": 123.043,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ない"
+        },
+        {
+          "word": "面",
+          "start": 123.043,
+          "end": 123.241,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "めん"
+        },
+        {
+          "word": "を",
+          "start": 123.241,
+          "end": 123.427,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "抉",
+          "start": 123.427,
+          "end": 123.762,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "えぐ"
+        },
+        {
+          "word": "り",
+          "start": 123.762,
+          "end": 124.032,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "出",
+          "start": 124.032,
+          "end": 124.21,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "だ"
+        },
+        {
+          "word": "し",
+          "start": 124.21,
+          "end": 124.428,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "て",
+          "start": 124.428,
+          "end": 124.604,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "や",
+          "start": 124.604,
+          "end": 124.856,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "る",
+          "start": 124.856,
+          "end": 125.291,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "の",
+          "start": 125.291,
+          "end": 126.007,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "だ",
+          "start": 126.007,
+          "end": 126.807,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 127.785,
+      "verseEnd": 130.98,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "見",
+          "start": 127.785,
+          "end": 128.085,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "み"
+        },
+        {
+          "word": "ろ！",
+          "start": 128.085,
+          "end": 128.577,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "見",
+          "start": 128.577,
+          "end": 128.754,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "み"
+        },
+        {
+          "word": "ろ！",
+          "start": 128.754,
+          "end": 129.36,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "見",
+          "start": 129.36,
+          "end": 129.554,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "み"
+        },
+        {
+          "word": "ろ！",
+          "start": 129.554,
+          "end": 130.157,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "見",
+          "start": 130.157,
+          "end": 130.337,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "み"
+        },
+        {
+          "word": "ろ！",
+          "start": 130.337,
+          "end": 130.98,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 131.032,
+      "verseEnd": 134.08,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "(",
+          "start": 131.032,
+          "end": 131.033,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "見",
+          "start": 131.033,
+          "end": 131.24,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "み"
+        },
+        {
+          "word": "ろ！",
+          "start": 131.24,
+          "end": 131.87,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "見",
+          "start": 131.87,
+          "end": 132.04,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "み"
+        },
+        {
+          "word": "ろ！",
+          "start": 132.04,
+          "end": 132.631,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "見",
+          "start": 132.631,
+          "end": 132.804,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "み"
+        },
+        {
+          "word": "ろ！",
+          "start": 132.804,
+          "end": 133.347,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "見",
+          "start": 133.347,
+          "end": 133.516,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "み"
+        },
+        {
+          "word": "ろ！)",
+          "start": 133.516,
+          "end": 134.08,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 127.007,
+      "verseEnd": 134.06,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "僕",
+          "start": 127.007,
+          "end": 127.64,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぼく"
+        },
+        {
+          "word": "に",
+          "start": 127.64,
+          "end": 128.16,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "慰",
+          "start": 128.16,
+          "end": 128.7,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "なぐさ"
+        },
+        {
+          "word": "め",
+          "start": 128.7,
+          "end": 129.28,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 129.28,
+          "end": 129.74,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "機",
+          "start": 129.74,
+          "end": 130.1,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "き"
+        },
+        {
+          "word": "会",
+          "start": 130.1,
+          "end": 130.82,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "かい"
+        },
+        {
+          "word": "な",
+          "start": 130.82,
+          "end": 131.22,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ど",
+          "start": 131.22,
+          "end": 131.64,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "与",
+          "start": 131.64,
+          "end": 132.18,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "あた"
+        },
+        {
+          "word": "え",
+          "start": 132.18,
+          "end": 132.56,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ず",
+          "start": 132.56,
+          "end": 132.84,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "君",
+          "start": 132.84,
+          "end": 133.42,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きみ"
+        },
+        {
+          "word": "は",
+          "start": 133.42,
+          "end": 134.06,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 135.514,
+      "verseEnd": 139.648,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "今",
+          "start": 135.514,
+          "end": 135.865,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "いま"
+        },
+        {
+          "word": "か",
+          "start": 135.865,
+          "end": 136.082,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ら",
+          "start": 136.082,
+          "end": 136.496,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "お",
+          "start": 136.496,
+          "end": 137.052,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "前",
+          "start": 137.052,
+          "end": 137.552,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "まえ"
+        },
+        {
+          "word": "を",
+          "start": 137.552,
+          "end": 137.815,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "突",
+          "start": 137.815,
+          "end": 138.143,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "つ"
+        },
+        {
+          "word": "き",
+          "start": 138.143,
+          "end": 138.357,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "落",
+          "start": 138.357,
+          "end": 138.547,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "お"
+        },
+        {
+          "word": "と",
+          "start": 138.547,
+          "end": 138.848,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "す",
+          "start": 138.848,
+          "end": 139.648,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 134.06,
+      "verseEnd": 138.78,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "た",
+          "start": 134.06,
+          "end": 134.52,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "だ",
+          "start": 134.52,
+          "end": 134.98,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "夏",
+          "start": 134.98,
+          "end": 135.68,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "なつ"
+        },
+        {
+          "word": "を",
+          "start": 135.68,
+          "end": 136.06,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "罰",
+          "start": 136.06,
+          "end": 136.38,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ばつ"
+        },
+        {
+          "word": "と",
+          "start": 136.38,
+          "end": 136.76,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "し",
+          "start": 136.76,
+          "end": 137.03,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 137.03,
+          "end": 137.3,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "刻",
+          "start": 137.3,
+          "end": 137.82,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きざ"
+        },
+        {
+          "word": "ん",
+          "start": 137.82,
+          "end": 138.09,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "で",
+          "start": 138.09,
+          "end": 138.36,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "い",
+          "start": 138.36,
+          "end": 138.5,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "っ",
+          "start": 138.5,
+          "end": 138.64,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 138.64,
+          "end": 138.78,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 139.76,
+      "verseEnd": 146.818,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "裏",
+          "start": 139.76,
+          "end": 140.089,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "うら"
+        },
+        {
+          "word": "切",
+          "start": 140.089,
+          "end": 140.449,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ぎ"
+        },
+        {
+          "word": "り",
+          "start": 140.449,
+          "end": 140.83,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "は",
+          "start": 140.83,
+          "end": 141.294,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "随",
+          "start": 141.294,
+          "end": 142.173,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ずい"
+        },
+        {
+          "word": "分",
+          "start": 142.173,
+          "end": 143.188,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "ぶん"
+        },
+        {
+          "word": "前",
+          "start": 143.188,
+          "end": 143.483,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "まえ"
+        },
+        {
+          "word": "か",
+          "start": 143.483,
+          "end": 143.983,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ら",
+          "start": 143.983,
+          "end": 144.332,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "計",
+          "start": 144.332,
+          "end": 144.543,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "けい"
+        },
+        {
+          "word": "画",
+          "start": 144.543,
+          "end": 144.72,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "かく"
+        },
+        {
+          "word": "さ",
+          "start": 144.72,
+          "end": 144.957,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "れ",
+          "start": 144.957,
+          "end": 145.187,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "て",
+          "start": 145.187,
+          "end": 145.519,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "い",
+          "start": 145.519,
+          "end": 145.721,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "た",
+          "start": 145.721,
+          "end": 146.018,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "と",
+          "start": 146.018,
+          "end": 146.818,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 138.78,
+      "verseEnd": 145.34,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "祭",
+          "start": 138.78,
+          "end": 140.14,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "まつ"
+        },
+        {
+          "word": "り",
+          "start": 140.14,
+          "end": 140.38,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 140.38,
+          "end": 141.02,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "甘",
+          "start": 141.02,
+          "end": 141.7,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "あま"
+        },
+        {
+          "word": "い",
+          "start": 141.7,
+          "end": 142.2,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "林",
+          "start": 142.2,
+          "end": 142.87,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "りん"
+        },
+        {
+          "word": "檎",
+          "start": 142.87,
+          "end": 143.54,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ご"
+        },
+        {
+          "word": "の",
+          "start": 143.54,
+          "end": 143.94,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "よ",
+          "start": 143.94,
+          "end": 144.32,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "う",
+          "start": 144.32,
+          "end": 144.7,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 144.7,
+          "end": 145.34,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 147.006,
+      "verseEnd": 149.78,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "全",
+          "start": 147.006,
+          "end": 147.296,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "すべ"
+        },
+        {
+          "word": "て",
+          "start": 147.296,
+          "end": 147.457,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "を",
+          "start": 147.457,
+          "end": 147.646,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "知",
+          "start": 147.646,
+          "end": 148.119,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "し"
+        },
+        {
+          "word": "っ",
+          "start": 148.119,
+          "end": 148.335,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "た",
+          "start": 148.335,
+          "end": 148.521,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "君",
+          "start": 148.521,
+          "end": 148.801,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "きみ"
+        },
+        {
+          "word": "の",
+          "start": 148.801,
+          "end": 149,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "顔",
+          "start": 149,
+          "end": 149.178,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "かお"
+        },
+        {
+          "word": "に",
+          "start": 149.178,
+          "end": 149.78,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 145.34,
+      "verseEnd": 148.78,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "頬",
+          "start": 145.34,
+          "end": 146.1,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ほお"
+        },
+        {
+          "word": "に",
+          "start": 146.1,
+          "end": 146.66,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "手",
+          "start": 146.66,
+          "end": 147.06,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "て"
+        },
+        {
+          "word": "は",
+          "start": 147.06,
+          "end": 147.48,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "届",
+          "start": 147.48,
+          "end": 147.88,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "とど"
+        },
+        {
+          "word": "か",
+          "start": 147.88,
+          "end": 148.26,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ぬ",
+          "start": 148.26,
+          "end": 148.78,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 150.106,
+      "verseEnd": 154.329,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "私",
+          "start": 150.106,
+          "end": 150.518,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "わたし"
+        },
+        {
+          "word": "は",
+          "start": 150.518,
+          "end": 150.712,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "青",
+          "start": 150.712,
+          "end": 150.902,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "あお"
+        },
+        {
+          "word": "す",
+          "start": 150.902,
+          "end": 151.468,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "ぎ",
+          "start": 151.468,
+          "end": 151.768,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "る",
+          "start": 151.768,
+          "end": 151.985,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "空",
+          "start": 151.985,
+          "end": 152.181,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "そら"
+        },
+        {
+          "word": "を",
+          "start": 152.181,
+          "end": 152.312,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "見",
+          "start": 152.312,
+          "end": 152.75,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "み"
+        },
+        {
+          "word": "た",
+          "start": 152.75,
+          "end": 153.529,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "い",
+          "start": 153.529,
+          "end": 154.329,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 148.78,
+      "verseEnd": 152.62,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "こ",
+          "start": 148.78,
+          "end": 149.35,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 149.35,
+          "end": 149.92,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "先",
+          "start": 149.92,
+          "end": 150.54,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "さき"
+        },
+        {
+          "word": "一",
+          "start": 150.54,
+          "end": 151.0,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "いち"
+        },
+        {
+          "word": "度",
+          "start": 151.0,
+          "end": 151.38,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ど"
+        },
+        {
+          "word": "と",
+          "start": 151.38,
+          "end": 151.78,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "し",
+          "start": 151.78,
+          "end": 152.2,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 152.2,
+          "end": 152.62,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 156.042,
+      "verseEnd": 158.435,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "『あ",
+          "start": 156.042,
+          "end": 156.553,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "っ、",
+          "start": 156.553,
+          "end": 156.793,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "お",
+          "start": 156.793,
+          "end": 157.231,
+          "timed": true,
+          "endLocked": false
+        },
+        {
+          "word": "祭",
+          "start": 157.231,
+          "end": 157.635,
+          "timed": true,
+          "endLocked": false,
+          "furigana": "まつ"
+        },
+        {
+          "word": "り、",
+          "start": 157.635,
+          "end": 158.435,
+          "timed": true,
+          "endLocked": false
+        }
+      ]
+    },
+    {
+      "verseStart": 155.52,
+      "verseEnd": 159.04,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "そ",
+          "start": 155.52,
+          "end": 155.89,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "れ",
+          "start": 155.89,
+          "end": 156.26,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "が",
+          "start": 156.26,
+          "end": 156.6,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "冬",
+          "start": 156.6,
+          "end": 157.1,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ふゆ"
+        },
+        {
+          "word": "で",
+          "start": 157.1,
+          "end": 157.36,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "あ",
+          "start": 157.36,
+          "end": 157.78,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "っ",
+          "start": 157.78,
+          "end": 157.93,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 157.93,
+          "end": 158.08,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 158.08,
+          "end": 158.24,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ら",
+          "start": 158.24,
+          "end": 158.4,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ば",
+          "start": 158.4,
+          "end": 159.04,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 159.511,
+      "verseEnd": 164.2,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "5",
+          "start": 159.511,
+          "end": 159.67,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "時",
+          "start": 159.67,
+          "end": 159.9,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "じ"
+        },
+        {
+          "word": "に",
+          "start": 159.9,
+          "end": 160.18,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "い",
+          "start": 160.18,
+          "end": 160.59,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "つ",
+          "start": 160.59,
+          "end": 161.0,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "も",
+          "start": 161.0,
+          "end": 161.28,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 161.28,
+          "end": 161.43,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "と",
+          "start": 161.43,
+          "end": 161.58,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "こ",
+          "start": 161.58,
+          "end": 162.14,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "集",
+          "start": 162.14,
+          "end": 162.96,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "しゅう"
+        },
+        {
+          "word": "合",
+          "start": 162.96,
+          "end": 163.7,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ごう"
+        },
+        {
+          "word": "な』",
+          "start": 163.7,
+          "end": 164.2,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 160.0,
+      "verseEnd": 164.6,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "凍",
+          "start": 160.0,
+          "end": 160.44,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "こお"
+        },
+        {
+          "word": "っ",
+          "start": 160.44,
+          "end": 160.61,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 160.61,
+          "end": 160.78,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "声",
+          "start": 160.78,
+          "end": 161.2,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "こえ"
+        },
+        {
+          "word": "に",
+          "start": 161.2,
+          "end": 161.88,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "諦",
+          "start": 161.88,
+          "end": 162.52,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "あきら"
+        },
+        {
+          "word": "め",
+          "start": 162.52,
+          "end": 162.84,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "も",
+          "start": 162.84,
+          "end": 163.12,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "つ",
+          "start": 163.12,
+          "end": 163.2,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "く",
+          "start": 163.2,
+          "end": 163.48,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "だ",
+          "start": 163.48,
+          "end": 163.6,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ろ",
+          "start": 163.6,
+          "end": 163.78,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "う",
+          "start": 163.78,
+          "end": 163.96,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "か",
+          "start": 163.96,
+          "end": 164.6,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 167.861,
+      "verseEnd": 169.039,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "あ",
+          "start": 167.861,
+          "end": 168.461,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "あ",
+          "start": 168.461,
+          "end": 168.696,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "あ",
+          "start": 168.696,
+          "end": 168.854,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "あ",
+          "start": 168.854,
+          "end": 169.039,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 167.743,
+      "verseEnd": 173.88,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "僕",
+          "start": 167.743,
+          "end": 168.28,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぼく"
+        },
+        {
+          "word": "が",
+          "start": 168.28,
+          "end": 168.84,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "手",
+          "start": 168.84,
+          "end": 169.22,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "て"
+        },
+        {
+          "word": "を",
+          "start": 169.22,
+          "end": 169.6,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "離",
+          "start": 169.6,
+          "end": 169.86,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "はな"
+        },
+        {
+          "word": "し",
+          "start": 169.86,
+          "end": 170.28,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "た",
+          "start": 170.28,
+          "end": 170.7,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "あ",
+          "start": 170.7,
+          "end": 171.12,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "の",
+          "start": 171.12,
+          "end": 171.54,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "一",
+          "start": 171.54,
+          "end": 172.0,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "いっ"
+        },
+        {
+          "word": "瞬",
+          "start": 172.0,
+          "end": 172.6,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "しゅん"
+        },
+        {
+          "word": "を",
+          "start": 172.6,
+          "end": 172.94,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "君",
+          "start": 172.94,
+          "end": 173.18,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きみ"
+        },
+        {
+          "word": "は",
+          "start": 173.18,
+          "end": 173.88,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 169.039,
+      "verseEnd": 172.165,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "ご",
+          "start": 169.039,
+          "end": 169.517,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 169.517,
+          "end": 169.702,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 169.702,
+          "end": 169.867,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ご",
+          "start": 169.867,
+          "end": 170.017,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 170.017,
+          "end": 170.17,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 170.17,
+          "end": 170.557,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ご",
+          "start": 170.557,
+          "end": 170.754,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 170.754,
+          "end": 170.95,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 170.95,
+          "end": 171.369,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ご",
+          "start": 171.369,
+          "end": 171.557,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 171.557,
+          "end": 171.739,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 171.739,
+          "end": 172.165,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 173.88,
+      "verseEnd": 180.02,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "僕",
+          "start": 173.88,
+          "end": 174.6,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぼく"
+        },
+        {
+          "word": "に",
+          "start": 174.6,
+          "end": 175.16,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "一",
+          "start": 175.16,
+          "end": 175.82,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "いっ"
+        },
+        {
+          "word": "生",
+          "start": 175.82,
+          "end": 176.2,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "しょう"
+        },
+        {
+          "word": "後",
+          "start": 176.2,
+          "end": 176.68,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "こう"
+        },
+        {
+          "word": "悔",
+          "start": 176.68,
+          "end": 177.56,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "かい"
+        },
+        {
+          "word": "さ",
+          "start": 177.56,
+          "end": 177.82,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "せ",
+          "start": 177.82,
+          "end": 178.28,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "る",
+          "start": 178.28,
+          "end": 178.64,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "気",
+          "start": 178.64,
+          "end": 178.98,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "き"
+        },
+        {
+          "word": "だ",
+          "start": 178.98,
+          "end": 179.18,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "と",
+          "start": 179.18,
+          "end": 179.46,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "し",
+          "start": 179.46,
+          "end": 179.58,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 179.58,
+          "end": 179.7,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "も",
+          "start": 179.7,
+          "end": 180.02,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 172.165,
+      "verseEnd": 175.18,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "ご",
+          "start": 172.165,
+          "end": 172.363,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 172.363,
+          "end": 172.558,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 172.558,
+          "end": 173.01,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ご",
+          "start": 173.01,
+          "end": 173.219,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 173.219,
+          "end": 173.396,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 173.396,
+          "end": 173.812,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ご",
+          "start": 173.812,
+          "end": 173.98,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 173.98,
+          "end": 174.153,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 174.153,
+          "end": 174.567,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ご",
+          "start": 174.567,
+          "end": 174.745,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 174.745,
+          "end": 174.932,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 174.932,
+          "end": 175.18,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 175.347,
+      "verseEnd": 178.3,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "ご",
+          "start": 175.347,
+          "end": 175.543,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 175.543,
+          "end": 175.734,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 175.734,
+          "end": 176.126,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ご",
+          "start": 176.126,
+          "end": 176.316,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 176.316,
+          "end": 176.491,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 176.491,
+          "end": 176.906,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ご",
+          "start": 176.906,
+          "end": 177.095,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 177.095,
+          "end": 177.272,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 177.272,
+          "end": 177.742,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ご",
+          "start": 177.742,
+          "end": 177.904,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "め",
+          "start": 177.904,
+          "end": 178.067,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ん、",
+          "start": 178.067,
+          "end": 178.3,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 180.02,
+      "verseEnd": 187.26,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "そ",
+          "start": 180.02,
+          "end": 180.47,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "れ",
+          "start": 180.47,
+          "end": 180.92,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "が",
+          "start": 180.92,
+          "end": 181.42,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "本",
+          "start": 181.42,
+          "end": 182.08,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ほん"
+        },
+        {
+          "word": "望",
+          "start": 182.08,
+          "end": 182.44,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "もう"
+        },
+        {
+          "word": "で",
+          "start": 182.44,
+          "end": 183.02,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "あ",
+          "start": 183.02,
+          "end": 183.37,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "る",
+          "start": 183.37,
+          "end": 183.72,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "と",
+          "start": 183.72,
+          "end": 184.14,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "受",
+          "start": 184.14,
+          "end": 184.84,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "う"
+        },
+        {
+          "word": "け",
+          "start": 184.84,
+          "end": 185.0,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "入",
+          "start": 185.0,
+          "end": 185.38,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "い"
+        },
+        {
+          "word": "れ",
+          "start": 185.38,
+          "end": 185.56,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 185.56,
+          "end": 185.74,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "し",
+          "start": 185.74,
+          "end": 186.07,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ま",
+          "start": 186.07,
+          "end": 186.4,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "え",
+          "start": 186.4,
+          "end": 186.83,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ば",
+          "start": 186.83,
+          "end": 187.26,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 178.83,
+      "verseEnd": 181.52,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "も",
+          "start": 178.83,
+          "end": 178.978,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "う",
+          "start": 178.978,
+          "end": 179.13,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "無",
+          "start": 179.13,
+          "end": 179.287,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "む"
+        },
+        {
+          "word": "理",
+          "start": 179.287,
+          "end": 179.525,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "り"
+        },
+        {
+          "word": "だ、",
+          "start": 179.525,
+          "end": 179.739,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "無",
+          "start": 179.739,
+          "end": 179.909,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "む"
+        },
+        {
+          "word": "理",
+          "start": 179.909,
+          "end": 180.066,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "り"
+        },
+        {
+          "word": "で",
+          "start": 180.066,
+          "end": 180.215,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "す、",
+          "start": 180.215,
+          "end": 180.825,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "無",
+          "start": 180.825,
+          "end": 180.994,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "む"
+        },
+        {
+          "word": "理",
+          "start": 180.994,
+          "end": 181.189,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "り"
+        },
+        {
+          "word": "だ、",
+          "start": 181.189,
+          "end": 181.52,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 187.26,
+      "verseEnd": 192.62,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "君",
+          "start": 187.26,
+          "end": 187.8,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きみ"
+        },
+        {
+          "word": "は",
+          "start": 187.8,
+          "end": 188.48,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "二",
+          "start": 188.48,
+          "end": 188.68,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "に"
+        },
+        {
+          "word": "度",
+          "start": 188.68,
+          "end": 188.92,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ど"
+        },
+        {
+          "word": "と",
+          "start": 188.92,
+          "end": 189.3,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "僕",
+          "start": 189.3,
+          "end": 189.92,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぼく"
+        },
+        {
+          "word": "の",
+          "start": 189.92,
+          "end": 190.26,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "元",
+          "start": 190.26,
+          "end": 190.76,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "もと"
+        },
+        {
+          "word": "へ",
+          "start": 190.76,
+          "end": 191.06,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "帰",
+          "start": 191.06,
+          "end": 191.32,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "かえ"
+        },
+        {
+          "word": "っ",
+          "start": 191.32,
+          "end": 191.58,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 191.58,
+          "end": 191.78,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "こ",
+          "start": 191.78,
+          "end": 192.06,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "な",
+          "start": 192.06,
+          "end": 192.34,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "い",
+          "start": 192.34,
+          "end": 192.62,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 181.818,
+      "verseEnd": 184.763,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "許",
+          "start": 181.818,
+          "end": 182.025,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ゆる"
+        },
+        {
+          "word": "し",
+          "start": 182.025,
+          "end": 182.184,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て、",
+          "start": 182.184,
+          "end": 182.813,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "許",
+          "start": 182.813,
+          "end": 183.003,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ゆる"
+        },
+        {
+          "word": "し",
+          "start": 183.003,
+          "end": 183.25,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て、",
+          "start": 183.25,
+          "end": 183.999,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "嗚",
+          "start": 183.999,
+          "end": 184.173,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "あ"
+        },
+        {
+          "word": "呼",
+          "start": 184.173,
+          "end": 184.762,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "あ"
+        },
+        {
+          "word": "、",
+          "start": 184.762,
+          "end": 184.763,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 184.763,
+      "verseEnd": 188.12,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "許",
+          "start": 184.763,
+          "end": 184.974,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ゆる"
+        },
+        {
+          "word": "し",
+          "start": 184.974,
+          "end": 185.186,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て、",
+          "start": 185.186,
+          "end": 185.971,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "許",
+          "start": 185.971,
+          "end": 186.337,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ゆる"
+        },
+        {
+          "word": "し",
+          "start": 186.337,
+          "end": 186.534,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て、",
+          "start": 186.534,
+          "end": 187.139,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "嗚",
+          "start": 187.139,
+          "end": 187.314,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "あ"
+        },
+        {
+          "word": "呼",
+          "start": 187.314,
+          "end": 188.119,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "あ"
+        },
+        {
+          "word": "、",
+          "start": 188.119,
+          "end": 188.12,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 193.36,
+      "verseEnd": 204.8,
+      "speaker": "lukia",
+      "words": [
+        {
+          "word": "君",
+          "start": 193.36,
+          "end": 193.86,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "きみ"
+        },
+        {
+          "word": "が",
+          "start": 193.86,
+          "end": 194.6,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "好",
+          "start": 194.6,
+          "end": 195.58,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "す"
+        },
+        {
+          "word": "き",
+          "start": 195.58,
+          "end": 196.08,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "だ",
+          "start": 196.08,
+          "end": 197.14,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "と",
+          "start": 197.14,
+          "end": 197.72,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "僕",
+          "start": 198.86,
+          "end": 199.86,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ぼく"
+        },
+        {
+          "word": "が",
+          "start": 199.86,
+          "end": 200.46,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "喉",
+          "start": 200.46,
+          "end": 201.2,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "のど"
+        },
+        {
+          "word": "裂",
+          "start": 201.2,
+          "end": 201.92,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "さ"
+        },
+        {
+          "word": "け",
+          "start": 201.92,
+          "end": 202.12,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "る",
+          "start": 202.12,
+          "end": 202.32,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ほ",
+          "start": 202.32,
+          "end": 202.58,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "ど",
+          "start": 202.58,
+          "end": 202.84,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "泣",
+          "start": 202.84,
+          "end": 203.78,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "な"
+        },
+        {
+          "word": "い",
+          "start": 203.78,
+          "end": 204.01,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て",
+          "start": 204.01,
+          "end": 204.24,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "も",
+          "start": 204.24,
+          "end": 204.8,
+          "timed": true,
+          "endLocked": true
+        }
+      ]
+    },
+    {
+      "verseStart": 191.858,
+      "verseEnd": 204.16,
+      "speaker": "lucia",
+      "words": [
+        {
+          "word": "許",
+          "start": 191.858,
+          "end": 192.014,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "ゆる"
+        },
+        {
+          "word": "し",
+          "start": 192.014,
+          "end": 192.162,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て、",
+          "start": 192.162,
+          "end": 192.842,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "助",
+          "start": 198.834,
+          "end": 199.22,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "たす"
+        },
+        {
+          "word": "け",
+          "start": 199.22,
+          "end": 199.439,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "て、",
+          "start": 199.439,
+          "end": 199.92,
+          "timed": true,
+          "endLocked": true
+        },
+        {
+          "word": "神",
+          "start": 203.813,
+          "end": 203.98,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "かみ"
+        },
+        {
+          "word": "様",
+          "start": 203.982,
+          "end": 204.16,
+          "timed": true,
+          "endLocked": true,
+          "furigana": "さま"
+        }
+      ]
+    }
+  ]
+}
