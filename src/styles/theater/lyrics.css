@@ -88,8 +88,8 @@
 }
 
 .k-line.k-line-has-ruby {
-  padding-top: 0.72em;
-  row-gap: 0.65em;
+  padding-top: 2px;
+  row-gap: 4px;
 }
 
 .k-line-top,
@@ -152,7 +152,7 @@
 }
 
 .lyrics-japanese .k-line-idle.k-line-has-ruby {
-  row-gap: 0.68em;
+  row-gap: 4px;
 }
 
 .k-verse-break {
@@ -178,7 +178,7 @@
 }
 
 .k-line.k-line-has-ruby .k-line-translation {
-  margin-top: -8px;
+  margin-top: -2px;
 }
 
 .hide-translations .k-line-translation {
@@ -240,17 +240,18 @@
 .yomitan-ruby {
   position: relative;
   display: inline-block;
+  text-align: center;
+  vertical-align: baseline;
 }
 
 .yomitan-ruby::before {
   content: attr(data-furi);
-  position: absolute;
-  bottom: calc(100% + 2px);
-  left: 50%;
-  transform: translateX(-50%);
+  display: block;
   font-size: 0.48em;
   line-height: 1;
   font-weight: 600;
+  margin-bottom: 2px;
+  padding: 0 0.14em;
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -266,6 +267,10 @@
 .lyrics-japanese .k-line-idle .yomitan-ruby::before {
   font-size: 0.54em;
   opacity: 1;
+}
+
+.word-has-ruby .word-base {
+  display: inline-block;
 }
 
 .word-has-ruby .word-highlight {
@@ -351,8 +356,8 @@
 
 .k-line.k-line-gloss.k-line-has-ruby,
 .ensemble-line.k-line-gloss.k-line-has-ruby {
-  padding-top: 0.72em;
-  row-gap: 0.65em;
+  padding-top: 2px;
+  row-gap: 6px;
 }
 
 .gloss-word {

@@ -238,8 +238,8 @@
   }
 
   .k-line.k-line-has-ruby {
-    padding-top: 0.7em;
-    row-gap: 0.55em;
+    padding-top: 2px;
+    row-gap: 4px;
   }
 
   .k-line-translation {

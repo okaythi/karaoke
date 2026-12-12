@@ -96,3 +96,11 @@ test('fullscreen letterbox mode expands the video frame and enlarges text for bo
     /\.theater-stage\.stage-letterbox:fullscreen\s+\.ensemble-stage\.ensemble-letterbox\s+\.ensemble-voice\s*\{[\s\S]*?font-size:\s*clamp\(16px,\s*min\(3\.4cqw,\s*5\.2cqh\),\s*64px\);/
   );
 });
+
+test('ruby furigana participates in inline flow with horizontal padding so adjacent kanji readings never overlap', () => {
+  const lyricsCss = fs.readFileSync(new URL('../../styles/theater/lyrics.css', import.meta.url), 'utf8');
+  const rubyBefore = lyricsCss.match(/\.yomitan-ruby::before\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.match(rubyBefore, /display:\s*block;/);
+  assert.match(rubyBefore, /padding:\s*0\s+0\.14em;/);
+  assert.doesNotMatch(rubyBefore, /position:\s*absolute;/);
+});

@@ -145,17 +145,17 @@ video#studio-video {
 .yomitan-ruby {
   position: relative;
   display: inline-block;
+  text-align: center;
+  vertical-align: baseline;
 }
 
 .yomitan-ruby::before {
   content: attr(data-furi);
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  display: block;
   font-size: 0.55em;
   line-height: 1;
   margin-bottom: 2px;
+  padding: 0 0.14em;
   white-space: nowrap;
   pointer-events: none;
   color: inherit;
@@ -163,6 +163,10 @@ video#studio-video {
 }
 
 .ruby-base {
+  display: inline-block;
+}
+
+.word-has-ruby .word-base {
   display: inline-block;
 }
 

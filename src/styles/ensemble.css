@@ -141,7 +141,7 @@
 }
 
 .ensemble-stage.ensemble-letterbox .ensemble-line.k-line-has-ruby {
-  padding-top: 0.52em;
+  padding-top: 0;
 }
 
 .ensemble-stage.ensemble-letterbox .word-wrapper[data-start] {
